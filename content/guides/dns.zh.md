@@ -21,7 +21,7 @@ Throne 按以下顺序应答查询：
 
 1. `预定义回答`（Predefined Answers）和 `尊重 Hosts 文件`（Respect hosts file）。
 2. 开启 `启用 FakeIP`（Enable FakeIP）后，返回虚假地址（参见 [FakeIP](#fakeip)）。
-3. 开启 `启用 DNS 路由`（Enable DNS routing，默认开启）后，路由配置档设为直连的域名交给 `直连 DNS`。这适用于域名规则和 `geosite-*` 规则集，不适用于 IP 规则、`geoip-*` 规则集或你自己的 `.srs` 文件。
+3. 开启 `启用 DNS 路由`（Enable DNS routing，默认开启）后，路由配置档设为直连的域名交给 `直连 DNS`。这适用于域名规则和 `geosite-*` 规则集，不适用于 IP 规则、`geoip-*` 规则集或你自己的 `.srs`、`.json` 文件。
 4. 其余查询交给 `默认 DNS 服务器`（Default DNS server），默认为 `remote`。如果将其设为 `direct`，此类规则发往代理的域名仍使用 `远程 DNS`。
 
 哪些查询会到达 Throne 取决于模式：

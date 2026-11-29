@@ -71,7 +71,7 @@ The `Routing` tab also has these settings:
 
 A profile has four lists: `Direct`, `Proxy`, `Block` and `Proxy without exit`. On the profile's `Rules` tab they are the rows tagged `Quick list`; select one to edit it. Type an entry and press `Enter` or click `Add`; pasting several lines adds them all. Double-click an entry to edit it.
 
-A line without a prefix is typed by its shape: `example.com` becomes a domain suffix, `10.0.0.0/8` an IP range, `app.exe` a program and a full path a program path. Built-in rule-set names and `.srs` URLs become rule-sets. A prefix says it explicitly:
+A line without a prefix is typed by its shape: `example.com` becomes a domain suffix, `10.0.0.0/8` an IP range, `app.exe` a program and a full path a program path. Built-in rule-set names and `.srs` or `.json` URLs become rule-sets. A prefix says it explicitly:
 
 | Line | Matches |
 | --- | --- |
@@ -79,7 +79,7 @@ A line without a prefix is typed by its shape: `example.com` becomes a domain su
 | `suffix:example.com` | `example.com` and all its subdomains. |
 | `keyword:example` | Every domain that contains `example`. |
 | `regex:^cdn[0-9]*\.example\.com$` | Domains that match a regular expression (Go RE2 syntax). |
-| `ruleset:geosite-youtube` | Everything in a [rule-set](#rule-sets), by name or by `.srs` URL. |
+| `ruleset:geosite-youtube` | Everything in a [rule-set](#rule-sets), by name or by `.srs` or `.json` URL. |
 | `ip:10.0.0.0/8` | An IP range, or a single address such as `1.2.3.4`. |
 | `processName:Telegram.exe` | A program, by file name. |
 | `processPath:C:\Program Files\App\app.exe` | A program, by full path. |
@@ -144,7 +144,7 @@ The choices that send traffic somewhere also have `Connection options`. `Fragmen
 | --- | --- |
 | `Domain`, `Domain suffix`, `Domain keyword`, `Domain regex` | The requested domain. |
 | `IP range`, `Private IP` | The destination address. |
-| `Rule-set` | Rule-set names or `.srs` URLs. |
+| `Rule-set` | Rule-set names or `.srs` or `.json` URLs. |
 | `Port`, `Port range` | The destination port, for example `443` or `1000:2000`. |
 | `Source IP range`, `Source port` and the like | Where the connection comes from, for example another device on your network. |
 | `Process name`, `Process path`, `Process path regex` | The program on this computer. `Choose app` picks one from the running programs and the ones that have used the network. |
@@ -161,7 +161,7 @@ Extra Core profiles, full custom configs and chains that hold an auto selector c
 A rule-set is a list of domains or IP ranges in a separate file. Use it as `ruleset:<name>` in a list, or in the `Rule-set` condition of a rule.
 
 - **Built-in names**: more than 2,000. Names starting with `geosite-` hold domains, such as `geosite-youtube` or `geosite-category-ads-all`. Names starting with `geoip-` hold IP ranges, such as `geoip-ir` or `geoip-telegram`. The editor suggests names as you type.
-- **Your own files**: the URL of any sing-box binary rule-set. The file name must contain `.srs`.
+- **Your own files**: the URL of any sing-box rule-set, binary or source. The file name must contain `.srs` or end in `.json`.
 
 Rule-sets are downloaded when a profile starts. `Routing` → `Update rule-sets` downloads fresh copies. If GitHub is blocked or slow on your network, change `Routing Settings` → `Routing` → `Updates` → `Remote Rule-set Mirror`. The mirror also applies to the ad list of [Block ads](#adblock) and to routing profiles hosted on GitHub.
 

@@ -21,7 +21,7 @@ Throne answers a query in this order:
 
 1. `Predefined Answers` and `Respect hosts file`.
 2. With `Enable FakeIP`, a fake address (see [FakeIP](#fakeip)).
-3. With `Enable DNS routing` (on by default), domains that your routing profile sends direct go to `Direct DNS`. This works for domain rules and `geosite-*` rule-sets, not for IP rules, `geoip-*` rule-sets or your own `.srs` files.
+3. With `Enable DNS routing` (on by default), domains that your routing profile sends direct go to `Direct DNS`. This works for domain rules and `geosite-*` rule-sets, not for IP rules, `geoip-*` rule-sets or your own `.srs` or `.json` files.
 4. Everything else goes to the `Default DNS server`, `remote` by default. If you set it to `direct`, domains that such rules send to the proxy still use `Remote DNS`.
 
 What reaches Throne depends on the mode:

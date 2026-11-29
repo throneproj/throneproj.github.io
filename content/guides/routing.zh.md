@@ -71,7 +71,7 @@ Throne 会自行把 DNS 查询交给它的 DNS 处理并嗅探连接，因此新
 
 配置档有四个列表：`直连`（Direct）、`代理`（Proxy）、`阻止`（Block）和 `不经出口的代理`（Proxy without exit）。在配置档的 `规则`（Rules）标签页上，它们是标有 `快速列表`（Quick list）的行；选中其中一行即可编辑它。输入一个条目后按 `Enter` 或点击 `添加`（Add）；粘贴多行会把它们全部添加。双击条目即可编辑它。
 
-没有前缀的行会按其形式识别类型：`example.com` 成为域名后缀，`10.0.0.0/8` 成为 IP 范围，`app.exe` 成为程序，完整路径成为程序路径。内置规则集名称和 `.srs` URL 会成为规则集。前缀则明确指定类型：
+没有前缀的行会按其形式识别类型：`example.com` 成为域名后缀，`10.0.0.0/8` 成为 IP 范围，`app.exe` 成为程序，完整路径成为程序路径。内置规则集名称和 `.srs` 或 `.json` URL 会成为规则集。前缀则明确指定类型：
 
 | 行 | 匹配 |
 | --- | --- |
@@ -79,7 +79,7 @@ Throne 会自行把 DNS 查询交给它的 DNS 处理并嗅探连接，因此新
 | `suffix:example.com` | `example.com` 及其所有子域名。 |
 | `keyword:example` | 所有包含 `example` 的域名。 |
 | `regex:^cdn[0-9]*\.example\.com$` | 匹配某个正则表达式（Go RE2 语法）的域名。 |
-| `ruleset:geosite-youtube` | [规则集](#rule-sets)中的所有内容，按名称或 `.srs` URL 指定。 |
+| `ruleset:geosite-youtube` | [规则集](#rule-sets)中的所有内容，按名称或 `.srs`、`.json` URL 指定。 |
 | `ip:10.0.0.0/8` | 一个 IP 范围，或单个地址，例如 `1.2.3.4`。 |
 | `processName:Telegram.exe` | 某个程序，按文件名匹配。 |
 | `processPath:C:\Program Files\App\app.exe` | 某个程序，按完整路径匹配。 |
@@ -144,7 +144,7 @@ suffix:example.org
 | --- | --- |
 | `域名`（Domain）、`域名后缀`（Domain suffix）、`域名关键词`（Domain keyword）、`域名正则`（Domain regex） | 请求的域名。 |
 | `IP 范围`（IP range）、`私有 IP`（Private IP） | 目标地址。 |
-| `规则集`（Rule-set） | 规则集名称或 `.srs` URL。 |
+| `规则集`（Rule-set） | 规则集名称或 `.srs`、`.json` URL。 |
 | `端口`（Port）、`端口范围`（Port range） | 目标端口，例如 `443` 或 `1000:2000`。 |
 | `来源 IP 范围`（Source IP range）、`来源端口`（Source port）等 | 连接的来源，例如你网络中的另一台设备。 |
 | `进程名`（Process name）、`进程路径`（Process path）、`进程路径正则`（Process path regex） | 本机上的程序。`选择应用`（Choose app）可以从正在运行的程序和使用过网络的程序中选取一个。 |
@@ -161,7 +161,7 @@ suffix:example.org
 规则集是存放在单独文件中的域名或 IP 范围列表。可以在列表中以 `ruleset:<name>` 的形式使用，或在规则的 `规则集`（Rule-set）条件中使用。
 
 - **内置名称**：2000 多个。以 `geosite-` 开头的名称包含域名，例如 `geosite-youtube` 或 `geosite-category-ads-all`。以 `geoip-` 开头的名称包含 IP 范围，例如 `geoip-ir` 或 `geoip-telegram`。编辑器会在你输入时提示名称。
-- **你自己的文件**：任何 sing-box 二进制规则集的 URL。文件名必须包含 `.srs`。
+- **你自己的文件**：任何 sing-box 规则集（二进制或源格式）的 URL。文件名必须包含 `.srs` 或以 `.json` 结尾。
 
 规则集会在配置档启动时下载。`路由`（Routing）→ `更新规则集`（Update rule-sets）会下载最新副本。如果 GitHub 在你的网络中被封锁或速度很慢，请更改 `路由设置`（Routing Settings）→ `路由`（Routing）→ `更新`（Updates）→ `远程规则集镜像`（Remote Rule-set Mirror）。该镜像同样适用于[屏蔽广告](#adblock)的广告列表和存放在 GitHub 上的路由配置档。
 
