@@ -13,7 +13,7 @@ toc = true
 
 在主窗口或托盘菜单中勾选 `系统代理`（System proxy）。配置档运行时，Throne 会把系统的代理设置指向混合端口。不需要管理员权限。
 
-只有遵循系统代理设置的应用才会使用它，例如大多数浏览器。其他应用会直接连接，例如 Discord、Telegram 通话、终端、Microsoft Store（UWP）应用以及许多游戏。
+只有遵循系统代理设置的应用才会使用它，例如大多数浏览器。其他应用会直接连接，例如 Discord、Telegram 通话、终端以及许多游戏。Microsoft Store（UWP）应用会遵循系统代理，但 Windows 不让它们连接 Throne，因此它们完全无法联网；参见[Microsoft Store 应用无法连接](@/help/troubleshooting.zh.md#store-apps)。
 
 - **Windows：** Throne 按[本地代理设置](#inbound-settings)中的 `代理格式`（Proxy Format）写入 Windows 的代理设置。
 - **Linux：** 仅支持 GNOME 和 KDE。请以普通用户而不是 root 身份运行 Throne，否则它无法更改该设置。

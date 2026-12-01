@@ -75,7 +75,27 @@ Profiles changed or disappeared after an update? See the [FAQ](@/help/faq.md#pro
 
 ### Some apps ignore the system proxy {#apps-ignore-proxy}
 
-Terminals such as PowerShell, Windows Store apps, and Discord and Telegram calls usually ignore it ([#370](https://github.com/throneproj/Throne/issues/370), [#1631](https://github.com/throneproj/Throne/issues/1631)). Use `Tun mode` for them; see [Which mode to use](@/guides/proxy_modes.md#which-mode).
+Terminals such as PowerShell and calls in Discord and Telegram usually ignore it ([#370](https://github.com/throneproj/Throne/issues/370), [#1631](https://github.com/throneproj/Throne/issues/1631)). Use `Tun mode` for them; see [Which mode to use](@/guides/proxy_modes.md#which-mode). Microsoft Store apps are different; see [below](#store-apps).
+
+### Microsoft Store apps cannot connect {#store-apps}
+
+Microsoft Store (UWP) apps follow the system proxy, but Windows does not let them connect to `127.0.0.1`, where it points. With `System proxy` on, the Store and other UWP apps then cannot connect at all ([#2205](https://github.com/throneproj/Throne/issues/2205)).
+
+Use `Tun mode` with `System proxy` off: Tun mode does not go through `127.0.0.1`.
+
+To keep the system proxy, allow these apps to connect to `127.0.0.1`. Right-click `Windows PowerShell` in the Start menu, choose `Run as administrator`, and run this for the Store alone:
+
+```powershell
+CheckNetIsolation.exe LoopbackExempt -a -n="Microsoft.WindowsStore_8wekyb3d8bbwe"
+```
+
+Or run this for every Store app installed now; run it again after you install more:
+
+```powershell
+Get-ChildItem 'HKCU:\Software\Classes\Local Settings\Software\Microsoft\Windows\CurrentVersion\AppContainer\Mappings' | ForEach-Object { CheckNetIsolation.exe LoopbackExempt -a -p="$($_.PSChildName)" }
+```
+
+`Get-AppxPackage *Xbox* | Select-Object PackageFamilyName` shows the name to use for another app. `CheckNetIsolation.exe LoopbackExempt -s` lists the allowed apps, and `-d` in place of `-a` takes an app off the list. An allowed app can connect to every service on your computer, not only to Throne.
 
 ### The system proxy is not set {#proxy-not-set}
 

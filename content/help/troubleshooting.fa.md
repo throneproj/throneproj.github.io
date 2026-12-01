@@ -75,7 +75,27 @@ toc = true
 
 ### برخی برنامه‌ها پروکسی سیستمی را نادیده می‌گیرند {#apps-ignore-proxy}
 
-ترمینال‌هایی مانند PowerShell، برنامه‌های Windows Store، Discord و تماس‌های Telegram معمولاً آن را نادیده می‌گیرند ([#370](https://github.com/throneproj/Throne/issues/370)، [#1631](https://github.com/throneproj/Throne/issues/1631)). برای این برنامه‌ها از `حالت Tun` (Tun mode) استفاده کنید؛ [از کدام حالت استفاده کنیم](@/guides/proxy_modes.fa.md#which-mode) را ببینید.
+ترمینال‌هایی مانند PowerShell، Discord و تماس‌های Telegram معمولاً آن را نادیده می‌گیرند ([#370](https://github.com/throneproj/Throne/issues/370)، [#1631](https://github.com/throneproj/Throne/issues/1631)). برای این برنامه‌ها از `حالت Tun` (Tun mode) استفاده کنید؛ [از کدام حالت استفاده کنیم](@/guides/proxy_modes.fa.md#which-mode) را ببینید. برنامه‌های Microsoft Store فرق دارند؛ [پایین‌تر](#store-apps) را ببینید.
+
+### برنامه‌های Microsoft Store وصل نمی‌شوند {#store-apps}
+
+برنامه‌های Microsoft Store (UWP) از پروکسی سیستمی پیروی می‌کنند، اما Windows اجازه نمی‌دهد به `127.0.0.1`، یعنی جایی که پروکسی به آن اشاره می‌کند، وصل شوند. در نتیجه وقتی `پروکسی سیستمی` (System proxy) روشن است، Store و برنامه‌های UWP دیگر اصلاً وصل نمی‌شوند ([#2205](https://github.com/throneproj/Throne/issues/2205)).
+
+از `حالت Tun` (Tun mode) با `پروکسی سیستمی` (System proxy) خاموش استفاده کنید: حالت Tun از `127.0.0.1` نمی‌گذرد.
+
+برای نگه داشتن پروکسی سیستمی، به این برنامه‌ها اجازه دهید به `127.0.0.1` وصل شوند. در منوی Start روی `Windows PowerShell` راست‌کلیک کنید، `Run as administrator` را انتخاب کنید و این فرمان را فقط برای Store اجرا کنید:
+
+```powershell
+CheckNetIsolation.exe LoopbackExempt -a -n="Microsoft.WindowsStore_8wekyb3d8bbwe"
+```
+
+یا این فرمان را برای همهٔ برنامه‌های Store که اکنون نصب شده‌اند اجرا کنید؛ پس از نصب برنامه‌های تازه، آن را دوباره اجرا کنید:
+
+```powershell
+Get-ChildItem 'HKCU:\Software\Classes\Local Settings\Software\Microsoft\Windows\CurrentVersion\AppContainer\Mappings' | ForEach-Object { CheckNetIsolation.exe LoopbackExempt -a -p="$($_.PSChildName)" }
+```
+
+فرمان `Get-AppxPackage *Xbox* | Select-Object PackageFamilyName` نامی را که برای برنامه‌ای دیگر باید به کار ببرید نشان می‌دهد. فرمان `CheckNetIsolation.exe LoopbackExempt -s` برنامه‌های مجاز را فهرست می‌کند، و `-d` به‌جای `-a` برنامه را از فهرست برمی‌دارد. برنامهٔ مجاز می‌تواند به همهٔ سرویس‌های رایانهٔ شما وصل شود، نه فقط به Throne.
 
 ### پروکسی سیستمی تنظیم نمی‌شود {#proxy-not-set}
 

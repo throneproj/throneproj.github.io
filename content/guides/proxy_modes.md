@@ -13,7 +13,7 @@ When no profile runs, or when an app goes around the system proxy, its traffic u
 
 Tick `System proxy` on the main window or in the tray menu. While a profile runs, Throne points your system's proxy setting to the mixed port. No administrator rights are needed.
 
-Only apps that follow the system proxy setting use it, such as most browsers. Others connect directly, for example Discord, Telegram calls, terminals, Microsoft Store (UWP) apps and many games.
+Only apps that follow the system proxy setting use it, such as most browsers. Others connect directly, for example Discord, Telegram calls, terminals and many games. Microsoft Store (UWP) apps follow it, but Windows keeps them from reaching Throne, so they cannot connect at all; see [Microsoft Store apps cannot connect](@/help/troubleshooting.md#store-apps).
 
 - **Windows:** Throne writes the Windows proxy setting in the `Proxy Format` of the [local proxy settings](#inbound-settings).
 - **Linux:** only GNOME and KDE are supported. Run Throne as your normal user, not as root, or it cannot change the setting.

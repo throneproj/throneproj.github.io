@@ -75,7 +75,27 @@ toc = true
 
 ### Некоторые приложения игнорируют системный прокси {#apps-ignore-proxy}
 
-Терминалы (например, PowerShell), приложения из Windows Store, Discord и звонки Telegram обычно его игнорируют ([#370](https://github.com/throneproj/Throne/issues/370), [#1631](https://github.com/throneproj/Throne/issues/1631)). Для таких приложений используйте `Режим TUN` (Tun mode); см. [Какой режим выбрать](@/guides/proxy_modes.ru.md#which-mode).
+Терминалы (например, PowerShell), Discord и звонки Telegram обычно его игнорируют ([#370](https://github.com/throneproj/Throne/issues/370), [#1631](https://github.com/throneproj/Throne/issues/1631)). Для таких приложений используйте `Режим TUN` (Tun mode); см. [Какой режим выбрать](@/guides/proxy_modes.ru.md#which-mode). С приложениями из Microsoft Store всё иначе; см. [ниже](#store-apps).
+
+### Приложения из Microsoft Store не подключаются {#store-apps}
+
+Приложения из Microsoft Store (UWP) учитывают системный прокси, но Windows не разрешает им подключаться к `127.0.0.1`, куда он указывает. Поэтому при включенном `Системный прокси` (System proxy) Store и другие UWP-приложения вообще не могут подключиться ([#2205](https://github.com/throneproj/Throne/issues/2205)).
+
+Используйте `Режим TUN` (Tun mode) с выключенным `Системный прокси` (System proxy): режим Tun не проходит через `127.0.0.1`.
+
+Чтобы оставить системный прокси, разрешите этим приложениям подключаться к `127.0.0.1`. Щёлкните правой кнопкой `Windows PowerShell` в меню «Пуск», выберите `Запуск от имени администратора` (Run as administrator) и выполните для одного Store:
+
+```powershell
+CheckNetIsolation.exe LoopbackExempt -a -n="Microsoft.WindowsStore_8wekyb3d8bbwe"
+```
+
+Или для всех приложений из Store, установленных сейчас; после установки новых выполните команду снова:
+
+```powershell
+Get-ChildItem 'HKCU:\Software\Classes\Local Settings\Software\Microsoft\Windows\CurrentVersion\AppContainer\Mappings' | ForEach-Object { CheckNetIsolation.exe LoopbackExempt -a -p="$($_.PSChildName)" }
+```
+
+Команда `Get-AppxPackage *Xbox* | Select-Object PackageFamilyName` показывает имя, нужное для другого приложения. `CheckNetIsolation.exe LoopbackExempt -s` выводит список разрешённых приложений, а `-d` вместо `-a` убирает приложение из списка. Разрешённое приложение может подключаться к любой службе на вашем компьютере, а не только к Throne.
 
 ### Системный прокси не устанавливается {#proxy-not-set}
 

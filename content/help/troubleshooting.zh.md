@@ -75,7 +75,27 @@ toc = true
 
 ### 有些应用忽略系统代理 {#apps-ignore-proxy}
 
-PowerShell 等终端、Windows 应用商店应用、Discord 以及 Telegram 通话通常会忽略系统代理（[#370](https://github.com/throneproj/Throne/issues/370)、[#1631](https://github.com/throneproj/Throne/issues/1631)）。请为这些应用使用 `Tun 模式`；参见[该用哪种模式？](@/guides/proxy_modes.zh.md#which-mode)
+PowerShell 等终端、Discord 以及 Telegram 通话通常会忽略系统代理（[#370](https://github.com/throneproj/Throne/issues/370)、[#1631](https://github.com/throneproj/Throne/issues/1631)）。请为这些应用使用 `Tun 模式`；参见[该用哪种模式？](@/guides/proxy_modes.zh.md#which-mode)。Microsoft Store 应用的情况不同，参见[下文](#store-apps)。
+
+### Microsoft Store 应用无法连接 {#store-apps}
+
+Microsoft Store（UWP）应用会遵循系统代理，但 Windows 不允许它们连接系统代理所指向的 `127.0.0.1`。因此开启 `系统代理` 后，应用商店和其他 UWP 应用完全无法连接（[#2205](https://github.com/throneproj/Throne/issues/2205)）。
+
+请在关闭 `系统代理` 的情况下使用 `Tun 模式`：Tun 模式不经过 `127.0.0.1`。
+
+如果要继续使用系统代理，请允许这些应用连接 `127.0.0.1`。在开始菜单中右键点击 `Windows PowerShell`，选择 `以管理员身份运行`（Run as administrator），然后只为应用商店运行：
+
+```powershell
+CheckNetIsolation.exe LoopbackExempt -a -n="Microsoft.WindowsStore_8wekyb3d8bbwe"
+```
+
+或者为当前已安装的所有应用商店应用运行以下命令；安装新应用后请再运行一次：
+
+```powershell
+Get-ChildItem 'HKCU:\Software\Classes\Local Settings\Software\Microsoft\Windows\CurrentVersion\AppContainer\Mappings' | ForEach-Object { CheckNetIsolation.exe LoopbackExempt -a -p="$($_.PSChildName)" }
+```
+
+命令 `Get-AppxPackage *Xbox* | Select-Object PackageFamilyName` 会显示其他应用要用的名称。`CheckNetIsolation.exe LoopbackExempt -s` 列出已允许的应用，把 `-a` 换成 `-d` 可以将应用移出列表。被允许的应用可以连接你电脑上的任何服务，而不只是 Throne。
 
 ### 系统代理没有被设置 {#proxy-not-set}
 
