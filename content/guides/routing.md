@@ -200,12 +200,19 @@ The group of the profile you start decides. For a chain or an auto selector, tha
 
 ### From the subscription {#subscription-routing}
 
-Some providers send a routing profile with the subscription, in the Happ format. To use it, open the group's settings, tick `Use the subscription's routing profile` under `Subscription`, click `OK` and update the subscription.
+Some providers send a routing profile with the subscription. To use it, open the group's settings, tick `Use the subscription's routing profile` under `Subscription`, click `OK` and update the subscription.
 
 Throne saves it as a structured routing profile named by the provider. If the group's `Routing Profile` is `Default (…)`, the new profile becomes the group's routing profile. Every update replaces its rules. DNS settings from the subscription are never used.
 
 - To change it for good, `Clone` it and choose the clone as the group's `Routing Profile`.
 - The profile belongs to the group. Deleting the group deletes it.
+
+**For providers.** Send the profile in the `routing` response header, in one of two formats:
+
+- A Happ routing link, `happ://routing/onadd/<base64>`. If the header is missing, Throne also takes the first such link from the subscription body.
+- A [`throne://route/` link](@/advanced/deeplinks.md#route), in the header only. Use it for rules that the Happ format cannot carry, such as the Android `Apps` and `Network type` conditions: build the profile in Throne for Android and [export it](#share-profiles) as a link. These rules have no effect on the desktop.
+
+Rules that send traffic anywhere other than `proxy`, `direct` or `block`, or that override the destination, are dropped, and a raw profile is refused. A subscription cannot change `Apps VPN mode`, which decides which apps use the VPN at all, see [Per-app proxy](@/android/modes.md#per-app-proxy).
 
 ## Raw profiles {#raw-profiles}
 

@@ -200,12 +200,19 @@ Throne 自带 `Cloudflare WARP (WireGuard)`、`Cloudflare WARP (MASQUE)`、`Iran
 
 ### 来自订阅 {#subscription-routing}
 
-有些服务商会随订阅一起发送 Happ 格式的路由配置档。要使用它，请打开分组设置，在 `订阅`（Subscription）下勾选 `使用订阅提供的路由配置档`（Use the subscription's routing profile），点击 `确定`（OK），然后更新该订阅。
+有些服务商会随订阅一起发送路由配置档。要使用它，请打开分组设置，在 `订阅`（Subscription）下勾选 `使用订阅提供的路由配置档`（Use the subscription's routing profile），点击 `确定`（OK），然后更新该订阅。
 
 Throne 会把它保存为一个结构化路由配置档，使用服务商给出的名称。如果该分组的 `路由配置档`（Routing Profile）是 `默认（…）`（Default (…)），新配置档会成为该分组的路由配置档。每次更新都会替换它的规则。订阅中的 DNS 设置从不使用。
 
 - 要永久修改它，请 `克隆`（Clone）它，并把副本选为该分组的 `路由配置档`（Routing Profile）。
 - 该配置档属于这个分组。删除分组会同时删除它。
+
+**面向服务商。** 请在响应头 `routing` 中发送配置档，格式为以下两种之一：
+
+- Happ 路由链接，`happ://routing/onadd/<base64>`。如果没有该响应头，Throne 会从订阅正文中取第一条这样的链接。
+- [`throne://route/` 链接](@/advanced/deeplinks.zh.md#route)，仅限响应头。对于 Happ 格式无法携带的规则，例如使用 Android `应用`（Apps）和 `网络类型`（Network type）条件的规则，请使用它：在 Throne for Android 中创建配置档，然后将其[导出](#share-profiles)为链接。这些规则在桌面版上不起作用。
+
+将流量发送到 `proxy`、`direct`、`block` 以外位置的规则，以及改写目标地址的规则，都会被丢弃；原始配置档会被拒绝。订阅无法更改 `分应用代理`（Apps VPN mode），它决定哪些应用会走 VPN，参见[分应用代理](@/android/modes.zh.md#per-app-proxy)。
 
 ## 原始配置档 {#raw-profiles}
 

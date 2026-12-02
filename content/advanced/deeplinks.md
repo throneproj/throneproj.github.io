@@ -103,6 +103,8 @@ throne://route/eyJraW5kIjoidGhyb25lLXJvdXRlLXByb2ZpbGUiLCJ2IjoxLCJuYW1lIjoiRXhhb
 
 `Import` (`Ctrl+V`) on the `Routing` tab also accepts the Base64 payload alone or the plain JSON. See [Share profiles](@/guides/routing.md#share-profiles).
 
+A provider can send this link in the subscription's `routing` header, see [From the subscription](@/guides/routing.md#subscription-routing).
+
 ## `remoteroute`: add remote routing profiles {#remoteroute}
 
 ```text

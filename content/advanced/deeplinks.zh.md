@@ -103,6 +103,8 @@ throne://route/eyJraW5kIjoidGhyb25lLXJvdXRlLXByb2ZpbGUiLCJ2IjoxLCJuYW1lIjoiRXhhb
 
 `路由` 标签页上的 `导入`（Import）（`Ctrl+V`）也接受单独的 Base64 载荷或纯 JSON。参见[分享配置档](@/guides/routing.zh.md#share-profiles)。
 
+服务商可以在订阅的 `routing` 响应头中发送此链接，参见[来自订阅](@/guides/routing.zh.md#subscription-routing)。
+
 ## `remoteroute`：添加远程路由配置档 {#remoteroute}
 
 ```text

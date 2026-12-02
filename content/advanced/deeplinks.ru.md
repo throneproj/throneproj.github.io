@@ -103,6 +103,8 @@ throne://route/eyJraW5kIjoidGhyb25lLXJvdXRlLXByb2ZpbGUiLCJ2IjoxLCJuYW1lIjoiRXhhb
 
 `Импорт` (Import) (`Ctrl+V`) на вкладке `Маршрутизация` также принимает одну полезную нагрузку Base64 или простой JSON. См. [Обмен профилями](@/guides/routing.ru.md#share-profiles).
 
+Провайдер может передать эту ссылку в заголовке `routing` подписки, см. [Из подписки](@/guides/routing.ru.md#subscription-routing).
+
 ## `remoteroute`: добавление удалённых профилей маршрутизации {#remoteroute}
 
 ```text

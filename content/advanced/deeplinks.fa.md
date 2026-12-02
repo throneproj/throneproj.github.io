@@ -103,6 +103,8 @@ throne://route/eyJraW5kIjoidGhyb25lLXJvdXRlLXByb2ZpbGUiLCJ2IjoxLCJuYW1lIjoiRXhhb
 
 `Import` (`Ctrl+V`) در زبانهٔ `مسیریابی` (Routing)، محتوای Base64 به‌تنهایی یا JSON ساده را هم می‌پذیرد. [اشتراک‌گذاری نمایه‌ها](@/guides/routing.fa.md#share-profiles) را ببینید.
 
+ارائه‌دهنده می‌تواند این لینک را در هدر `routing` اشتراک بفرستد؛ [از اشتراک](@/guides/routing.fa.md#subscription-routing) را ببینید.
+
 ## `remoteroute`: افزودن نمایه‌های مسیریابی راه‌دور {#remoteroute}
 
 ```text
