@@ -95,7 +95,7 @@ mKCP 字段（例如 `MTU` 和 `TTI`）留空即使用 Xray 的默认值。当 `
 
 ## 解析器 {#resolvers}
 
-每个 DNS 隧道配置档都有一个解析器文本框（DNSTT 和 MasterDNS 是 `解析器`（Resolvers）组，XDNS 是 `解析器` 一行），每行一个解析器。以 `#` 开头的行是注释。`IP 列表`（IP list）会在手动输入的各行之后加入某个 [IP 列表](@/guides/routing.zh.md#ip-lists)的地址，例如[查找解析器](#find-resolvers)的结果。
+每个 DNS 隧道配置档都有一个解析器文本框（DNSTT 和 MasterDNS 是 `解析器`（Resolvers）组，XDNS 是 `解析器` 一行），每行一个解析器。以 `#` 开头的行是注释。`IP 列表`（IP list）会在手动输入的各行之后加入某个 [IP 列表](@/guides/routing.zh.md#ip-lists)的地址，例如[查找解析器](#find-resolvers)的结果。在 VayDNS 模式下，`IP 列表` 不提供内置的 `Iran DNS resolvers`、`Cloudflare WARP (WireGuard)` 和 `Cloudflare WARP (MASQUE)` 列表：请用[查找解析器](#find-resolvers)搜索伊朗列表，并改用搜索结果。
 
 | 行 | DNSTT / VayDNS | MasterDNS | XDNS |
 | --- | --- | --- | --- |
@@ -106,7 +106,7 @@ mKCP 字段（例如 `MTU` 和 `TTI`）留空即使用 Xray 的默认值。当 `
 | `tls://`（DNS over TLS） | 是 | 否 | 否 |
 | `https://`（DNS over HTTPS），可带路径 | 是 | 否 | 是 |
 
-默认端口为 53；DNSTT 的 `tls://` 使用 853，`https://` 使用 443。DNSTT 最多使用 4096 个解析器，XDNS 最多 256 个。没有任何解析器时，DNSTT 和 MasterDNS 使用 `system`，XDNS 保留 `xdns` 掩码中的解析器。
+默认端口为 53；DNSTT 的 `tls://` 使用 853，`https://` 使用 443。DNSTT 最多使用 4096 个解析器，VayDNS 和 XDNS 最多 256 个：先用手动输入的各行，再用 IP 列表。MasterDNS 最多使用 65536 个域名与解析器的组合，范围中的每个地址都单独计数：一个域名时最多 65536 个解析器，两个域名时最多 32768 个。超出时，配置档编辑器会发出警告。没有任何解析器时，DNSTT 和 MasterDNS 使用 `system`，XDNS 保留 `xdns` 掩码中的解析器。
 
 `策略`（Strategy）决定查询发往哪里：
 

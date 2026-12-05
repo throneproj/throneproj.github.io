@@ -95,7 +95,7 @@ Leave the mKCP fields, such as `MTU` and `TTI`, empty to use Xray's defaults. Wi
 
 ## Resolvers {#resolvers}
 
-Every DNS tunnel profile has a resolver box (the `Resolvers` group for DNSTT and MasterDNS, the `Resolvers` row for XDNS) with one resolver per line. Lines that start with `#` are comments. `IP list` adds the addresses of an [IP list](@/guides/routing.md#ip-lists) after the typed lines, for example the results of [Find resolvers](#find-resolvers).
+Every DNS tunnel profile has a resolver box (the `Resolvers` group for DNSTT and MasterDNS, the `Resolvers` row for XDNS) with one resolver per line. Lines that start with `#` are comments. `IP list` adds the addresses of an [IP list](@/guides/routing.md#ip-lists) after the typed lines, for example the results of [Find resolvers](#find-resolvers). In the VayDNS modes, `IP list` does not offer the built-in `Iran DNS resolvers`, `Cloudflare WARP (WireGuard)` and `Cloudflare WARP (MASQUE)` lists: search the Iran list with [Find resolvers](#find-resolvers) and use its results instead.
 
 | Line | DNSTT / VayDNS | MasterDNS | XDNS |
 | --- | --- | --- | --- |
@@ -106,7 +106,7 @@ Every DNS tunnel profile has a resolver box (the `Resolvers` group for DNSTT and
 | `tls://` (DNS over TLS) | Yes | No | No |
 | `https://` (DNS over HTTPS), with an optional path | Yes | No | Yes |
 
-The default port is 53; DNSTT uses 853 for `tls://` and 443 for `https://`. Throne uses at most 4096 resolvers for DNSTT and 256 for XDNS. Without any resolvers, DNSTT and MasterDNS use `system`, and XDNS keeps the resolvers of the `xdns` mask.
+The default port is 53; DNSTT uses 853 for `tls://` and 443 for `https://`. Throne uses at most 4096 resolvers for DNSTT and 256 for VayDNS and XDNS: the typed lines first, then the IP list. MasterDNS uses at most 65536 pairs of domain and resolver, counting every address of a range: 65536 resolvers with one domain, 32768 with two. The profile editor warns when there are more. Without any resolvers, DNSTT and MasterDNS use `system`, and XDNS keeps the resolvers of the `xdns` mask.
 
 `Strategy` decides where the queries go:
 
