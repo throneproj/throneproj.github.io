@@ -9,7 +9,7 @@ Tests do not stop the running profile. They skip auto selectors; test the groups
 
 ## URL test {#url-test}
 
-The URL test checks that a profile works and measures its latency. Throne requests the `Latency Test URL` through the profile twice and shows how long the second request took.
+The URL test checks that a profile works and measures its latency. Throne requests the `Latency Test URL` through the profile twice and shows the faster request. Any HTTP answer counts as working, whatever its status code. A profile fails only when its first request fails.
 
 - **Selected profiles:** right-click them and choose `Test` → `URL test` (`Ctrl+Shift+S`).
 - **The whole group:** choose `Groups` → `Test` → `URL test` (`Ctrl+Shift+G`).
@@ -24,7 +24,7 @@ The settings are in `Settings` → `Basic Settings` → `Testing` → `Latency`.
 | Setting | Default | What it does |
 | --- | --- | --- |
 | `Latency Test URL` | `http://cp.cloudflare.com/` | The address requested through each profile. |
-| `Timeout` (next to `Concurrency`) | `3000` ms | The time limit for each request. Too low a value fails profiles with multiplexing, whose first request takes longer. |
+| `Timeout` (next to `Concurrency`) | `5000` ms | The time limit for each request. Too low a value fails profiles with multiplexing, whose first request takes longer. |
 | `Concurrency` | `10` | How many profiles are tested at the same time. |
 | `Direct Test URL` | empty | An address that works without a proxy on your network. The auto selector fetches it directly to tell a dead Internet connection from dead servers. Empty uses the network state of the operating system. |
 
