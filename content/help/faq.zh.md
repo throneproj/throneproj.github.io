@@ -89,9 +89,10 @@ ZIP 版、`.deb` 和 `.rpm` 软件包以及软件源都自带一份 Qt，因此�
 
 ## Windows 7、旧版 macOS、旧版 Linux 或旧处理器需要哪个版本？ {#old-systems}
 
-- **Windows 7 SP1 和 Windows 8：** `windowslegacy64.zip`（64 位）、`windows32.zip`（32 位），或会自动选择 legacy 版本的通用安装程序。
-- **运行 macOS 11 至 14.3 的 Intel Mac：** `macoslegacy-amd64.zip`。更旧的 macOS 版本不受支持：1.4.6 是支持 macOS 10.15 的最后一个版本。
+- **Windows 7 SP1、8、8.1 和 1809 之前的 Windows 10：** `windows64.zip`（64 位；1.4.7 及更早版本：`windowslegacy64.zip`）、`windows32.zip`（32 位）或通用安装程序。
+- **运行 macOS 11 至 14.3 的 Intel Mac：** `macos-amd64.zip`（1.4.7 及更早版本：`macoslegacy-amd64.zip`）。更旧的 macOS 版本不受支持：1.4.6 是支持 macOS 10.15 的最后一个版本。
 - **旧版 Linux 发行版**（Debian 10、Ubuntu 20.04、RHEL 8）：任意 Linux 版本、安装脚本或软件源。
-- **不支持 SSE4.2 的处理器：** Windows 上使用 `windowslegacy64.zip`。Linux 版本不需要 SSE4.2（[#845](https://github.com/throneproj/Throne/issues/845)）。
+- **不支持 SSE4.2 的处理器：** 任何 Windows 或 Linux 版本都可以，它们都不需要 SSE4.2（[#845](https://github.com/throneproj/Throne/issues/845)）。
+- **Naive 配置档：** 需要 Windows 10 或更高版本，在 Windows 7、8 和 8.1 上会以 `naive outbound requires Windows 10 or later` 失败。`windows32.zip` 不包含 Naive，在其中会以 `naive outbound is not included in this build` 失败。
 
 [下载](@/downloads.zh.md)页面的表格列出了每个文件的最低系统要求。

@@ -89,9 +89,10 @@ Throne فایل‌های JSON مربوط به sing-box و Xray را به یک ن
 
 ## برای Windows 7، macOS قدیمی، یک سیستم Linux قدیمی یا پردازندهٔ قدیمی به کدام بیلد نیاز دارم؟ {#old-systems}
 
-- **Windows 7 SP1 و Windows 8:** `windowslegacy64.zip` (64 بیتی)، `windows32.zip` (32 بیتی)، یا نصب‌کنندهٔ universal که خودش بیلد legacy را انتخاب می‌کند.
-- **Mac با پردازندهٔ Intel و macOS 11 تا 14.3:** `macoslegacy-amd64.zip`. نسخه‌های قدیمی‌تر macOS پشتیبانی نمی‌شوند: 1.4.6 آخرین نسخه برای macOS 10.15 است.
+- **Windows 7 SP1، 8، 8.1 و Windows 10 پیش از 1809:** `windows64.zip` (64 بیتی؛ تا نسخهٔ 1.4.7: `windowslegacy64.zip`)، `windows32.zip` (32 بیتی)، یا نصب‌کنندهٔ universal.
+- **Mac با پردازندهٔ Intel و macOS 11 تا 14.3:** `macos-amd64.zip` (تا نسخهٔ 1.4.7: `macoslegacy-amd64.zip`). نسخه‌های قدیمی‌تر macOS پشتیبانی نمی‌شوند: 1.4.6 آخرین نسخه برای macOS 10.15 است.
 - **توزیع‌های قدیمی‌تر Linux** (Debian 10، Ubuntu 20.04، RHEL 8): هر بیلد Linux، اسکریپت نصب یا مخزن‌ها.
-- **پردازنده‌های بدون SSE4.2:** در Windows، `windowslegacy64.zip`. بیلدهای Linux به SSE4.2 نیاز ندارند ([#845](https://github.com/throneproj/Throne/issues/845)).
+- **پردازنده‌های بدون SSE4.2:** هر بیلد Windows یا Linux. هیچ‌کدام به SSE4.2 نیاز ندارند ([#845](https://github.com/throneproj/Throne/issues/845)).
+- **نمایه‌های Naive:** به Windows 10 یا جدیدتر نیاز دارند و در Windows 7، 8 و 8.1 با `naive outbound requires Windows 10 or later` شکست می‌خورند. `windows32.zip` شامل Naive نیست؛ در آن، این نمایه‌ها با `naive outbound is not included in this build` شکست می‌خورند.
 
 جدول صفحهٔ [دانلود](@/downloads.fa.md) حداقل سیستم لازم برای هر فایل را فهرست می‌کند.

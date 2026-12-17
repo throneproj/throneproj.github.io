@@ -12,9 +12,8 @@ toc = true
 | Ваш компьютер | Файл |
 |---|---|
 | Любой компьютер с Windows, если вы не уверены | `Throne-<version>-windows-universal-installer.exe` |
-| Windows 10 1809 или новее, x64 | `Throne-<version>-windows64.zip` |
+| Windows 7 SP1 или новее, x64 | `Throne-<version>-windows64.zip` (до версии 1.4.7 включительно для Windows с 7 SP1 по 10 1803: `…-windowslegacy64.zip`) |
 | Windows на ARM64 | `Throne-<version>-windows-arm64.zip` |
-| От Windows 7 SP1 до Windows 10 1803 (x64) или процессор без SSE4.2 | `Throne-<version>-windowslegacy64.zip` |
 | 32-битная (x86) Windows 7 SP1 или новее | `Throne-<version>-windows32.zip` |
 
 ### Установщик {#windows-installer}
@@ -33,9 +32,8 @@ toc = true
 
 | Ваш Mac | Файл |
 |---|---|
-| Apple Silicon, macOS 14.4 или новее | `Throne-<version>-macos-arm64.zip` |
-| Intel, macOS 14.4 или новее | `Throne-<version>-macos-amd64.zip` |
-| Intel, macOS с 11 по 14.3 | `Throne-<version>-macoslegacy-amd64.zip` |
+| Apple Silicon, macOS 11 или новее | `Throne-<version>-macos-arm64.zip` |
+| Intel, macOS 11 или новее | `Throne-<version>-macos-amd64.zip` (до версии 1.4.7 включительно для macOS с 11 по 14.3: `…-macoslegacy-amd64.zip`) |
 
 Установите ZIP-архив так, или используйте [Homebrew](#homebrew), который сделает это за вас:
 
@@ -164,7 +162,7 @@ scoop install extras/throne
 brew install --cask throneproj/tap/throne
 ```
 
-В официальный tap попадает каждый стабильный релиз. Cask устанавливает `Throne.app` в `/Applications`, снимает флаг карантина и требует macOS 14.4 или новее; на старых Mac с Intel используйте ZIP-архив `macoslegacy`. Всегда указывайте полное имя: `brew install --cask throne` не находит Throne.
+В официальный tap попадает каждый стабильный релиз. Cask устанавливает `Throne.app` в `/Applications`, снимает флаг карантина и требует macOS 11 или новее. Всегда указывайте полное имя: `brew install --cask throne` не находит Throne.
 
 Обновляйте Throne командой `brew upgrade --cask throne`; после этого Throne снова запрашивает права, нужные для режима Tun. `brew uninstall --zap --cask throne` также удаляет ваши данные в `~/Library/Preferences/Throne`.
 
@@ -255,7 +253,7 @@ GOOS=linux GOARCH=amd64 DEST="$PWD/deployment/linux-amd64" ./script/build_go.sh
 cp deployment/linux-amd64/ThroneCore build/
 ```
 
-В macOS добавьте `-DNKR_PACKAGE_MACOS=1` к команде `cmake`, соберите ядро с `GOOS=darwin` и скопируйте `ThroneCore` в `Throne.app/Contents/MacOS/`. Точные шаги для всех платформ, включая набор инструментов cronet-go, версии плагинов protobuf, Windows и legacy-сборки, описаны в `.github/workflows/build.yml` в [репозитории Throne](https://github.com/throneproj/Throne).
+В macOS добавьте `-DNKR_PACKAGE_MACOS=1` к команде `cmake`, соберите ядро с `GOOS=darwin` и скопируйте `ThroneCore` в `Throne.app/Contents/MacOS/`. Точные шаги для всех платформ, включая набор инструментов cronet-go, версии плагинов protobuf, Windows и форки Qt и Go для Windows 7 и macOS 11, описаны в `.github/workflows/build.yml` в [репозитории Throne](https://github.com/throneproj/Throne).
 
 ## Обновление {#updating}
 

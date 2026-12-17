@@ -127,7 +127,7 @@ If Throne was force-closed while `System proxy` was on, the system proxy still p
 
 ### Throne does not start {#no-start}
 
-- **"Incompatible processor. This Qt build requires the following features: sse4.2 popcnt"**: use `windowslegacy64.zip` on Windows. On Linux, update Throne: the Linux builds no longer need SSE4.2 ([FAQ](@/help/faq.md#old-systems)).
+- **"Incompatible processor. This Qt build requires the following features: sse4.2 popcnt"**: update Throne. The Windows and Linux builds no longer need SSE4.2 ([FAQ](@/help/faq.md#old-systems)).
 - **Linux: `Could not load the Qt platform plugin "xcb"`**: with a Throne [built against the Qt of your system](@/get_started/installation.md#build-linux), install `libxcb-cursor0` (Debian, Ubuntu) or `xcb-util-cursor` (Fedora, RHEL) ([#1096](https://github.com/throneproj/Throne/issues/1096)). The `.deb` and `.rpm` packages install every library that their Qt needs, so if a package shows it, update Throne. If the ZIP shows it, start Throne in a terminal with `QT_DEBUG_PLUGINS=1` set: the output names the missing library, which you can install with your package manager.
 - **macOS: "Throne is damaged and can't be opened":** Throne is not signed with an Apple certificate. Move `Throne.app` to `/Applications`, remove the quarantine flag in Terminal, and open Throne again:
 

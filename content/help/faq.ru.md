@@ -89,9 +89,10 @@ ZIP-файл, пакеты `.deb` и `.rpm`, а также репозитори�
 
 ## Какая сборка нужна для Windows 7, старой macOS, старого Linux или старого процессора? {#old-systems}
 
-- **Windows 7 SP1 и Windows 8:** `windowslegacy64.zip` (64-битная система), `windows32.zip` (32-битная) или универсальный установщик, который сам выберет legacy-сборку.
-- **Mac с процессором Intel и macOS с 11 по 14.3:** `macoslegacy-amd64.zip`. Более старые версии macOS не поддерживаются: 1.4.6 — последняя версия для macOS 10.15.
+- **Windows 7 SP1, 8, 8.1 и Windows 10 до версии 1809:** `windows64.zip` (64-битная система; до версии 1.4.7 включительно: `windowslegacy64.zip`), `windows32.zip` (32-битная) или универсальный установщик.
+- **Mac с процессором Intel и macOS с 11 по 14.3:** `macos-amd64.zip` (до версии 1.4.7 включительно: `macoslegacy-amd64.zip`). Более старые версии macOS не поддерживаются: 1.4.6 — последняя версия для macOS 10.15.
 - **Старые дистрибутивы Linux** (Debian 10, Ubuntu 20.04, RHEL 8): любая сборка для Linux, установочный скрипт или репозитории.
-- **Процессоры без SSE4.2:** `windowslegacy64.zip` в Windows. Сборки для Linux не требуют SSE4.2 ([#845](https://github.com/throneproj/Throne/issues/845)).
+- **Процессоры без SSE4.2:** любая сборка для Windows или Linux. Ни одна из них не требует SSE4.2 ([#845](https://github.com/throneproj/Throne/issues/845)).
+- **Профили Naive:** им нужна Windows 10 или новее, а в Windows 7, 8 и 8.1 они завершаются ошибкой `naive outbound requires Windows 10 or later`. В `windows32.zip` нет Naive: там они завершаются ошибкой `naive outbound is not included in this build`.
 
 В таблице на [странице загрузок](@/downloads.ru.md) указаны минимальные требования к системе для каждого файла.

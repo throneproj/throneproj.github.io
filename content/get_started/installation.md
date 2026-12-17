@@ -12,9 +12,8 @@ Get the files from [Downloads](@/downloads.md). For Android, see [Installation &
 | Your computer | File |
 |---|---|
 | Any Windows PC, if you are not sure | `Throne-<version>-windows-universal-installer.exe` |
-| Windows 10 1809 or newer, x64 | `Throne-<version>-windows64.zip` |
+| Windows 7 SP1 or newer, x64 | `Throne-<version>-windows64.zip` (up to 1.4.7, Windows 7 SP1 to 10 1803: `…-windowslegacy64.zip`) |
 | Windows on ARM64 | `Throne-<version>-windows-arm64.zip` |
-| Windows 7 SP1 to Windows 10 1803 (x64), or a processor without SSE4.2 | `Throne-<version>-windowslegacy64.zip` |
 | 32-bit (x86) Windows 7 SP1 or newer | `Throne-<version>-windows32.zip` |
 
 ### Installer {#windows-installer}
@@ -33,9 +32,8 @@ Unlike the installer, a ZIP copy does not open [`throne://` links](@/advanced/de
 
 | Your Mac | File |
 |---|---|
-| Apple Silicon, macOS 14.4 or newer | `Throne-<version>-macos-arm64.zip` |
-| Intel, macOS 14.4 or newer | `Throne-<version>-macos-amd64.zip` |
-| Intel, macOS 11 to 14.3 | `Throne-<version>-macoslegacy-amd64.zip` |
+| Apple Silicon, macOS 11 or newer | `Throne-<version>-macos-arm64.zip` |
+| Intel, macOS 11 or newer | `Throne-<version>-macos-amd64.zip` (up to 1.4.7, macOS 11 to 14.3: `…-macoslegacy-amd64.zip`) |
 
 Install the ZIP like this, or use [Homebrew](#homebrew), which does it for you:
 
@@ -164,7 +162,7 @@ scoop install extras/throne
 brew install --cask throneproj/tap/throne
 ```
 
-The official tap gets every stable release. The cask installs `Throne.app` to `/Applications`, removes the quarantine flag and needs macOS 14.4 or newer; on older Intel Macs, use the `macoslegacy` ZIP. Always use the full name: `brew install --cask throne` does not find Throne.
+The official tap gets every stable release. The cask installs `Throne.app` to `/Applications`, removes the quarantine flag and needs macOS 11 or newer. Always use the full name: `brew install --cask throne` does not find Throne.
 
 Update with `brew upgrade --cask throne`; Throne then asks again for the rights it needs for Tun mode. `brew uninstall --zap --cask throne` also deletes your data in `~/Library/Preferences/Throne`.
 
@@ -255,7 +253,7 @@ GOOS=linux GOARCH=amd64 DEST="$PWD/deployment/linux-amd64" ./script/build_go.sh
 cp deployment/linux-amd64/ThroneCore build/
 ```
 
-On macOS, add `-DNKR_PACKAGE_MACOS=1` to `cmake`, build the core with `GOOS=darwin` and copy `ThroneCore` into `Throne.app/Contents/MacOS/`. The exact steps for every platform, including the cronet-go toolchain, the protobuf plugin versions, Windows and the legacy builds, are in `.github/workflows/build.yml` in the [Throne repository](https://github.com/throneproj/Throne).
+On macOS, add `-DNKR_PACKAGE_MACOS=1` to `cmake`, build the core with `GOOS=darwin` and copy `ThroneCore` into `Throne.app/Contents/MacOS/`. The exact steps for every platform, including the cronet-go toolchain, the protobuf plugin versions, Windows and the Qt and Go forks for Windows 7 and macOS 11, are in `.github/workflows/build.yml` in the [Throne repository](https://github.com/throneproj/Throne).
 
 ## Updating {#updating}
 

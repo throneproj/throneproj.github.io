@@ -12,9 +12,8 @@ toc = true
 | 你的电脑 | 文件 |
 |---|---|
 | 任意 Windows 电脑（不确定时选这个） | `Throne-<version>-windows-universal-installer.exe` |
-| Windows 10 1809 或更高版本，x64 | `Throne-<version>-windows64.zip` |
+| Windows 7 SP1 或更高版本，x64 | `Throne-<version>-windows64.zip`（1.4.7 及更早版本在 Windows 7 SP1 至 Windows 10 1803 上：`…-windowslegacy64.zip`） |
 | ARM64 版 Windows | `Throne-<version>-windows-arm64.zip` |
-| Windows 7 SP1 至 Windows 10 1803（x64），或不支持 SSE4.2 的处理器 | `Throne-<version>-windowslegacy64.zip` |
 | 32 位（x86）Windows 7 SP1 或更高版本 | `Throne-<version>-windows32.zip` |
 
 ### 安装程序 {#windows-installer}
@@ -33,9 +32,8 @@ toc = true
 
 | 你的 Mac | 文件 |
 |---|---|
-| Apple Silicon，macOS 14.4 或更高版本 | `Throne-<version>-macos-arm64.zip` |
-| Intel，macOS 14.4 或更高版本 | `Throne-<version>-macos-amd64.zip` |
-| Intel，macOS 11 至 14.3 | `Throne-<version>-macoslegacy-amd64.zip` |
+| Apple Silicon，macOS 11 或更高版本 | `Throne-<version>-macos-arm64.zip` |
+| Intel，macOS 11 或更高版本 | `Throne-<version>-macos-amd64.zip`（1.4.7 及更早版本在 macOS 11 至 14.3 上：`…-macoslegacy-amd64.zip`） |
 
 按以下步骤安装 ZIP，或者使用 [Homebrew](#homebrew)，它会替你完成这些步骤：
 
@@ -164,7 +162,7 @@ scoop install extras/throne
 brew install --cask throneproj/tap/throne
 ```
 
-官方 tap 会收录每一个稳定版。该 cask 会将 `Throne.app` 安装到 `/Applications` 并移除隔离标记，需要 macOS 14.4 或更高版本；较旧的 Intel Mac 请使用 `macoslegacy` ZIP。请始终使用完整名称：`brew install --cask throne` 找不到 Throne。
+官方 tap 会收录每一个稳定版。该 cask 会将 `Throne.app` 安装到 `/Applications` 并移除隔离标记，需要 macOS 11 或更高版本。请始终使用完整名称：`brew install --cask throne` 找不到 Throne。
 
 使用 `brew upgrade --cask throne` 更新；更新后，Throne 会再次请求 Tun 模式所需的权限。`brew uninstall --zap --cask throne` 还会删除你保存在 `~/Library/Preferences/Throne` 中的数据。
 
@@ -255,7 +253,7 @@ GOOS=linux GOARCH=amd64 DEST="$PWD/deployment/linux-amd64" ./script/build_go.sh
 cp deployment/linux-amd64/ThroneCore build/
 ```
 
-在 macOS 上，请在 `cmake` 命令中添加 `-DNKR_PACKAGE_MACOS=1`，使用 `GOOS=darwin` 构建核心，并将 `ThroneCore` 复制到 `Throne.app/Contents/MacOS/` 中。各平台的具体步骤，包括 cronet-go 工具链、protobuf 插件版本、Windows 和 legacy 版本，见 [Throne 仓库](https://github.com/throneproj/Throne)中的 `.github/workflows/build.yml`。
+在 macOS 上，请在 `cmake` 命令中添加 `-DNKR_PACKAGE_MACOS=1`，使用 `GOOS=darwin` 构建核心，并将 `ThroneCore` 复制到 `Throne.app/Contents/MacOS/` 中。各平台的具体步骤，包括 cronet-go 工具链、protobuf 插件版本、Windows 以及用于 Windows 7 和 macOS 11 的 Qt 和 Go fork，见 [Throne 仓库](https://github.com/throneproj/Throne)中的 `.github/workflows/build.yml`。
 
 ## 更新 {#updating}
 

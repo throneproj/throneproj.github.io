@@ -18,9 +18,9 @@ Throne (formerly Nekoray) is a free, open-source (GPL-3.0) proxy client for Wind
 
 | System | Requirements | Package types |
 |---|---|---|
-| Windows | Windows 10 1809 or newer (x64, ARM64). Windows 7 SP1 or newer with the legacy builds (x64, 32-bit x86). | Installer, portable ZIP |
+| Windows | Windows 7 SP1 or newer (x64, 32-bit x86). Windows 10 1809 or newer (ARM64). | Installer, portable ZIP |
 | Linux | x64 or ARM64, glibc 2.28 or newer, for example Debian 10, Ubuntu 20.04 or RHEL 8. | Portable ZIP, `.deb`, `.rpm`, install script, [APT and RPM repositories](@/get_started/installation.md#apt-repository), [AUR](@/get_started/installation.md#aur) |
-| macOS | macOS 14.4 or newer (Apple Silicon and Intel). macOS 11 or newer with the legacy build (Intel). | ZIP, [Homebrew](@/get_started/installation.md#homebrew) |
+| macOS | macOS 11 or newer (Apple Silicon and Intel). | ZIP, [Homebrew](@/get_started/installation.md#homebrew) |
 | Android | Android 7.0 or newer | APK |
 
 Get the files from [Downloads](@/downloads.md).

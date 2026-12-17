@@ -18,9 +18,9 @@ Throne（前身为 Nekoray）是一款适用于 Windows、Linux 和 macOS 的免
 
 | 系统 | 要求 | 安装包类型 |
 |---|---|---|
-| Windows | Windows 10 1809 或更高版本（x64、ARM64）。使用 legacy 版本时支持 Windows 7 SP1 或更高版本（x64、32 位 x86）。 | 安装程序、便携版 ZIP |
+| Windows | Windows 7 SP1 或更高版本（x64、32 位 x86）。Windows 10 1809 或更高版本（ARM64）。 | 安装程序、便携版 ZIP |
 | Linux | x64 或 ARM64，glibc 2.28 或更高版本，例如 Debian 10、Ubuntu 20.04 或 RHEL 8。 | 便携版 ZIP、`.deb`、`.rpm`、安装脚本、[APT 和 RPM 软件源](@/get_started/installation.zh.md#apt-repository)、[AUR](@/get_started/installation.zh.md#aur) |
-| macOS | macOS 14.4 或更高版本（Apple Silicon 和 Intel）。使用 legacy 版本时支持 macOS 11 或更高版本（Intel）。 | ZIP、[Homebrew](@/get_started/installation.zh.md#homebrew) |
+| macOS | macOS 11 或更高版本（Apple Silicon 和 Intel）。 | ZIP、[Homebrew](@/get_started/installation.zh.md#homebrew) |
 | Android | Android 7.0 或更高版本 | APK |
 
 安装文件请从[下载](@/downloads.zh.md)页面获取。

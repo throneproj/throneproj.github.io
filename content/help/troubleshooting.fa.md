@@ -127,7 +127,7 @@ Get-ChildItem 'HKCU:\Software\Classes\Local Settings\Software\Microsoft\Windows\
 
 ### Throne اجرا نمی‌شود {#no-start}
 
-- **«Incompatible processor. This Qt build requires the following features: sse4.2 popcnt»** (پردازنده ناسازگار است): در Windows از `windowslegacy64.zip` استفاده کنید. در Linux، Throne را به‌روزرسانی کنید: بیلدهای Linux دیگر به SSE4.2 نیاز ندارند ([پرسش‌های متداول](@/help/faq.fa.md#old-systems)).
+- **«Incompatible processor. This Qt build requires the following features: sse4.2 popcnt»** (پردازنده ناسازگار است): Throne را به‌روزرسانی کنید. بیلدهای Windows و Linux دیگر به SSE4.2 نیاز ندارند ([پرسش‌های متداول](@/help/faq.fa.md#old-systems)).
 - **Linux: `Could not load the Qt platform plugin "xcb"`**: اگر Throne [با Qt سیستم شما ساخته شده است](@/get_started/installation.fa.md#build-linux)، `libxcb-cursor0` (Debian، Ubuntu) یا `xcb-util-cursor` (Fedora، RHEL) را نصب کنید ([#1096](https://github.com/throneproj/Throne/issues/1096)). بسته‌های `.deb` و `.rpm` همهٔ کتابخانه‌هایی را که Qt همراهشان نیاز دارد نصب می‌کنند؛ پس اگر یک بسته این خطا را نشان می‌دهد، Throne را به‌روزرسانی کنید. اگر فایل ZIP این خطا را نشان می‌دهد، Throne را با تنظیم `QT_DEBUG_PLUGINS=1` از ترمینال اجرا کنید: خروجی نام کتابخانه‌ای را که وجود ندارد نشان می‌دهد و می‌توانید آن را با مدیر بستهٔ خود نصب کنید.
 - **macOS: «Throne is damaged and can't be opened»** (Throne آسیب دیده است و باز نمی‌شود): Throne با گواهی Apple امضا نشده است. `Throne.app` را به `/Applications` منتقل کنید، پرچم قرنطینه را در Terminal حذف کنید و Throne را دوباره باز کنید:
 

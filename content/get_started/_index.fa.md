@@ -18,9 +18,9 @@ Throne (پیش‌تر با نام Nekoray) یک کلاینت پروکسی رای
 
 | سیستم | پیش‌نیازها | انواع بسته |
 |---|---|---|
-| Windows | Windows 10 1809 یا جدیدتر (x64، ARM64). Windows 7 SP1 یا جدیدتر با بیلدهای legacy (x64، x86 32 بیتی). | نصب‌کننده، ZIP قابل حمل |
+| Windows | Windows 7 SP1 یا جدیدتر (x64، x86 32 بیتی). Windows 10 1809 یا جدیدتر (ARM64). | نصب‌کننده، ZIP قابل حمل |
 | Linux | x64 یا ARM64، glibc 2.28 یا جدیدتر، برای نمونه Debian 10، Ubuntu 20.04 یا RHEL 8. | ZIP قابل حمل، `.deb`، `.rpm`، اسکریپت نصب، [مخزن‌های APT و RPM](@/get_started/installation.fa.md#apt-repository)، [AUR](@/get_started/installation.fa.md#aur) |
-| macOS | macOS 14.4 یا جدیدتر (Apple Silicon و Intel). macOS 11 یا جدیدتر با بیلد legacy (Intel). | ZIP، [Homebrew](@/get_started/installation.fa.md#homebrew) |
+| macOS | macOS 11 یا جدیدتر (Apple Silicon و Intel). | ZIP، [Homebrew](@/get_started/installation.fa.md#homebrew) |
 | Android | Android 7.0 یا جدیدتر | APK |
 
 فایل‌ها را از صفحهٔ [دانلود](@/downloads.fa.md) دریافت کنید.
