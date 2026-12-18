@@ -9,7 +9,7 @@ toc = true
 
 ## 预设与配置档设置 {#presets}
 
-全局默认值位于 `设置`（Settings）→ `预设设置`。在配置档中，`分片`（Fragment）、`多路复用`（Multiplex）、`TLS 技巧`（TLS Tricks）和 `TLS 伪装`（TLS Spoof）一开始都处于 `保持默认`（Keep default），即跟随预设中的 `默认开启`（Default on）。选择其他任何选项都会覆盖预设，因此 `默认开启` 只影响保持在 `保持默认` 的配置档。`TLS 技巧` 和 `TLS 伪装` 位于配置档的 `高级设置`（Advanced Settings）中。
+全局默认值位于 `设置`（Settings）→ `预设设置`。在配置档中，`分片`（Fragment）、`多路复用`（Multiplex）、`TLS 技巧`（TLS Tricks）和 `TLS 伪装`（TLS Spoof）一开始都处于 `保持默认`（Keep default），即跟随预设：其 `默认开启`（Default on），对 `分片` 则是其 `默认`（Default）方法。选择其他任何选项都会覆盖预设，因此预设只影响保持在 `保持默认` 的配置档。`TLS 技巧` 和 `TLS 伪装` 位于配置档的 `高级设置`（Advanced Settings）中。
 
 预设只适用于运行在 sing-box 上的配置档，但 uTLS 的 `默认指纹`（Default Fingerprint）对两个核心都适用，Xray 的多路复用预设则供 `VLESS (Xray)` 配置档使用。参见 [sing-box 与 Xray](@/advanced/xray.zh.md#two-cores)。
 
@@ -19,20 +19,24 @@ toc = true
 
 1. 在一个无法连接或速度很慢的配置档中开启一个选项。
 2. 运行 [URL 测试](@/guides/testing.zh.md#url-test)，再打开几个网站。如果没有改善，就把该选项改回 `保持默认`，然后尝试下一个。
-3. 当某个选项对你的大多数配置档都有帮助时，在 `预设设置` 中开启它的 `默认开启`。
+3. 当某个选项对你的大多数配置档都有帮助时，在 `预设设置` 中把它设为默认。
 
 ## TLS 分片 {#tls-fragment}
 
 审查系统常常会读取 TLS 连接第一条消息（即 ClientHello）中的服务器名称（SNI）。TLS 分片会拆分这条消息，使简单的过滤器无法从单个数据包中读出服务器名称。它只对这类简单的过滤器有效。
 
-在配置档编辑器的 `TLS 伪装设置` 下设置 `分片`（Fragment）。请先尝试 `记录`（Records）：它更轻量，把 ClientHello 拆分为多个 TLS 记录，而不是多个数据包。`握手`（Handshake）把它拆分为多个数据包，`握手 + 记录`（Handshake + Records）两者都做。
+在配置档编辑器的 `TLS 伪装设置` 下设置 `分片`（Fragment）：
 
-`预设设置` → `TLS` → `TLS 分片`（TLS Fragment）中的 `默认开启` 会为保持在 `保持默认` 的配置档开启 `握手`，其中的 `实现`（Implementation）决定 `握手` 的拆分方式：
+- `记录`（Record）把 ClientHello 拆分为两个 TLS 记录，放在一个数据包中发送。请先尝试它：它几乎没有代价。
+- `分段`（Segment）在服务器名称内部把它拆分为两个 TCP 数据包，第一个送达后再发送第二个。
+- `乱序`（Disorder）发送一小段生存时间很短的数据，它会在途中丢失，并在其余部分之后重发，于是过滤器看到的各段顺序是乱的。它只在配置档直接连接服务器时有效：不能经过其他代理，在[链](@/advanced/chains.zh.md)中只能是最上面的一跳。
 
-- `built-in`（默认）：由 sing-box 把 ClientHello 拆分为多个 TCP 数据包。配置档的 `高级设置` → `TLS` → `分片回退延时`（Fragment Fallback Delay），例如 `500ms`，是系统无法测得等待时间时各分片之间的等待时间。
-- `custom`：随机 `大小`（Size，字节，`10-100`）的分片，分片之间有 `睡眠`（Sleep，毫秒，`2-5`）停顿。Naive 配置档只支持这种实现，也不支持 `记录`。
+`预设设置` → `TLS` → `TLS 分片`（TLS Fragment）中的 `默认`（Default）是保持在 `保持默认` 的配置档所用的方法，初始为 `关闭`（Off）。其中的 `实现`（Implementation）决定 `分段` 的拆分方式：
 
-**代价：** 新连接的建立会变慢，而且 `custom` 会关闭该配置档的 TCP Fast Open。
+- `built-in`（默认）：由 sing-box 拆分，如上所述。配置档的 `高级设置` → `TLS` → `分片回退延时`（Fragment Fallback Delay），例如 `500ms`，是系统无法得知第一个数据包是否送达时两个数据包之间的等待时间，例如在 Windows 上没有管理员权限时。
+- `custom`：随机 `大小`（Size，字节，`10-100`）的分片，分片之间有 `睡眠`（Sleep，毫秒，`2-5`）停顿。Naive 配置档只支持这种实现，并且只支持 `分段`。
+
+**代价：** 使用 `分段` 和 `乱序` 时新连接的建立会变慢。`乱序` 和 `custom` 实现会关闭该配置档的 TCP Fast Open。
 
 路由规则也可以对其匹配的连接进行分片，例如直连访问某个被过滤器按名称拦截的网站。参见[规则](@/guides/routing.zh.md#advanced-rules)中的 `分片 TLS`（Fragment TLS）。
 

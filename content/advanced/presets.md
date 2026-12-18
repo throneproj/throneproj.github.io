@@ -9,7 +9,7 @@ Some networks block or slow down proxies by inspecting how each encrypted connec
 
 ## Presets and profile settings {#presets}
 
-`Settings` → `Preset Settings` holds the global defaults. In a profile, `Fragment`, `Multiplex`, `TLS Tricks` and `TLS Spoof` start on `Keep default`, which follows the preset's `Default on`. Any other choice overrides the preset, so `Default on` only affects profiles left on `Keep default`. `TLS Tricks` and `TLS Spoof` are in the profile's `Advanced Settings`.
+`Settings` → `Preset Settings` holds the global defaults. In a profile, `Fragment`, `Multiplex`, `TLS Tricks` and `TLS Spoof` start on `Keep default`, which follows the preset: its `Default on`, or for `Fragment` its `Default` method. Any other choice overrides the preset, so the preset only affects profiles left on `Keep default`. `TLS Tricks` and `TLS Spoof` are in the profile's `Advanced Settings`.
 
 The presets apply only to profiles that run on sing-box, except the uTLS `Default Fingerprint`, which applies to both cores, and the Xray multiplex presets, which `VLESS (Xray)` profiles use. See [sing-box vs Xray](@/advanced/xray.md#two-cores).
 
@@ -19,20 +19,24 @@ Each option works against one blocking method. None helps everywhere, and each c
 
 1. Turn on one option in one profile that fails or is slow.
 2. Run a [URL test](@/guides/testing.md#url-test) and open a few websites. If nothing improves, set the option back to `Keep default` and try the next one.
-3. When an option helps most of your profiles, turn on its `Default on` in `Preset Settings`.
+3. When an option helps most of your profiles, make it the default in `Preset Settings`.
 
 ## TLS fragment {#tls-fragment}
 
 A censor often reads the server name (SNI) in the first message of a TLS connection, the ClientHello. TLS fragment splits that message, so a simple filter cannot read the name from one packet. It only helps against such simple filters.
 
-Set `Fragment` in the profile editor under `TLS Camouflage Settings`. Try `Records` first: it is lighter and splits the ClientHello into TLS records instead of packets. `Handshake` splits it into packets, and `Handshake + Records` does both.
+Set `Fragment` in the profile editor under `TLS Camouflage Settings`:
 
-`Default on` in `Preset Settings` → `TLS` → `TLS Fragment` turns on `Handshake` for profiles left on `Keep default`, and `Implementation` there chooses how `Handshake` splits:
+- `Record` splits the ClientHello into two TLS records sent in one packet. Try it first: it costs almost nothing.
+- `Segment` splits it inside the server name into two TCP packets and sends the second once the first has arrived.
+- `Disorder` sends a small piece with a short lifetime, so it is lost on the way and sent again after the rest, and the filter sees the pieces out of order. It works only when the profile connects to the server directly: not through another proxy, and in a [chain](@/advanced/chains.md) only as the top hop.
 
-- `built-in` (default): sing-box splits the ClientHello into TCP packets. The profile's `Advanced Settings` → `TLS` → `Fragment Fallback Delay`, such as `500ms`, is the wait between pieces when the system cannot measure it.
-- `custom`: pieces of random `Size` (bytes, `10-100`) with `Sleep` pauses (milliseconds, `2-5`). Naive profiles support only this one, and not `Records`.
+`Default` in `Preset Settings` → `TLS` → `TLS Fragment` is the method for profiles left on `Keep default`; it starts on `Off`. `Implementation` there chooses how `Segment` splits:
 
-**Cost:** new connections start more slowly, and `custom` turns off TCP Fast Open for the profile.
+- `built-in` (default): sing-box, as above. The profile's `Advanced Settings` → `TLS` → `Fragment Fallback Delay`, such as `500ms`, is the wait between the two packets when the system cannot tell that the first arrived, such as on Windows without administrator rights.
+- `custom`: pieces of random `Size` (bytes, `10-100`) with `Sleep` pauses (milliseconds, `2-5`). Naive profiles support only this one, and only `Segment`.
+
+**Cost:** new connections start more slowly with `Segment` and `Disorder`. `Disorder` and the `custom` implementation turn off TCP Fast Open for the profile.
 
 A routing rule can also fragment the connections it matches, such as direct connections to a site that a filter blocks by name. See `Fragment TLS` in [Rules](@/guides/routing.md#advanced-rules).
 

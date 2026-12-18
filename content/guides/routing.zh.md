@@ -138,7 +138,7 @@ suffix:example.org
 
 `劫持 DNS`（Hijack DNS）和 `嗅探`（Sniff）只出现在旧版本的规则中，例如旧版本为新配置档添加的 `DNS 查询`（DNS queries）规则。Throne 会自行完成这两项工作，因此可以删除这些规则。
 
-把流量发往某处的选项还带有 `连接选项`（Connection options）。`分片 TLS`（Fragment TLS）的作用与配置档的 [TLS 分片](@/advanced/presets.zh.md#tls-fragment)设置相同，有助于直连访问被过滤器按名称拦截的网站；`伪造 SNI`（Spoof SNI）的作用与 [TLS 伪装](@/advanced/presets.zh.md#tls-spoof)相同。
+把流量发往某处的选项还带有 `连接选项`（Connection options）。`分片 TLS`（Fragment TLS）的作用与配置档的 [TLS 分片](@/advanced/presets.zh.md#tls-fragment)设置相同，有助于直连访问被过滤器按名称拦截的网站。它旁边的输入框是 `分段` 的回退延时，而 `乱序` 只在规则的出站为直连时有效。`伪造 SNI`（Spoof SNI）的作用与 [TLS 伪装](@/advanced/presets.zh.md#tls-spoof)相同。
 
 | 条件 | 匹配内容 |
 | --- | --- |

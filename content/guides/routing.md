@@ -138,7 +138,7 @@ To add a rule, click `New rule` and enter a `Name`. Under `When`, click `+ Add c
 
 `Hijack DNS` and `Sniff` appear only in rules from older versions, such as the `DNS queries` rule they added to new profiles. Throne does both by itself, so you can delete these rules.
 
-The choices that send traffic somewhere also have `Connection options`. `Fragment TLS` works like the [TLS fragment](@/advanced/presets.md#tls-fragment) setting of a profile, which helps direct connections to sites that a filter blocks by name; `Spoof SNI` works like [TLS spoof](@/advanced/presets.md#tls-spoof).
+The choices that send traffic somewhere also have `Connection options`. `Fragment TLS` works like the [TLS fragment](@/advanced/presets.md#tls-fragment) setting of a profile, which helps direct connections to sites that a filter blocks by name. The box beside it is the fallback delay for `Segment`, and `Disorder` works only when the rule's outbound is direct. `Spoof SNI` works like [TLS spoof](@/advanced/presets.md#tls-spoof).
 
 | Conditions | What they match |
 | --- | --- |
