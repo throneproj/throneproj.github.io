@@ -7,7 +7,7 @@ toc = true
 
 ## 仅代理被封锁的网站 {#proxy-only-blocked-sites}
 
-**中国或俄罗斯：** 通过 `路由`（Routing）→ `下载路由配置档`（Download routing profile）下载配置档，然后在 `路由` 菜单中选择 `Proxy China Blocked`、`Proxy Russia Blocked`、`Proxy Antizapret` 或 `Proxy Refilter`。参见[下载现成的配置档](@/guides/routing.zh.md#download-profiles)。
+**中国或俄罗斯：** 通过 `路由`（Routing）→ `下载路由配置档`（Download routing profile）下载配置档，然后在 `路由` 菜单中选择 `Proxy China Blocked` 或 `Proxy Russia Blocked`。参见[下载现成的配置档](@/guides/routing.zh.md#download-profiles)。
 
 **任何国家：** 在 `设置`（Settings）→ `路由设置`（Routing Settings）→ `路由`（Routing）中点击 `新建`（New）→ `结构化配置档`（Structured profile），将 `其余流量`（Everything else goes to）设为 `直连`（Direct），并把被封锁的网站填入 `代理`（Proxy）列表，例如：
 

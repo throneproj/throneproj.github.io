@@ -7,7 +7,7 @@ toc = true
 
 ## پروکسی فقط برای سایت‌های مسدود {#proxy-only-blocked-sites}
 
-**چین یا روسیه:** نمایه‌ها را با `مسیریابی` (Routing) ← `دانلود نمایهٔ مسیریابی` (Download routing profile) دانلود کنید، سپس در منوی `مسیریابی` (Routing) یکی از `Proxy China Blocked`، `Proxy Russia Blocked`، `Proxy Antizapret` یا `Proxy Refilter` را انتخاب کنید. [دانلود نمایه‌های آماده](@/guides/routing.fa.md#download-profiles) را ببینید.
+**چین یا روسیه:** نمایه‌ها را با `مسیریابی` (Routing) ← `دانلود نمایهٔ مسیریابی` (Download routing profile) دانلود کنید، سپس در منوی `مسیریابی` (Routing) `Proxy China Blocked` یا `Proxy Russia Blocked` را انتخاب کنید. [دانلود نمایه‌های آماده](@/guides/routing.fa.md#download-profiles) را ببینید.
 
 **هر کشوری:** در `تنظیمات` (Settings) ← `تنظیمات مسیریابی` (Routing Settings) ← `مسیریابی` (Routing)، روی `جدید` (New) ← `Structured profile` کلیک کنید، `بقیهٔ ترافیک` (Everything else goes to) را روی `مستقیم` (Direct) بگذارید و سایت‌های مسدود را در فهرست `پروکسی` (Proxy) بنویسید، برای نمونه:
 

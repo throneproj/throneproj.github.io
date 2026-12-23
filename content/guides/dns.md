@@ -21,8 +21,10 @@ Throne answers a query in this order:
 
 1. `Predefined Answers` and `Respect hosts file`.
 2. With `Enable FakeIP`, a fake address (see [FakeIP](#fakeip)).
-3. With `Enable DNS routing` (on by default), domains that your routing profile sends direct go to `Direct DNS`. This works for domain rules and `geosite-*` rule-sets, not for IP rules, `geoip-*` rule-sets or your own `.srs` or `.json` files.
-4. Everything else goes to the `Default DNS server`, `remote` by default. If you set it to `direct`, domains that such rules send to the proxy still use `Remote DNS`.
+3. With `Enable DNS routing` (on by default), the rules of your routing profile, from top to bottom. The first rule that names the domain decides: `Direct DNS` if it sends the domain direct, `Remote DNS` if it sends it to the proxy. This works for domain rules and `geosite-*` rule-sets, not for IP rules, `geoip-*` rule-sets, your own `.srs` or `.json` files, or rules with a program or `Invert`.
+4. Everything else goes to the `Default DNS server`: `remote`, `direct` or `auto` (the default). `auto` means `direct` for a routing profile that proxies only listed sites, such as the "Proxy … Blocked" profiles, and `remote` for all others.
+
+`auto` also stays on `remote` when DNS cannot follow the proxy rules: when one of them uses your own `.srs` or `.json` files, a program or `Invert`, or names no site or address, when `Enable DNS routing` is off, or when the running VPN profile has [`Tunnel DNS`](@/advanced/vpn_profiles.md#vpn-options) on `Strict`.
 
 What reaches Throne depends on the mode:
 
@@ -105,7 +107,7 @@ To let other devices on your network use it, for example a router:
 A DNS leak test shows which DNS servers looked up its test names. These results are expected:
 
 - **Your `Remote DNS` provider** (Google by default), or the servers of the active routing profile if it has [its own](#route-dns).
-- **Your internet provider, for sites that go direct.** They are looked up with `Direct DNS`, your system's resolver by default. In system proxy mode or with FakeIP, this includes sites that go direct only because of `Everything else goes to`, as in the "Proxy … Blocked" profiles. Your provider sees direct traffic anyway.
+- **Your internet provider, for sites that go direct.** They are looked up with `Direct DNS`, your system's resolver by default. With the "Proxy … Blocked" profiles, that is every site that is not on their lists. Your provider sees direct traffic anyway.
 - **Your internet provider, in system proxy mode.** Apps can look names up themselves, outside Throne. Use Tun mode if this matters to you.
 - **Your browser's own provider,** when the browser uses secure DNS (DNS over HTTPS).
 - **Your internet provider for most names,** when `Default DNS server` is `direct`.

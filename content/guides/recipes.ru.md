@@ -7,7 +7,7 @@ toc = true
 
 ## Прокси только для заблокированных сайтов {#proxy-only-blocked-sites}
 
-**Китай или Россия:** скачайте профили через `Маршруты` (Routing) → `Скачать профиль маршрутизации` (Download routing profile), затем выберите в меню `Маршруты` профиль `Proxy China Blocked`, `Proxy Russia Blocked`, `Proxy Antizapret` или `Proxy Refilter`. См. [Скачивание готовых профилей](@/guides/routing.ru.md#download-profiles).
+**Китай или Россия:** скачайте профили через `Маршруты` (Routing) → `Скачать профиль маршрутизации` (Download routing profile), затем выберите в меню `Маршруты` профиль `Proxy China Blocked` или `Proxy Russia Blocked`. См. [Скачивание готовых профилей](@/guides/routing.ru.md#download-profiles).
 
 **Любая страна:** в `Настройки` (Settings) → `Настройки маршрутизации` (Routing Settings) → `Маршрутизация` (Routing) нажмите `Создать` (New) → `Структурированный профиль` (Structured profile), установите для `Остальной трафик` (Everything else goes to) значение `Напрямую` (Direct) и впишите заблокированные сайты в список `Прокси` (Proxy), например:
 

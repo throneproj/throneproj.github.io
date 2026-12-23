@@ -29,7 +29,7 @@ Requests marked "Proxy setting" go out directly, unless `Send Throne's own reque
 | Subscription update | Adding or updating a subscription, manually or on schedule | Your provider's URL | Proxy setting |
 | Remote routing profile | Adding or updating one, manually or on schedule | The profile's URL, through the `Remote Rule-set Mirror` for `raw.githubusercontent.com` | Proxy setting |
 | Routing profile list | `Routing` → `Download routing profile` | throneproj/routeprofiles on GitHub, through the mirror | Proxy setting |
-| Rule-sets | A profile needs one that is not cached, and about once a day while a profile runs | GitHub through the `Remote Rule-set Mirror` (`jsDelivr(Cloudflare)` by default), or a `.srs` URL you added | Through the default outbound of the routing profile (directly if it is `block`) |
+| Rule-sets | A profile needs one that is not cached, and about once a day while a profile runs | GitHub through the `Remote Rule-set Mirror` (`jsDelivr(Cloudflare)` by default), or a `.srs` URL you added | Through the default outbound of the routing profile, or through the proxy if that is `Direct` or `Block` |
 | Exit country lookup | After every start of a profile (on by default) | The `Lookup service`; `Automatic` tries `api.ip2location.io`, `ip-api.com`, `ipwho.is`, `ipinfo.io` and `www.cloudflare.com/cdn-cgi/trace` in turn | Always the local proxy port |
 | URL test | Manual or automatic URL tests | The `Latency Test URL` (`http://cp.cloudflare.com/` by default) | Through each tested profile |
 | Exit IP test | `Test` → `Exit IP` | `https://api.ip2location.io/` | Through each tested profile |

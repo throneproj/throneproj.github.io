@@ -7,7 +7,7 @@ toc = true
 
 ## Proxy only blocked sites {#proxy-only-blocked-sites}
 
-**China or Russia:** download the profiles with `Routing` → `Download routing profile`, then choose `Proxy China Blocked`, `Proxy Russia Blocked`, `Proxy Antizapret` or `Proxy Refilter` in the `Routing` menu. See [Download ready-made profiles](@/guides/routing.md#download-profiles).
+**China or Russia:** download the profiles with `Routing` → `Download routing profile`, then choose `Proxy China Blocked` or `Proxy Russia Blocked` in the `Routing` menu. See [Download ready-made profiles](@/guides/routing.md#download-profiles).
 
 **Any country:** in `Settings` → `Routing Settings` → `Routing`, click `New` → `Structured profile`, set `Everything else goes to` to `Direct` and put the blocked sites in the `Proxy` list, for example:
 

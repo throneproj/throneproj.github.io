@@ -29,7 +29,7 @@ Throne 会按照你的配置档和路由规则发送你的流量。它自行发�
 | 订阅更新 | 添加或更新订阅时，手动或定时 | 你的服务商的 URL | 代理设置 |
 | 远程路由配置档 | 添加或更新远程路由配置档时，手动或定时 | 该配置档的 URL；`raw.githubusercontent.com` 上的地址经由 `远程规则集镜像`（Remote Rule-set Mirror）访问 | 代理设置 |
 | 路由配置档列表 | `路由`（Routing）→ `下载路由配置档`（Download routing profile） | GitHub 上的 throneproj/routeprofiles 仓库，经由镜像访问 | 代理设置 |
-| 规则集 | 配置档需要尚未缓存的规则集时，以及配置档运行期间大约每天一次 | 经由 `远程规则集镜像`（默认为 `jsDelivr(Cloudflare)`）访问 GitHub，或你添加的 `.srs` URL | 经由路由配置档的默认出站（默认出站为 `block` 时直接发送） |
+| 规则集 | 配置档需要尚未缓存的规则集时，以及配置档运行期间大约每天一次 | 经由 `远程规则集镜像`（默认为 `jsDelivr(Cloudflare)`）访问 GitHub，或你添加的 `.srs` URL | 经由路由配置档的默认出站；默认出站为 `直连`（Direct）或 `阻止`（Block）时经由代理 |
 | 出口国家查询 | 每次启动配置档后（默认开启） | `Lookup service`；`Automatic` 依次尝试 `api.ip2location.io`、`ip-api.com`、`ipwho.is`、`ipinfo.io` 和 `www.cloudflare.com/cdn-cgi/trace` | 始终经由本地代理端口 |
 | URL 测试 | 手动或自动的 URL 测试 | `延迟测试 URL`（Latency Test URL）（默认为 `http://cp.cloudflare.com/`） | 经由每个被测试的配置档 |
 | 出口 IP 测试 | `测试`（Test）→ `出口 IP`（Exit IP） | `https://api.ip2location.io/` | 经由每个被测试的配置档 |

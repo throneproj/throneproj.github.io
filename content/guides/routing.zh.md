@@ -31,13 +31,12 @@ toc = true
 
 | 配置档 | 作用 |
 | --- | --- |
-| `Bypass China`、`Bypass Iran`、`Bypass Russia` | 除该国的网站和 IP 地址以及你的本地网络外，其余流量全部走代理。 |
-| `Proxy China Blocked`、`Proxy Russia Blocked` | 所有流量都直连，但在该国被封锁的网站除外。 |
-| `Proxy Antizapret`、`Proxy Refilter`（俄罗斯） | 所有流量都直连，但 Antizapret 或 Re:filter 封锁列表中的网站除外。 |
+| `Bypass China`、`Bypass Iran`、`Bypass Russia` | 除该国的网站和 IP 地址以及你的本地网络（包括 `nas.lan` 之类的名称）外，其余流量全部走代理。`Bypass Russia` 仍会代理在俄罗斯被封锁的网站。 |
+| `Proxy China Blocked`、`Proxy Russia Blocked` | 所有流量都直连，但在该国被封锁的网站和 Telegram 的服务器除外。`Proxy Russia Blocked` 还会代理 Discord 的语音服务器。 |
 
 如果你访问的大多数网站都在境外，请使用“Bypass”类配置档。“Proxy … Blocked”类配置档经过你服务器的流量更少，但被封锁却不在列表中的网站将无法打开。
 
-这些列表维护在 [throneproj/routeprofiles](https://github.com/throneproj/routeprofiles) 中。如果下载失败，请另选一个 `远程规则集镜像`（Remote Rule-set Mirror，参见[规则集](#rule-sets)），然后重试。
+这些列表维护在 [throneproj/routeprofiles](https://github.com/throneproj/routeprofiles) 中。如果下载失败，Throne 会使用自带的副本。要获取最新版本，请另选一个 `远程规则集镜像`（Remote Rule-set Mirror，参见[规则集](#rule-sets)），然后在 `路由设置`（Routing Settings）的 `路由`（Routing）标签页上点击 `更新`（Update）。
 
 ## 路由配置档 {#profiles}
 
@@ -163,7 +162,7 @@ suffix:example.org
 - **内置名称**：2000 多个。以 `geosite-` 开头的名称包含域名，例如 `geosite-youtube` 或 `geosite-category-ads-all`。以 `geoip-` 开头的名称包含 IP 范围，例如 `geoip-ir` 或 `geoip-telegram`。编辑器会在你输入时提示名称。
 - **你自己的文件**：任何 sing-box 规则集（二进制或源格式）的 URL。文件名必须包含 `.srs` 或以 `.json` 结尾。
 
-规则集会在配置档启动时下载。`路由`（Routing）→ `更新规则集`（Update rule-sets）会下载最新副本。如果 GitHub 在你的网络中被封锁或速度很慢，请更改 `路由设置`（Routing Settings）→ `路由`（Routing）→ `更新`（Updates）→ `远程规则集镜像`（Remote Rule-set Mirror）。该镜像同样适用于[屏蔽广告](#adblock)的广告列表和存放在 GitHub 上的路由配置档。
+规则集会在配置档启动时通过代理下载，即使 `其余流量`（Everything else goes to）设为 `直连`（Direct）也是如此。`路由`（Routing）→ `更新规则集`（Update rule-sets）会下载最新副本。如果 GitHub 在你的网络中被封锁或速度很慢，请更改 `路由设置`（Routing Settings）→ `路由`（Routing）→ `更新`（Updates）→ `远程规则集镜像`（Remote Rule-set Mirror）。该镜像同样适用于[屏蔽广告](#adblock)的广告列表和存放在 GitHub 上的路由配置档。
 
 ## IP 列表 {#ip-lists}
 

@@ -220,7 +220,7 @@ make
 sudo make install
 ```
 
-`make` 会在你的 Go 版本较旧时下载 Throne 所需的 Go 版本，并下载现成路由配置档所用的规则集。使用 `make RULESETS=0` 时，Throne 会等到某个现成配置档需要这些规则集时再下载它们。`sudo make install` 会将 Throne 安装到 `/usr/local/lib/throne`，将 `throne` 命令安装到 `/usr/local/bin`，并将 Throne 添加到你的应用程序菜单中。你的数据保存在 `~/.config/Throne` 中。要改为安装到 `/usr`，请运行 `sudo make install PREFIX=/usr`。
+`make` 会在你的 Go 版本较旧时下载 Throne 所需的 Go 版本，并下载现成的路由配置档及其规则集。使用 `make RULESETS=0` 时，Throne 会在需要时再下载它们。`sudo make install` 会将 Throne 安装到 `/usr/local/lib/throne`，将 `throne` 命令安装到 `/usr/local/bin`，并将 Throne 添加到你的应用程序菜单中。你的数据保存在 `~/.config/Throne` 中。要改为安装到 `/usr`，请运行 `sudo make install PREFIX=/usr`。
 
 要更新，请再次运行 `git pull`、`make` 和 `sudo make install`。之后，Throne 会再次请求 Tun 模式所需的权限。使用相同的 `PREFIX` 运行 `sudo make uninstall` 会卸载 Throne，并保留你的数据。
 

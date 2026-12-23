@@ -31,13 +31,12 @@ One routing profile is active at a time. Switch it from the list at the top of t
 
 | Profile | What it does |
 | --- | --- |
-| `Bypass China`, `Bypass Iran`, `Bypass Russia` | Proxies everything, except that country's sites and IP addresses and your local network. |
-| `Proxy China Blocked`, `Proxy Russia Blocked` | Sends everything direct, except sites blocked in that country. |
-| `Proxy Antizapret`, `Proxy Refilter` (Russia) | Sends everything direct, except sites on the Antizapret or Re:filter block list. |
+| `Bypass China`, `Bypass Iran`, `Bypass Russia` | Proxies everything, except that country's sites and IP addresses and your local network, including names such as `nas.lan`. `Bypass Russia` still proxies sites that are blocked in Russia. |
+| `Proxy China Blocked`, `Proxy Russia Blocked` | Sends everything direct, except sites blocked in that country and Telegram's servers. `Proxy Russia Blocked` also proxies Discord's voice servers. |
 
 Use a "Bypass" profile if most sites you visit are abroad. A "Proxy … Blocked" profile sends less traffic through your server, but a blocked site that is missing from the list will not load.
 
-The lists are maintained in [throneproj/routeprofiles](https://github.com/throneproj/routeprofiles). If the download fails, choose another `Remote Rule-set Mirror` (see [Rule-sets](#rule-sets)) and try again.
+The lists are maintained in [throneproj/routeprofiles](https://github.com/throneproj/routeprofiles). If the download fails, Throne uses the copies that came with it. To get the current ones, choose another `Remote Rule-set Mirror` (see [Rule-sets](#rule-sets)) and click `Update` on the `Routing` tab of `Routing Settings`.
 
 ## Routing profiles {#profiles}
 
@@ -163,7 +162,7 @@ A rule-set is a list of domains or IP ranges in a separate file. Use it as `rule
 - **Built-in names**: more than 2,000. Names starting with `geosite-` hold domains, such as `geosite-youtube` or `geosite-category-ads-all`. Names starting with `geoip-` hold IP ranges, such as `geoip-ir` or `geoip-telegram`. The editor suggests names as you type.
 - **Your own files**: the URL of any sing-box rule-set, binary or source. The file name must contain `.srs` or end in `.json`.
 
-Rule-sets are downloaded when a profile starts. `Routing` → `Update rule-sets` downloads fresh copies. If GitHub is blocked or slow on your network, change `Routing Settings` → `Routing` → `Updates` → `Remote Rule-set Mirror`. The mirror also applies to the ad list of [Block ads](#adblock) and to routing profiles hosted on GitHub.
+Rule-sets are downloaded when a profile starts, through the proxy even if `Everything else goes to` is `Direct`. `Routing` → `Update rule-sets` downloads fresh copies. If GitHub is blocked or slow on your network, change `Routing Settings` → `Routing` → `Updates` → `Remote Rule-set Mirror`. The mirror also applies to the ad list of [Block ads](#adblock) and to routing profiles hosted on GitHub.
 
 ## IP lists {#ip-lists}
 

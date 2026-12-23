@@ -21,8 +21,10 @@ Throne 按以下顺序应答查询：
 
 1. `预定义回答`（Predefined Answers）和 `尊重 Hosts 文件`（Respect hosts file）。
 2. 开启 `启用 FakeIP`（Enable FakeIP）后，返回虚假地址（参见 [FakeIP](#fakeip)）。
-3. 开启 `启用 DNS 路由`（Enable DNS routing，默认开启）后，路由配置档设为直连的域名交给 `直连 DNS`。这适用于域名规则和 `geosite-*` 规则集，不适用于 IP 规则、`geoip-*` 规则集或你自己的 `.srs`、`.json` 文件。
-4. 其余查询交给 `默认 DNS 服务器`（Default DNS server），默认为 `remote`。如果将其设为 `direct`，此类规则发往代理的域名仍使用 `远程 DNS`。
+3. 开启 `启用 DNS 路由`（Enable DNS routing，默认开启）后，从上到下检查路由配置档的规则，由第一条包含该域名的规则决定：该规则将域名设为直连时使用 `直连 DNS`，发往代理时使用 `远程 DNS`。这适用于域名规则和 `geosite-*` 规则集，不适用于 IP 规则、`geoip-*` 规则集、你自己的 `.srs`、`.json` 文件，也不适用于带有程序条件或 `反转`（Invert）的规则。
+4. 其余查询交给 `默认 DNS 服务器`（Default DNS server）：`remote`、`direct` 或 `auto`（默认）。对于只代理列表内网站的路由配置档（例如“Proxy … Blocked”类配置档），`auto` 相当于 `direct`；对于其他配置档，相当于 `remote`。
+
+当 DNS 无法对应代理规则时，`auto` 也会保持为 `remote`：其中某条规则使用了你自己的 `.srs` 或 `.json` 文件、程序条件或 `反转`（Invert），或者没有指定任何网站或地址；`启用 DNS 路由`（Enable DNS routing）已关闭；或者正在运行的 VPN 配置档将 [`隧道 DNS`](@/advanced/vpn_profiles.zh.md#vpn-options)（Tunnel DNS）设为 `严格`（Strict）。
 
 哪些查询会到达 Throne 取决于模式：
 
@@ -105,7 +107,7 @@ FakeIP 只影响到达 Throne 的查询，因此它在 Tun 模式下有用，在
 DNS 泄漏测试会显示是哪些 DNS 服务器查询了它的测试域名。以下结果属于正常情况：
 
 - **你的远程 DNS 服务商**（默认为 Google），或活动路由配置档[自己的](#route-dns)服务器。
-- **你的运营商（针对直连的网站）。** 这些网站使用 `直连 DNS` 查询，默认即系统的解析器。在系统代理模式下或开启 FakeIP 时，这也包括仅因 `其余流量`（Everything else goes to）才直连的网站，例如“Proxy … Blocked”配置档中的情况。运营商无论如何都能看到直连流量。
+- **你的运营商（针对直连的网站）。** 这些网站使用 `直连 DNS` 查询，默认即系统的解析器。使用“Proxy … Blocked”类配置档时，不在其列表中的网站都属于这种情况。运营商无论如何都能看到直连流量。
 - **你的运营商（系统代理模式下）。** 应用可以绕过 Throne 自行查询名称。如果你在意这一点，请使用 Tun 模式。
 - **浏览器自己的 DNS 服务商**，当浏览器使用安全 DNS（DNS over HTTPS）时。
 - **大多数名称显示为你的运营商**，当 `默认 DNS 服务器`（Default DNS server）设为 `direct` 时。

@@ -220,7 +220,7 @@ make
 sudo make install
 ```
 
-`make` скачивает версию Go, которая нужна Throne, если ваша старше, а также наборы правил готовых профилей маршрутизации. С `make RULESETS=0` Throne скачает их, когда они понадобятся готовому профилю. `sudo make install` устанавливает Throne в `/usr/local/lib/throne`, команду `throne` — в `/usr/local/bin` и добавляет Throne в меню приложений. Ваши данные хранятся в `~/.config/Throne`. Чтобы вместо этого установить Throne в `/usr`, выполните `sudo make install PREFIX=/usr`.
+`make` скачивает версию Go, которая нужна Throne, если ваша старше, а также готовые профили маршрутизации и их наборы правил. С `make RULESETS=0` Throne скачает их, когда они понадобятся. `sudo make install` устанавливает Throne в `/usr/local/lib/throne`, команду `throne` — в `/usr/local/bin` и добавляет Throne в меню приложений. Ваши данные хранятся в `~/.config/Throne`. Чтобы вместо этого установить Throne в `/usr`, выполните `sudo make install PREFIX=/usr`.
 
 Чтобы обновить Throne, снова выполните `git pull`, `make` и `sudo make install`. После этого Throne снова запрашивает права, нужные для режима Tun. `sudo make uninstall` с тем же `PREFIX` удаляет Throne и сохраняет ваши данные.
 

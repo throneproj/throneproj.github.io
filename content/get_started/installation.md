@@ -220,7 +220,7 @@ make
 sudo make install
 ```
 
-`make` downloads the Go version Throne needs if yours is older, and the rule-sets of the route presets. With `make RULESETS=0`, Throne downloads them when a preset needs them. `sudo make install` puts Throne in `/usr/local/lib/throne`, the `throne` command in `/usr/local/bin` and Throne in your application menu. Your data is kept in `~/.config/Throne`. To install to `/usr` instead, run `sudo make install PREFIX=/usr`.
+`make` downloads the Go version Throne needs if yours is older, and the ready-made routing profiles with their rule-sets. With `make RULESETS=0`, Throne downloads those when it needs them. `sudo make install` puts Throne in `/usr/local/lib/throne`, the `throne` command in `/usr/local/bin` and Throne in your application menu. Your data is kept in `~/.config/Throne`. To install to `/usr` instead, run `sudo make install PREFIX=/usr`.
 
 To update, run `git pull`, `make` and `sudo make install` again. Throne then asks again for the rights it needs for Tun mode. `sudo make uninstall`, with the same `PREFIX`, removes Throne and keeps your data.
 

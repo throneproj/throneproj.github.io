@@ -220,7 +220,7 @@ make
 sudo make install
 ```
 
-`make` مجموعه‌قوانین نمایه‌های مسیریابی آماده را دانلود می‌کند و اگر Go شما قدیمی‌تر باشد، نسخهٔ Go مورد نیاز Throne را هم دانلود می‌کند. با `make RULESETS=0`، Throne این مجموعه‌قوانین را وقتی دانلود می‌کند که یک نمایهٔ آماده به آن‌ها نیاز داشته باشد. `sudo make install`، Throne را در `/usr/local/lib/throne` و دستور `throne` را در `/usr/local/bin` نصب می‌کند و Throne را به منوی برنامه‌های شما اضافه می‌کند. داده‌های شما در `~/.config/Throne` نگه داشته می‌شوند. برای نصب در `/usr`، به‌جای آن `sudo make install PREFIX=/usr` را اجرا کنید.
+`make` نمایه‌های مسیریابی آماده و مجموعه‌قوانین آن‌ها را دانلود می‌کند و اگر Go شما قدیمی‌تر باشد، نسخهٔ Go مورد نیاز Throne را هم دانلود می‌کند. با `make RULESETS=0`، Throne این‌ها را وقتی دانلود می‌کند که به آن‌ها نیاز داشته باشد. `sudo make install`، Throne را در `/usr/local/lib/throne` و دستور `throne` را در `/usr/local/bin` نصب می‌کند و Throne را به منوی برنامه‌های شما اضافه می‌کند. داده‌های شما در `~/.config/Throne` نگه داشته می‌شوند. برای نصب در `/usr`، به‌جای آن `sudo make install PREFIX=/usr` را اجرا کنید.
 
 برای به‌روزرسانی، `git pull`، `make` و `sudo make install` را دوباره اجرا کنید. پس از آن، Throne دوباره دسترسی‌های لازم برای حالت Tun را درخواست می‌کند. `sudo make uninstall` با همان `PREFIX`، Throne را حذف می‌کند و داده‌های شما را نگه می‌دارد.
 
