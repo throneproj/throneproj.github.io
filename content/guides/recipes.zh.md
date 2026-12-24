@@ -37,6 +37,27 @@ suffix:example.com
 2. 在 Windows 中打开 `设置`（Settings）→ `移动热点`（Mobile hotspot）→ `从以下位置共享我的 Internet 连接`（Share my internet connection from），然后选择 `throne-tun`。该网卡仅在 `Tun 模式` 开启时存在。
 3. 开启热点。
 
+**如果 Windows 设置中没有显示 `throne-tun`。** Windows 有时会将 `throne-tun` 标记为“No Internet access”，因此不在列表中显示它。此时请直接基于 `throne-tun` 启动热点：先关闭移动热点，并保持 `Tun 模式` 开启，然后在 Windows PowerShell（`powershell.exe`）中运行以下命令，它们在 PowerShell 7 中无法使用：
+
+```powershell
+[Windows.Networking.Connectivity.NetworkInformation,Windows.Networking.Connectivity,ContentType=WindowsRuntime] | Out-Null
+[Windows.Networking.NetworkOperators.NetworkOperatorTetheringManager,Windows.Networking.NetworkOperators,ContentType=WindowsRuntime] | Out-Null
+
+$tunProfile = [Windows.Networking.Connectivity.NetworkInformation]::GetConnectionProfiles() |
+    Where-Object { $_.ProfileName -eq "throne-tun" } | Select-Object -First 1
+$mgr = [Windows.Networking.NetworkOperators.NetworkOperatorTetheringManager]::CreateFromConnectionProfile($tunProfile)
+$mgr.StartTetheringAsync()
+```
+
+此方法同时适用于 Wi-Fi 和 Ethernet 上行连接，并会在物理网卡上保持转发关闭。要停止热点，请在同一个 PowerShell 窗口中运行 `$mgr.StopTetheringAsync()`；要检查转发状态，请运行：
+
+```powershell
+Get-NetIPInterface -AddressFamily IPv4 | Select-Object InterfaceAlias, Forwarding, ConnectionState
+```
+
+- 之后请避免在 Windows 设置中开关移动热点，否则它会将共享源切回物理网卡。
+- 如果物理网卡（例如 `Wi-Fi` 或 `Ethernet`）上的 `Forwarding` 仍为 `Enabled`，请在管理员 PowerShell 中关闭它：`Set-NetIPInterface -InterfaceAlias "Wi-Fi" -AddressFamily IPv4 -Forwarding Disabled`。
+
 如果这样不起作用，请在使用 `Tun 模式` 时关闭热点，或者让设备改用[代理端口](#share-with-devices)。
 
 ## 语音通话和游戏 {#calls-and-games}

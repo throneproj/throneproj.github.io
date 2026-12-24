@@ -37,6 +37,27 @@ suffix:example.com
 2. В Windows откройте `Параметры` (Settings) → `Мобильный хот-спот` (Mobile hotspot) → `Совместное использование интернет-соединения` (Share my internet connection from) и выберите `throne-tun`. Этот адаптер существует, только пока включён `Режим TUN`.
 3. Включите хот-спот.
 
+**Если `throne-tun` отсутствует в параметрах Windows.** Иногда Windows помечает `throne-tun` как «No Internet access» и не показывает его в списке. В этом случае запустите хот-спот напрямую от `throne-tun`: при выключенном мобильном хот-споте и включённом `Режим TUN` выполните эти команды в Windows PowerShell (`powershell.exe`), в PowerShell 7 они не работают:
+
+```powershell
+[Windows.Networking.Connectivity.NetworkInformation,Windows.Networking.Connectivity,ContentType=WindowsRuntime] | Out-Null
+[Windows.Networking.NetworkOperators.NetworkOperatorTetheringManager,Windows.Networking.NetworkOperators,ContentType=WindowsRuntime] | Out-Null
+
+$tunProfile = [Windows.Networking.Connectivity.NetworkInformation]::GetConnectionProfiles() |
+    Where-Object { $_.ProfileName -eq "throne-tun" } | Select-Object -First 1
+$mgr = [Windows.Networking.NetworkOperators.NetworkOperatorTetheringManager]::CreateFromConnectionProfile($tunProfile)
+$mgr.StartTetheringAsync()
+```
+
+Этот способ работает как через Wi-Fi, так и через Ethernet и оставляет пересылку IPv4 выключенной на физическом адаптере. Чтобы остановить хот-спот, выполните `$mgr.StopTetheringAsync()` в том же окне PowerShell, а проверить состояние пересылки можно командой:
+
+```powershell
+Get-NetIPInterface -AddressFamily IPv4 | Select-Object InterfaceAlias, Forwarding, ConnectionState
+```
+
+- Не переключайте потом мобильный хот-спот в параметрах Windows — это вернёт источник раздачи на физический адаптер.
+- Если на физическом адаптере (например, `Wi-Fi` или `Ethernet`) для `Forwarding` всё ещё указано `Enabled`, отключите пересылку в PowerShell от имени администратора: `Set-NetIPInterface -InterfaceAlias "Wi-Fi" -AddressFamily IPv4 -Forwarding Disabled`.
+
 Если это не помогает, выключайте хот-спот, пока используете `Режим TUN` (Tun mode), или подключайте устройства через [порт прокси](#share-with-devices).
 
 ## Голосовые звонки и игры {#calls-and-games}
