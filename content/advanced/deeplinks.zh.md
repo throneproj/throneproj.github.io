@@ -78,7 +78,7 @@ Throne 会先询问，并显示一个默认已勾选的 `自动更新`（Auto up
 throne://route/<base64>
 ```
 
-携带一个完整的路由配置档。要生成这种链接，请在 `路由设置`（Routing Settings）的 `路由`（Routing）标签页中选中该配置档并点击 `导出`（Export）（`Ctrl+C`）。导入的配置档在你从 `路由`（Routing）菜单中选择它之前不会启用。
+携带一个完整的路由配置档。要生成这种链接，请在 `网络设置`（Network Settings）的 `路由`（Routing）标签页中选中该配置档并点击 `导出`（Export）（`Ctrl+C`）。导入的配置档在你从 `路由`（Routing）菜单中选择它之前不会启用。
 
 载荷是一个 JSON 对象的 Base64：
 
@@ -136,7 +136,7 @@ throne://remoteroute/aHR0cHM6Ly9leGFtcGxlLmNvbS9yb3V0ZXMvYnlwYXNzLWlyYW4uanNvbiN
 Throne 会先询问，并为所有配置档显示一个共用的、默认已勾选的 `自动更新` 复选框，然后下载它们。
 
 - 更新会替换配置档的规则和默认出站，但不会更改其名称。
-- 定时更新还需要开启 `路由设置`（Routing Settings）→ `路由`（Routing）→ `更新`（Updates）→ `路由配置档自动更新`（Routing profiles auto update）→ `启用`，该选项默认关闭。参见[远程配置档](@/guides/routing.zh.md#remote-profiles)。
+- 定时更新还需要开启 `网络设置`（Network Settings）→ `路由`（Routing）→ `更新`（Updates）→ `路由配置档自动更新`（Routing profiles auto update）→ `启用`，该选项默认关闭。参见[远程配置档](@/guides/routing.zh.md#remote-profiles)。
 - 位于 `raw.githubusercontent.com` 上的 URL 会通过 `远程规则集镜像`（Remote Rule-set Mirror）下载。在你修改文件后的一段时间内，镜像可能仍提供旧版本。
 
 ## `add`：添加一个代理配置档 {#add}

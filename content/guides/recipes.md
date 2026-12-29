@@ -9,7 +9,7 @@ toc = true
 
 **China or Russia:** download the profiles with `Routing` → `Download routing profile`, then choose `Proxy China Blocked` or `Proxy Russia Blocked` in the `Routing` menu. See [Download ready-made profiles](@/guides/routing.md#download-profiles).
 
-**Any country:** in `Settings` → `Routing Settings` → `Routing`, click `New` → `Structured profile`, set `Everything else goes to` to `Direct` and put the blocked sites in the `Proxy` list, for example:
+**Any country:** in `Settings` → `Network Settings` → `Routing`, click `New` → `Structured profile`, set `Default outbound` to `Direct` and put the blocked sites in the `Proxy` list, for example:
 
 ```text
 ruleset:geosite-youtube
@@ -112,6 +112,6 @@ On the desktop, per-app rules work reliably only in `Tun mode`.
 2. In the `Connections` tab, right-click one of its connections and choose `Proxy`, `Direct`, `Block` or `Specific profile`.
 3. Tick the program, for example `Process Telegram.exe`, click `OK`, then click `Restart` in the notice.
 
-To proxy only some programs, set `Everything else goes to` to `Direct` and put them in the `Proxy` list, for example `processName:Telegram.exe`. To proxy all programs except some, put the exceptions in the `Direct` list. See [Connections tab](@/guides/routing.md#connections-tab) and [Lists](@/guides/routing.md#simple-rules).
+To proxy only some programs, set `Default outbound` to `Direct` and put them in the `Proxy` list, for example `processName:Telegram.exe`. To proxy all programs except some, put the exceptions in the `Direct` list. See [Connections tab](@/guides/routing.md#connections-tab) and [Lists](@/guides/routing.md#simple-rules).
 
 **Android:** choose the apps in `Settings` → `TUN / VPN` → `Apps VPN mode`, or use the `Apps` field of a routing rule. See [Per-app proxy](@/android/modes.md#per-app-proxy).

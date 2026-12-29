@@ -9,7 +9,7 @@ toc = true
 
 **چین یا روسیه:** نمایه‌ها را با `مسیریابی` (Routing) ← `دانلود نمایهٔ مسیریابی` (Download routing profile) دانلود کنید، سپس در منوی `مسیریابی` (Routing) `Proxy China Blocked` یا `Proxy Russia Blocked` را انتخاب کنید. [دانلود نمایه‌های آماده](@/guides/routing.fa.md#download-profiles) را ببینید.
 
-**هر کشوری:** در `تنظیمات` (Settings) ← `تنظیمات مسیریابی` (Routing Settings) ← `مسیریابی` (Routing)، روی `جدید` (New) ← `Structured profile` کلیک کنید، `بقیهٔ ترافیک` (Everything else goes to) را روی `مستقیم` (Direct) بگذارید و سایت‌های مسدود را در فهرست `پروکسی` (Proxy) بنویسید، برای نمونه:
+**هر کشوری:** در `تنظیمات` (Settings) ← `تنظیمات شبکه` (Network Settings) ← `مسیریابی` (Routing)، روی `جدید` (New) ← `Structured profile` کلیک کنید، `خروجی پیش‌فرض` (Default outbound) را روی `مستقیم` (Direct) بگذارید و سایت‌های مسدود را در فهرست `پروکسی` (Proxy) بنویسید، برای نمونه:
 
 ```text
 ruleset:geosite-youtube
@@ -112,6 +112,6 @@ ip:10.20.0.0/16
 2. در زبانهٔ `اتصال‌ها` (Connections)، روی یکی از اتصال‌های آن راست‌کلیک کنید و `پروکسی` (Proxy)، `مستقیم` (Direct)، `Block` یا `Specific profile` را انتخاب کنید.
 3. برنامه را تیک بزنید، برای مثال `Process Telegram.exe`، روی `تایید` (OK) کلیک کنید و سپس در اعلان روی `Restart` کلیک کنید.
 
-برای اینکه فقط برخی برنامه‌ها از پروکسی بروند، `بقیهٔ ترافیک` (Everything else goes to) را روی `مستقیم` (Direct) بگذارید و آن‌ها را در فهرست `پروکسی` (Proxy) قرار دهید، برای نمونه `processName:Telegram.exe`. برای اینکه همهٔ برنامه‌ها به‌جز برخی از پروکسی بروند، استثناها را در فهرست `مستقیم` (Direct) قرار دهید. [زبانهٔ اتصال‌ها](@/guides/routing.fa.md#connections-tab) و [فهرست‌ها](@/guides/routing.fa.md#simple-rules) را ببینید.
+برای اینکه فقط برخی برنامه‌ها از پروکسی بروند، `خروجی پیش‌فرض` (Default outbound) را روی `مستقیم` (Direct) بگذارید و آن‌ها را در فهرست `پروکسی` (Proxy) قرار دهید، برای نمونه `processName:Telegram.exe`. برای اینکه همهٔ برنامه‌ها به‌جز برخی از پروکسی بروند، استثناها را در فهرست `مستقیم` (Direct) قرار دهید. [زبانهٔ اتصال‌ها](@/guides/routing.fa.md#connections-tab) و [فهرست‌ها](@/guides/routing.fa.md#simple-rules) را ببینید.
 
 **Android:** برنامه‌ها را در `تنظیمات` (Settings) ← `TUN / VPN` ← `تانل‌کردن اپلیکیشن‌ها` (Apps VPN mode) انتخاب کنید، یا از فیلد `برنامه‌ها` (Apps) یک قانون مسیریابی استفاده کنید. [پروکسی به‌تفکیک برنامه](@/android/modes.fa.md#per-app-proxy) را ببینید.

@@ -78,7 +78,7 @@ Throne asks first, with a ticked `Auto update` checkbox, then creates the group 
 throne://route/<base64>
 ```
 
-Carries a whole routing profile. To create one, select the profile on the `Routing` tab of `Routing Settings` and click `Export` (`Ctrl+C`). The imported profile does not become active until you choose it in the `Routing` menu.
+Carries a whole routing profile. To create one, select the profile on the `Routing` tab of `Network Settings` and click `Export` (`Ctrl+C`). The imported profile does not become active until you choose it in the `Routing` menu.
 
 The payload is the Base64 of a JSON object:
 
@@ -136,7 +136,7 @@ throne://remoteroute/aHR0cHM6Ly9leGFtcGxlLmNvbS9yb3V0ZXMvYnlwYXNzLWlyYW4uanNvbiN
 Throne asks first, with one ticked `Auto update` checkbox for all the profiles, then downloads them.
 
 - An update replaces the rules and the default outbound of a profile, not its name.
-- Scheduled updates also need `Routing Settings` → `Routing` → `Updates` → `Routing profiles auto update` → `Enable`, which is off by default. See [Remote profiles](@/guides/routing.md#remote-profiles).
+- Scheduled updates also need `Network Settings` → `Routing` → `Updates` → `Routing profiles auto update` → `Enable`, which is off by default. See [Remote profiles](@/guides/routing.md#remote-profiles).
 - URLs on `raw.githubusercontent.com` are downloaded through the `Remote Rule-set Mirror`, which may serve an older copy for a while after you change the file.
 
 ## `add`: add one proxy profile {#add}

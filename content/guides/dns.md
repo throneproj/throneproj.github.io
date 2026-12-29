@@ -33,7 +33,7 @@ What reaches Throne depends on the mode:
 
 ## Settings {#settings}
 
-Open `Settings` → `Routing Settings` → `DNS`. Changes apply after you click `OK` and restart the connection. The active routing profile can replace some of these settings, see [DNS per routing profile](#route-dns).
+Open `Settings` → `Network Settings` → `DNS`. Changes apply after you click `OK` and restart the connection. The active routing profile can replace some of these settings, see [DNS per routing profile](#route-dns).
 
 `Remote DNS` and `Direct DNS` are lists. `Add` offers common servers, `Recent` ones and `Custom address`; drag a row to change the order, and double-click it to edit it. Throne asks all servers of a list at once and uses the fastest answer. Only the first `Direct DNS` server, marked "Also resolves proxy server addresses", looks up the addresses of your proxy servers.
 
@@ -78,14 +78,14 @@ Keep a server with the tag `dns-direct` in a custom DNS object. Throne uses it t
 
 A routing profile can have its own DNS servers, which replace the global ones while it is the active routing profile, for example a `Direct DNS` that works in the profile's country.
 
-1. Open the profile: `Settings` → `Routing Settings` → `Routing` → `Edit`, `Routing` → `Edit current profile`, or right-click it at the top of the `Routing` menu.
+1. Open the profile: `Settings` → `Network Settings` → `Routing` → `Edit`, `Routing` → `Edit current profile`, or right-click it in the `Routing` menu.
 2. On its `DNS` tab, choose `Use custom DNS settings`, change the settings and click `Save`.
 
 The tab covers the two server lists and their `Disable IPv6` boxes, `Default DNS server`, `Enable DNS routing` and the FakeIP settings. The rest comes from the global `DNS` tab, and `Use custom DNS object` is ignored while such a profile is active.
 
 - A [group's own routing profile](@/guides/routing.md#group-routing) brings its DNS settings while a profile of that group runs.
 - Remote profiles and [routing profiles from a subscription](@/guides/routing.md#subscription-routing) keep their DNS settings when they update. Throne never takes DNS settings from the URL or the subscription.
-- A `throne://route/` link carries the DNS settings, and `Import` in `Routing Settings` names the servers before it imports. Check them: they see every name you look up while the profile is active.
+- A `throne://route/` link carries the DNS settings, and `Import` in `Network Settings` names the servers before it imports. Check them: they see every name you look up while the profile is active.
 
 ## DNS server for other devices {#dns-server}
 

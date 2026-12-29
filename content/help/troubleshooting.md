@@ -42,8 +42,8 @@ A mobile hotspot, virtual machines, Docker or a work VPN can stop working while 
 
 ### Sites do not open, or the log shows DNS errors {#dns-errors}
 
-1. In `Settings` → `Routing Settings` → `DNS`, `Remote DNS` must be reachable through your proxy, and `Direct DNS` must work without it. Try one of the preset servers.
-2. If your network has no IPv6, do not use `ipv6_only` in `Default Domain Strategy` or `Resolve Domain Strategy` in `Routing Settings` → `Routing` → `Domain Strategy` ([#1743](https://github.com/throneproj/Throne/issues/1743)). Leave them empty, or use `prefer_ipv4`.
+1. In `Settings` → `Network Settings` → `DNS`, `Remote DNS` must be reachable through your proxy, and `Direct DNS` must work without it. Try one of the preset servers.
+2. If your network has no IPv6, do not use `ipv6_only` in `Default Domain Strategy` or `Resolve Domain Strategy` in `Network Settings` → `Routing` → `Domain Strategy` ([#1743](https://github.com/throneproj/Throne/issues/1743)). Leave them empty, or use `prefer_ipv4`.
 
 ### A leak test shows my ISP's DNS {#dns-leak}
 

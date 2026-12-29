@@ -55,14 +55,14 @@ TLS 伪装、Tailscale 和额外核心（Extra Core）配置、OTP 管理器、�
 | Throne 桌面版 | Throne for Android |
 | --- | --- |
 | `分组`（Groups）→ `管理分组`（Manage Groups） | 侧边菜单 → `分组`（Groups） |
-| `路由`（Routing）→ `路由设置`（Routing Settings）→ `路由`（Route）标签页 | 侧边菜单 → `路由`（Routing） |
+| `路由`（Routing）→ `网络设置`（Network Settings）→ `路由`（Routing）标签页 | 侧边菜单 → `路由`（Routing） |
 | `路由` → `下载路由配置档`（Download routing profile） | `路由` → + → `内置路由配置`（Built-in profiles） |
 | `路由` → `更新规则集`（Update rule-sets） | `路由` → `更新`（Update）→ `更新规则集` |
 | `路由` → `路由查询`（Route lookup） | `路由` → ⋮ → `路由查询` |
-| `路由设置` → `路由` → `IP 列表`（IP Lists）→ `管理 IP 列表`（Manage IP lists） | `路由` → ⋮ → `IP 列表`（IP lists） |
-| `路由设置` → `通用`（Common）标签页 | `设置`（Settings）→ `路由`（Routing） |
-| `路由设置` → `DNS` 标签页 | `设置` → `DNS` |
-| `路由设置` → `Warp` 标签页 | `设置` → `路由` → `WARP` |
+| `网络设置` → `路由` → `IP 列表`（IP Lists）→ `管理 IP 列表`（Manage IP lists） | `路由` → ⋮ → `IP 列表`（IP lists） |
+| `网络设置` → `路由` → `域名策略`（Domain Strategy）和 `更新`（Updates） | `设置`（Settings）→ `路由`（Routing） |
+| `网络设置` → `DNS` 标签页 | `设置` → `DNS` |
+| `网络设置` → `WARP` 标签页 | `设置` → `路由` → `出口方式`（Exit through） |
 | `设置`（Settings）→ `Tun 设置`（Tun Settings） | `设置` → `TUN / VPN` |
 | `设置` → `预设设置`（Preset Settings） | `设置` → `预设`（Presets） |
 | `设置` → `基本设置`（Basic Settings）→ `订阅`（Subscription） | `设置` → `订阅`（Subscriptions） |

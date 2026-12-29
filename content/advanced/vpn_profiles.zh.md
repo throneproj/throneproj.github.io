@@ -61,7 +61,7 @@ OTP 条目会包含在[备份](@/guides/backup.zh.md#backup-restore)中（`OTP �
 
 路由配置档可以在你运行的配置档之外，同时启动 OpenVPN 或 OpenConnect 配置档。发往 VPN 所通告网络的流量经由 VPN 传输，其余流量按路由配置档处理。
 
-1. 打开 `路由`（Routing）→ `路由设置`（Routing Settings）→ `路由`（Routing），选中你正在使用的路由配置档，点击 `编辑`（Edit）。
+1. 打开 `路由`（Routing）→ `网络设置`（Network Settings）→ `路由`（Routing），选中你正在使用的路由配置档，点击 `编辑`（Edit）。
 2. 在 `端点`（Endpoints）标签页中选择该 VPN 配置档，点击 `添加`（Add），然后点击 `保存`（Save）。拥有 OpenVPN 或 OpenConnect 配置档后，该标签页才会出现。
 3. 确认该路由配置档处于启用状态，然后启动你平时使用的配置档，VPN 会随之启动。
 

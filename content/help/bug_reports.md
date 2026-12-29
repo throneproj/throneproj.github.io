@@ -28,6 +28,8 @@ Issues are public. Remove subscription URLs, tokens, passwords, UUIDs, private k
 
 ### Desktop {#desktop-logs}
 
+The simplest way to get the log is `Settings` → `Basic Settings` → `Diagnostics` → `Save logs`. It saves the log of this session as one file.
+
 The `Logs` tab at the bottom of the main window shows the log, and Throne writes the same lines to `logs/throne.log` in the config folder (`Settings` → `Open config folder`). The file starts again every time Throne starts, so copy it before you restart.
 
 To record a detailed log:
@@ -35,7 +37,7 @@ To record a detailed log:
 1. In `Settings` → `Basic Settings` → `Logs` → `Log Level`, set `sing-box Log level` to `debug`, and for Xray profiles also `Xray Log level`.
 2. Raise `Max log lines`, for example to `2000`, so that Throne does not drop log lines.
 3. Click `OK` and restart Throne with `Restart` → `Restart program` in the tray menu.
-4. Reproduce the problem and attach `logs/throne.log`. If you copy from the `Logs` tab instead, close its filter bar first.
+4. Reproduce the problem, click `Save logs` and attach the saved file. If you copy from the `Logs` tab instead, close its filter bar first.
 5. Set the log levels back to `info` (sing-box) and `warning` (Xray).
 
 After a crash, attach `logs/crashed-<date>-<time>.log`, and on Windows the `.txt` and `.dmp` files from the `crashes` folder.
@@ -66,7 +68,7 @@ Use the issue template and fill in every field:
 | Mode | `Tun mode`, `System proxy` or both, and whether the [kill switch](@/advanced/kill_switch.md) is on. |
 | Profile type | The `Type` column, for example `VLESS (Xray)`. Not the link. |
 
-For routing problems, use the `Routing Issue` template and add your routing profile: in `Settings` → `Routing Settings` → `Routing`, select it and click `Export` to copy a `throne://route/…` link. Check it for private domains and addresses first.
+For routing problems, use the `Routing Issue` template and add your routing profile: in `Settings` → `Network Settings` → `Routing`, select it and click `Export` to copy a `throne://route/…` link. Check it for private domains and addresses first.
 
 If a developer asks for your configuration, right-click the profile → `Share` → `Export config` and copy the `sing-box` tab, or the `Xray` tab if asked. Replace passwords, UUIDs, keys and server addresses with `xxxx` first.
 

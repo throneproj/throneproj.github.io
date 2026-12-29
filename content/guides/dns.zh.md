@@ -33,7 +33,7 @@ Throne 按以下顺序应答查询：
 
 ## 设置 {#settings}
 
-打开 `设置`（Settings）→ `路由设置`（Routing Settings）→ `DNS`。点击 `确定`（OK）并重启连接后，更改才会生效。活动的路由配置档可以替换其中一部分设置，参见[按路由配置档设置 DNS](#route-dns)。
+打开 `设置`（Settings）→ `网络设置`（Network Settings）→ `DNS`。点击 `确定`（OK）并重启连接后，更改才会生效。活动的路由配置档可以替换其中一部分设置，参见[按路由配置档设置 DNS](#route-dns)。
 
 `远程 DNS` 和 `直连 DNS` 都是列表。`添加`（Add）提供常用服务器、`最近使用`（Recent）的服务器和 `自定义地址`（Custom address）；拖动某一行可以调整顺序，双击它可以编辑。Throne 会同时询问一个列表中的所有服务器，并采用最快的应答。只有第一个 `直连 DNS` 服务器（标有“也用于解析代理服务器地址”（Also resolves proxy server addresses））会查询你的代理服务器的地址。
 
@@ -78,14 +78,14 @@ FakeIP 只影响到达 Throne 的查询，因此它在 Tun 模式下有用，在
 
 路由配置档可以使用自己的 DNS 服务器，在它作为活动路由配置档期间取代全局服务器，例如一个在该配置档所针对的国家可用的 `直连 DNS`。
 
-1. 打开配置档：`设置`（Settings）→ `路由设置`（Routing Settings）→ `路由`（Routing）→ `编辑`（Edit）、`路由`（Routing）→ `编辑当前配置档`（Edit current profile），或在 `路由` 菜单顶部右键点击它。
+1. 打开配置档：`设置`（Settings）→ `网络设置`（Network Settings）→ `路由`（Routing）→ `编辑`（Edit）、`路由`（Routing）→ `编辑当前配置档`（Edit current profile），或在 `路由` 菜单中右键点击它。
 2. 在它的 `DNS` 标签页上选择 `使用自定义 DNS 设置`（Use custom DNS settings），修改设置后点击 `保存`（Save）。
 
 该标签页包含两个服务器列表及其 `禁用 IPv6`（Disable IPv6）复选框、`默认 DNS 服务器`（Default DNS server）、`启用 DNS 路由`（Enable DNS routing）以及 FakeIP 设置。其余设置取自全局的 `DNS` 标签页；这样的配置档处于活动状态时，`使用自定义 DNS 对象`（Use custom DNS object）会被忽略。
 
 - [分组自己的路由配置档](@/guides/routing.zh.md#group-routing)会在该分组的配置档运行期间带来它的 DNS 设置。
 - 远程配置档和[订阅提供的路由配置档](@/guides/routing.zh.md#subscription-routing)在更新时会保留自己的 DNS 设置。Throne 从不从 URL 或订阅获取 DNS 设置。
-- `throne://route/` 链接会携带 DNS 设置，`路由设置`（Routing Settings）中的 `导入`（Import）会在导入前列出这些服务器。请核对它们：该配置档处于活动状态时，你查询的每个名称都会经过这些服务器。
+- `throne://route/` 链接会携带 DNS 设置，`网络设置`（Network Settings）中的 `导入`（Import）会在导入前列出这些服务器。请核对它们：该配置档处于活动状态时，你查询的每个名称都会经过这些服务器。
 
 ## 供其他设备使用的 DNS 服务器 {#dns-server}
 

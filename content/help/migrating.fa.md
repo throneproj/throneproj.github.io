@@ -12,10 +12,10 @@ toc = true
 | منوی `Server` | روی فهرست نمایه‌ها راست‌کلیک کنید. |
 | منوی `Preferences` | دکمهٔ `تنظیمات` (Settings) در نوار ابزار. |
 | `Tun Settings` → `Bypass Process Name` | قوانین `processName:` در فهرست `مستقیم` (Direct) نمایهٔ مسیریابی شما، برای مثال `processName:game.exe`. |
-| `Tun Settings` → `Whitelist mode` | نمایهٔ مسیریابی‌ای که `بقیهٔ ترافیک` (Everything else goes to) آن روی `مستقیم` (Direct) تنظیم شده است، و برنامه‌ها یا سایت‌ها در فهرست `پروکسی` (Proxy). |
+| `Tun Settings` → `Whitelist mode` | نمایهٔ مسیریابی‌ای که `خروجی پیش‌فرض` (Default outbound) آن روی `مستقیم` (Direct) تنظیم شده است، و برنامه‌ها یا سایت‌ها در فهرست `پروکسی` (Proxy). |
 | `Tun Settings` → `Bypass CIDR` | `تنظیمات Tun` (Tun Settings) ← `Private Range Bypass`، یا قوانین `ip:` در فهرست `مستقیم`. |
 | یک `Preset` مسیریابی برای کشورتان | `مسیریابی` (Routing) ← `دانلود نمایهٔ مسیریابی` (Download routing profile). |
-| `Default Outbound` روی `bypass` | `بقیهٔ ترافیک` (Everything else goes to) روی `مستقیم` (Direct) در نمایهٔ مسیریابی. |
+| `Default Outbound` روی `bypass` | `خروجی پیش‌فرض` (Default outbound) روی `مستقیم` (Direct) در نمایهٔ مسیریابی. |
 | پوسته‌هایی مانند FlatGray، LightBlue و BlackSoft | `تنظیمات پایه` (Basic Settings) ← `ظاهر` (Appearance) ← `پوسته` (Theme). |
 | `Copy links of selected (Neko Links)` | لینک‌های اشتراک‌گذاری استاندارد. Throne نمی‌تواند لینک‌های `nekoray://` یا `sn://` را بخواند. |
 | `ربایش` (Hijack) یا `دی‌ان‌اس سیستم` (System DNS) (Throne 1.3.2 و قدیمی‌تر) | `حالت Tun` (Tun mode). |

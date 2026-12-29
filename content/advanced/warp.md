@@ -43,7 +43,7 @@ Your device → the profile you start → WARP → Internet. Websites then see a
 
 ## Generate a WARP config {#generate}
 
-1. Open `Routing` → `Routing Settings` → `Exit` tab.
+1. Open `Routing` → `Network Settings` → `WARP` tab.
 2. Choose the `Mode`: `WireGuard`, `MASQUE` or `AmneziaWG`.
 3. Click `Generate WARP config` and accept the Cloudflare WARP terms the first time.
 4. When the button shows "Success!", click `OK`.
@@ -74,26 +74,26 @@ In `Advanced` → `Registration`, `Registration Domains` lists Cloudflare API do
 
 ## Turn WARP on {#enable}
 
-Choose `Routing` → `Exit through` → `Cloudflare WARP`, or the same choice on the `Exit` tab of `Routing Settings`. `Selected profile` turns WARP off again. A running profile restarts with the new setting.
+Tick `Routing` → `Enable WARP`, and untick it to turn WARP off again. A running profile restarts with the new setting. The `WARP` tab of `Network Settings` has the same option; if you change it there, restart a running profile yourself.
 
 If the current mode has no config, or `AmneziaWG` has no signature, WARP cannot be turned on: generate one first. To check that WARP works, open a website that shows your IP address: it should show a Cloudflare address.
 
 ## Skip the exit for some traffic {#warp-bypass}
 
-`Proxy without exit` sends traffic through your profile without the WARP hop. Set it in the routing profile editor (`Routing` → `Edit current profile`):
+`Bypass WARP` sends traffic through your profile without the WARP hop. Set it in the routing profile editor (`Routing` → `Edit current profile`):
 
-| Goal | `Everything else goes to` | Put the sites in |
+| Goal | `Default outbound` | Put the sites in |
 | --- | --- | --- |
-| Most traffic through WARP, some sites without it | `Proxy` | the `Proxy without exit` list |
-| Most traffic without WARP, some sites through it | `Proxy without exit` | the `Proxy` list |
+| Most traffic through WARP, some sites without it | `Proxy` | the `Bypass WARP` list |
+| Most traffic without WARP, some sites through it | `Bypass WARP` | the `Proxy` list |
 
-Rules can send traffic to `Proxy without exit` too (see [Routing](@/guides/routing.md#advanced-rules)). With `Exit through` on `Selected profile`, it works like `Proxy`.
+Rules can send traffic to `Bypass WARP` too (see [Routing](@/guides/routing.md#advanced-rules)). With WARP off, it works like `Proxy`.
 
 ## WARP as a normal profile {#warp-profiles}
 
-A WARP profile, made as in [Connect without a server](#no-server), connects to Cloudflare directly. It can also be a hop in a [chain](@/advanced/chains.md). Keep `Exit through` on `Selected profile` while you use it, or Throne adds a second WARP hop after it.
+A WARP profile, made as in [Connect without a server](#no-server), connects to Cloudflare directly. It can also be a hop in a [chain](@/advanced/chains.md). Keep `Enable WARP` off while you use it, or Throne adds a second WARP hop after it.
 
-The `Mode` in `Routing Settings` does not affect it. [Find WARP endpoint](#find-endpoint) adds junk packets when plain WireGuard is blocked. For the full `AmneziaWG` obfuscation on a WireGuard profile, tick `Enable Amnezia`, click `Amnezia Options`, and set `Junk Packet Count (Jc)` to 4, `Junk Packet Min Size (Jmin)` to 40, `Junk Packet Max Size (Jmax)` to 70, and H1 to H4 to 1, 2, 3 and 4. Then click `Generate QUIC signature`, enter `www.cloudflare.com` and click `OK`.
+The `Mode` in `Network Settings` does not affect it. [Find WARP endpoint](#find-endpoint) adds junk packets when plain WireGuard is blocked. For the full `AmneziaWG` obfuscation on a WireGuard profile, tick `Enable Amnezia`, click `Amnezia Options`, and set `Junk Packet Count (Jc)` to 4, `Junk Packet Min Size (Jmin)` to 40, `Junk Packet Max Size (Jmax)` to 70, and H1 to H4 to 1, 2, 3 and 4. Then click `Generate QUIC signature`, enter `www.cloudflare.com` and click `OK`.
 
 ## Find a working endpoint {#find-endpoint}
 
@@ -115,7 +115,7 @@ From the editor, the search uses the settings in the editor, and the change is s
 
 ## Android {#android}
 
-- The settings are in `Settings` → `Routing` → `WARP` and work as on the desktop, `AmneziaWG` included.
+- The settings are in `Settings` → `Routing` → `Exit through` and work as on the desktop, `AmneziaWG` included. There, `Cloudflare WARP` turns WARP on and `Selected profile` turns it off.
 - If registration is blocked, connect first and turn on `Settings` → `Subscriptions` → `Use proxy`.
 - To switch WARP quickly, open `Settings` → `Routing` → `Current routing profile` and tap `Enable WARP` or `Disable WARP`.
 - `Find WARP endpoint` is in the WireGuard and MASQUE profile editors, below `Generate WARP identity`, and in the ⋮ menu of a WARP profile. From the ⋮ menu, the change is saved at once.

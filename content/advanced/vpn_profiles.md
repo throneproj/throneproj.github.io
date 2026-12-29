@@ -61,7 +61,7 @@ Throne then fills in a fresh code on every connect and answers the server's code
 
 A routing profile can start OpenVPN or OpenConnect profiles next to the profile you run. Traffic to the networks that the VPN advertises goes through the VPN; everything else follows the routing profile.
 
-1. Open `Routing` → `Routing Settings` → `Routing`, select the routing profile you use and click `Edit`.
+1. Open `Routing` → `Network Settings` → `Routing`, select the routing profile you use and click `Edit`.
 2. On the `Endpoints` tab, choose the VPN profile and click `Add`, then `Save`. The tab appears once you have an OpenVPN or OpenConnect profile.
 3. Make sure this routing profile is active, then start your normal profile. The VPN starts with it.
 

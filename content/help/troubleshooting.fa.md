@@ -42,8 +42,8 @@ toc = true
 
 ### سایت‌ها باز نمی‌شوند یا گزارش‌ها خطاهای DNS را نشان می‌دهند {#dns-errors}
 
-1. در `تنظیمات` (Settings) ← `تنظیمات مسیریابی` (Routing Settings) ← `دی‌ان‌اس` (DNS)، `دی ان اس سمت-سرور` (Remote DNS) باید از طریق پروکسی شما در دسترس باشد و `دی ان اس مستقیم` (Direct DNS) باید بدون آن کار کند. یکی از سرورهای ازپیش‌تعیین‌شده را امتحان کنید.
-2. اگر شبکهٔ شما IPv6 ندارد، در `Default Domain Strategy` یا `Resolve Domain Strategy` در `تنظیمات مسیریابی` (Routing Settings) ← `مسیریابی` (Routing) ← `استراتژی دامنه` (Domain Strategy) از `ipv6_only` استفاده نکنید ([#1743](https://github.com/throneproj/Throne/issues/1743)). آن‌ها را خالی بگذارید یا از `prefer_ipv4` استفاده کنید.
+1. در `تنظیمات` (Settings) ← `تنظیمات شبکه` (Network Settings) ← `دی‌ان‌اس` (DNS)، `دی ان اس سمت-سرور` (Remote DNS) باید از طریق پروکسی شما در دسترس باشد و `دی ان اس مستقیم` (Direct DNS) باید بدون آن کار کند. یکی از سرورهای ازپیش‌تعیین‌شده را امتحان کنید.
+2. اگر شبکهٔ شما IPv6 ندارد، در `Default Domain Strategy` یا `Resolve Domain Strategy` در `تنظیمات شبکه` (Network Settings) ← `مسیریابی` (Routing) ← `استراتژی دامنه` (Domain Strategy) از `ipv6_only` استفاده نکنید ([#1743](https://github.com/throneproj/Throne/issues/1743)). آن‌ها را خالی بگذارید یا از `prefer_ipv4` استفاده کنید.
 
 ### تست نشت، DNS ارائه‌دهندهٔ اینترنت من را نشان می‌دهد {#dns-leak}
 

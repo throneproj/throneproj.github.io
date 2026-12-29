@@ -55,7 +55,7 @@ Update checks and downloads always verify GitHub's TLS certificate, even with `I
 
 Requests from a [Throne API](@/advanced/api.md) client are the same requests with the same routes. The web UI of `thronectl` loads nothing from other sites. [Headless Throne](@/headless/_index.md) makes no exit country lookup and downloads missing Xray geo assets without asking.
 
-DNS queries for your apps' traffic go to the servers in `Routing Settings` → `DNS`, or to those of the active routing profile, see [DNS](@/guides/dns.md).
+DNS queries for your apps' traffic go to the servers in `Network Settings` → `DNS`, or to those of the active routing profile, see [DNS](@/guides/dns.md).
 
 **Android:**
 

@@ -55,7 +55,7 @@ Throne 会按照你的配置档和路由规则发送你的流量。它自行发�
 
 来自 [Throne API](@/advanced/api.zh.md) 客户端的请求与上述请求相同，路由方式也相同。`thronectl` 的 Web 界面不会从其他网站加载任何内容。[无界面 Throne](@/headless/_index.zh.md) 不进行出口国家查询，并且会在不询问的情况下下载缺少的 Xray geo 资源。
 
-你的应用流量所产生的 DNS 查询，会发往 `路由设置`（Routing Settings）→ `DNS` 中设置的服务器，或当前路由配置档的服务器，参见 [DNS](@/guides/dns.zh.md)。
+你的应用流量所产生的 DNS 查询，会发往 `网络设置`（Network Settings）→ `DNS` 中设置的服务器，或当前路由配置档的服务器，参见 [DNS](@/guides/dns.zh.md)。
 
 **Android：**
 

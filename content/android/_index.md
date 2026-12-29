@@ -55,14 +55,14 @@ The shared guides show the desktop menus. On Android, the same options are here:
 | Throne desktop | Throne for Android |
 | --- | --- |
 | `Groups` → `Manage Groups` | Drawer → `Groups` |
-| `Routing` → `Routing Settings` → `Route` tab | Drawer → `Routing` |
+| `Routing` → `Network Settings` → `Routing` tab | Drawer → `Routing` |
 | `Routing` → `Download routing profile` | `Routing` → + → `Built-in profiles` |
 | `Routing` → `Update rule-sets` | `Routing` → `Update` → `Update rule-sets` |
 | `Routing` → `Route lookup` | `Routing` → ⋮ → `Route lookup` |
-| `Routing Settings` → `Routing` → `IP Lists` → `Manage IP lists` | `Routing` → ⋮ → `IP lists` |
-| `Routing Settings` → `Common` tab | `Settings` → `Routing` |
-| `Routing Settings` → `DNS` tab | `Settings` → `DNS` |
-| `Routing Settings` → `Warp` tab | `Settings` → `Routing` → `WARP` |
+| `Network Settings` → `Routing` → `IP Lists` → `Manage IP lists` | `Routing` → ⋮ → `IP lists` |
+| `Network Settings` → `Routing` → `Domain Strategy` and `Updates` | `Settings` → `Routing` |
+| `Network Settings` → `DNS` tab | `Settings` → `DNS` |
+| `Network Settings` → `WARP` tab | `Settings` → `Routing` → `Exit through` |
 | `Settings` → `Tun Settings` | `Settings` → `TUN / VPN` |
 | `Settings` → `Preset Settings` | `Settings` → `Presets` |
 | `Settings` → `Basic Settings` → `Subscription` | `Settings` → `Subscriptions` |

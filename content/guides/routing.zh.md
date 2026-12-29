@@ -9,25 +9,25 @@ toc = true
 
 ## 路由的工作原理 {#how-routing-works}
 
-路由配置档由一组规则和 `其余流量`（Everything else goes to）组成，后者是没有任何规则匹配的流量所使用的出站。Throne 从上到下检查这些规则，第一条匹配的规则决定连接的去向。
+路由配置档由一组规则和 `默认出站`（Default outbound）组成，后者是没有任何规则匹配的流量所使用的出站。Throne 从上到下检查这些规则，第一条匹配的规则决定连接的去向。
 
 | 出站 | 流量去向 |
 | --- | --- |
 | `代理`（Proxy） | 经过正在运行的配置档；开启了 WARP 出口时，还会经过该出口。 |
 | `直连`（Direct） | 直接连接互联网。 |
 | `阻止`（Block） | 哪里也不去。连接会被拒绝。 |
-| `不经出口的代理`（Proxy without exit） | 经过正在运行的配置档，但不经过出口。参见[绕过出口](@/advanced/warp.zh.md#warp-bypass)。 |
+| `绕过 WARP`（Bypass WARP） | 经过正在运行的配置档，但不经过 WARP 出口。参见[绕过出口](@/advanced/warp.zh.md#warp-bypass)。 |
 | 已保存的配置档 | 改为经过该配置档。仅可在规则中使用，参见[规则](#advanced-rules)。 |
 
-`路由`（Routing）→ `出口方式`（Exit through）为 `代理` 流量添加最后一跳：`Cloudflare WARP`（参见 [WARP](@/advanced/warp.zh.md)）。`所选配置档`（Selected profile）不添加任何跳点。
+`路由`（Routing）→ `启用 WARP`（Enable WARP）为 `代理` 流量添加最后一跳 Cloudflare WARP，参见 [WARP](@/advanced/warp.zh.md)。
 
-同一时间只有一个路由配置档处于活动状态。可以在 `路由`（Routing）菜单顶部的列表中切换，或通过托盘菜单 → `路由：<name>`（`Routing: <name>`）切换。正在运行的连接会以新规则重启。分组也可以使用自己的路由配置档，参见[按分组设置路由配置档](#group-routing)。
+同一时间只有一个路由配置档处于活动状态。可以在 `路由`（Routing）菜单中切换，或通过托盘菜单 → `路由：<name>`（`Routing: <name>`）切换。正在运行的连接会以新规则重启。分组也可以使用自己的路由配置档，参见[按分组设置路由配置档](#group-routing)。
 
 ## 下载现成的配置档 {#download-profiles}
 
 1. 打开 `路由`（Routing）→ `下载路由配置档`（Download routing profile），然后选择 `China`、`Iran` 或 `Russia`。
 2. 保持勾选 `自动更新`（Auto update），然后点击 `确定`（OK）。
-3. 在 `路由` 菜单顶部选择其中一个新配置档。仅下载并不会启用它。
+3. 在 `路由` 菜单中选择其中一个新配置档。仅下载并不会启用它。
 
 | 配置档 | 作用 |
 | --- | --- |
@@ -36,11 +36,11 @@ toc = true
 
 如果你访问的大多数网站都在境外，请使用“Bypass”类配置档。“Proxy … Blocked”类配置档经过你服务器的流量更少，但被封锁却不在列表中的网站将无法打开。
 
-这些列表维护在 [throneproj/routeprofiles](https://github.com/throneproj/routeprofiles) 中。如果下载失败，Throne 会使用自带的副本。要获取最新版本，请另选一个 `远程规则集镜像`（Remote Rule-set Mirror，参见[规则集](#rule-sets)），然后在 `路由设置`（Routing Settings）的 `路由`（Routing）标签页上点击 `更新`（Update）。
+这些列表维护在 [throneproj/routeprofiles](https://github.com/throneproj/routeprofiles) 中。如果下载失败，Throne 会使用自带的副本。要获取最新版本，请另选一个 `远程规则集镜像`（Remote Rule-set Mirror，参见[规则集](#rule-sets)），然后在 `网络设置`（Network Settings）的 `路由`（Routing）标签页上点击 `更新`（Update）。
 
 ## 路由配置档 {#profiles}
 
-路由配置档在 `设置`（Settings）→ `路由设置`（Routing Settings）的 `路由`（Routing）标签页上管理，`路由`（Routing）菜单的最后一项也能打开它。`路由` → `编辑当前配置档`（Edit current profile）会在编辑器中打开活动配置档，在 `路由` 菜单中右键点击某个配置档则会打开该配置档。编辑器中的 `保存`（Save）会立即保存配置档，`路由设置` 中的 `取消`（Cancel）不会撤销这次保存。如果有连接正在运行，请点击“设置已更改，重启进行应用”提示中的 `重启`（Restart）。
+路由配置档在 `设置`（Settings）→ `网络设置`（Network Settings）的 `路由`（Routing）标签页上管理，`路由`（Routing）菜单的第一项也能打开它。`路由` → `编辑当前配置档`（Edit current profile）会在编辑器中打开活动配置档，在 `路由` 菜单中右键点击某个配置档则会打开该配置档。编辑器中的 `保存`（Save）会立即保存配置档，`网络设置` 中的 `取消`（Cancel）不会撤销这次保存。如果有连接正在运行，请点击“设置已更改，重启进行应用”提示中的 `重启`（Restart）。
 
 配置档分为三种：
 
@@ -51,7 +51,7 @@ toc = true
 创建结构化配置档的步骤：
 
 1. 在 `路由`（Routing）标签页上，点击 `新建`（New）→ `结构化配置档`（Structured profile）。
-2. 输入 `名称`（Name），并选择 `其余流量`（Everything else goes to）。
+2. 输入 `名称`（Name），并选择 `默认出站`（Default outbound）。
 3. 向列表中添加条目或添加规则，然后点击 `保存`（Save）。
 4. 在 `路由`（Routing）菜单中启用它。
 
@@ -68,7 +68,7 @@ Throne 会自行把 DNS 查询交给它的 DNS 处理并嗅探连接，因此新
 
 ## 列表 {#simple-rules}
 
-配置档有四个列表：`直连`（Direct）、`代理`（Proxy）、`阻止`（Block）和 `不经出口的代理`（Proxy without exit）。在配置档的 `规则`（Rules）标签页上，它们是标有 `快速列表`（Quick list）的行；选中其中一行即可编辑它。输入一个条目后按 `Enter` 或点击 `添加`（Add）；粘贴多行会把它们全部添加。双击条目即可编辑它。
+配置档有四个列表：`直连`（Direct）、`代理`（Proxy）、`阻止`（Block）和 `绕过 WARP`（Bypass WARP）。它们并排显示在配置档的 `快速列表`（Quick lists）标签页上。输入一个条目后按 `Enter` 或点击 `添加`（Add）；粘贴多行会把它们全部添加。双击条目即可编辑它。
 
 没有前缀的行会按其形式识别类型：`example.com` 成为域名后缀，`10.0.0.0/8` 成为 IP 范围，`app.exe` 成为程序，完整路径成为程序路径。内置规则集名称和 `.srs` 或 `.json` URL 会成为规则集。前缀则明确指定类型：
 
@@ -91,7 +91,7 @@ Throne 会自行把 DNS 查询交给它的 DNS 处理并嗅探连接，因此新
 进程规则只能看到到达 Throne 的流量。在系统代理模式下，忽略代理的程序根本不会到达 Throne，因此请将进程规则与 `Tun 模式`（Tun mode）配合使用。参见 [Tun 模式](@/guides/tun_mode.zh.md#enable)。
 {% end %}
 
-**示例：除本国网站外全部走代理，并屏蔽广告。** 将 `其余流量`（Everything else goes to）设为 `代理`（Proxy）。在 `直连`（Direct）中填写：
+**示例：除本国网站外全部走代理，并屏蔽广告。** 将 `默认出站`（Default outbound）设为 `代理`（Proxy）。在 `直连`（Direct）中填写：
 
 ```text
 ruleset:geosite-ir
@@ -106,14 +106,14 @@ ruleset:geosite-category-ads-all
 
 将 `ir` 替换为你所在国家的代码，例如 `cn` 或 `ru`。
 
-**示例：只让一个程序和一个网站走代理。** 将 `其余流量`（Everything else goes to）设为 `直连`（Direct）。在 `代理`（Proxy）中填写：
+**示例：只让一个程序和一个网站走代理。** 将 `默认出站`（Default outbound）设为 `直连`（Direct）。在 `代理`（Proxy）中填写：
 
 ```text
 processName:Telegram.exe
 suffix:example.org
 ```
 
-每个列表的作用相当于一条规则。默认情况下，它们按 `直连`、`代理`、`阻止`、`不经出口的代理` 的顺序运行，而第一条匹配的规则胜出，因此如果 `直连` 中范围更广的某个条目匹配了同样的流量，`代理` 中的条目就不会生效。要设置例外，例如在 `geosite-ir` 走直连时让 `example.ir` 走代理，请将 `example.ir` 添加到 `代理`，然后在 `规则`（Rules）标签页上把 `代理` 行拖到 `直连` 行之上。
+每个列表的作用相当于一条规则。默认情况下，它们按 `直连`、`代理`、`阻止`、`绕过 WARP` 的顺序运行，而第一条匹配的规则胜出，因此如果 `直连` 中范围更广的某个条目匹配了同样的流量，`代理` 中的条目就不会生效。要设置例外，例如在 `geosite-ir` 走直连时让 `example.ir` 走代理，请将 `example.ir` 添加到 `代理`，然后在 `规则`（Rules）标签页上把 `代理` 行拖到 `直连` 行之上。
 
 ## 规则 {#advanced-rules}
 
@@ -128,7 +128,7 @@ suffix:example.org
 
 | 动作 | 作用 |
 | --- | --- |
-| `代理`（Proxy）、`直连`（Direct）、`不经出口的代理`（Proxy without exit） | 把流量发往该处。 |
+| `代理`（Proxy）、`直连`（Direct）、`绕过 WARP`（Bypass WARP） | 把流量发往该处。 |
 | `阻止`（Block） | 拒绝流量。`拒绝方式`（Reject with）决定如何拒绝。 |
 | 某个特定配置档 | 让流量经过一个已保存的配置档，它显示为 `[group] name`。Throne 会在你启动的配置档之外同时运行它。 |
 | `解析`（Resolve） | 查询域名的 IP 地址，然后继续。 |
@@ -162,11 +162,11 @@ suffix:example.org
 - **内置名称**：2000 多个。以 `geosite-` 开头的名称包含域名，例如 `geosite-youtube` 或 `geosite-category-ads-all`。以 `geoip-` 开头的名称包含 IP 范围，例如 `geoip-ir` 或 `geoip-telegram`。编辑器会在你输入时提示名称。
 - **你自己的文件**：任何 sing-box 规则集（二进制或源格式）的 URL。文件名必须包含 `.srs` 或以 `.json` 结尾。
 
-规则集会在配置档启动时通过代理下载，即使 `其余流量`（Everything else goes to）设为 `直连`（Direct）也是如此。`路由`（Routing）→ `更新规则集`（Update rule-sets）会下载最新副本。如果 GitHub 在你的网络中被封锁或速度很慢，请更改 `路由设置`（Routing Settings）→ `路由`（Routing）→ `更新`（Updates）→ `远程规则集镜像`（Remote Rule-set Mirror）。该镜像同样适用于[屏蔽广告](#adblock)的广告列表和存放在 GitHub 上的路由配置档。
+规则集会在配置档启动时通过代理下载，即使 `默认出站`（Default outbound）设为 `直连`（Direct）也是如此。`路由`（Routing）→ `更新规则集`（Update rule-sets）会下载最新副本。如果 GitHub 在你的网络中被封锁或速度很慢，请更改 `网络设置`（Network Settings）→ `路由`（Routing）→ `更新`（Updates）→ `远程规则集镜像`（Remote Rule-set Mirror）。该镜像同样适用于[屏蔽广告](#adblock)的广告列表和存放在 GitHub 上的路由配置档。
 
 ## IP 列表 {#ip-lists}
 
-IP 列表是配置档可以使用的地址列表：分组或配置档的 [`服务器地址`](@/guides/subscriptions.zh.md#server-address)（Server Address）可以使用某个列表的第一个地址，[DNS 隧道](@/advanced/dns_tunnels.zh.md#resolvers)配置档可以从某个列表中获取它的解析器。路由规则不使用它们。要管理它们，请打开 `路由设置`（Routing Settings）→ `路由`（Routing）→ `IP 列表`（IP Lists）→ `管理 IP 列表`（Manage IP lists）。
+IP 列表是配置档可以使用的地址列表：分组或配置档的 [`服务器地址`](@/guides/subscriptions.zh.md#server-address)（Server Address）可以使用某个列表的第一个地址，[DNS 隧道](@/advanced/dns_tunnels.zh.md#resolvers)配置档可以从某个列表中获取它的解析器。路由规则不使用它们。要管理它们，请打开 `网络设置`（Network Settings）→ `路由`（Routing）→ `IP 列表`（IP Lists）→ `管理 IP 列表`（Manage IP lists）。
 
 Throne 自带 `Cloudflare WARP (WireGuard)`、`Cloudflare WARP (MASQUE)`、`Iran DNS resolvers` 和 `Russia DNS resolvers`。`导入`（Import）→ `添加默认列表`（Add default lists）可以恢复它们。
 
@@ -181,10 +181,10 @@ Throne 自带 `Cloudflare WARP (WireGuard)`、`Cloudflare WARP (MASQUE)`、`Iran
 
 要添加远程配置档，请在 `路由`（Routing）标签页上点击 `新建`（New）→ `远程配置档`（Remote profile），输入 `URL`，勾选 `自动更新`（Auto update），然后点击 `保存`（Save）。`预览`（Preview）会显示该 URL 提供的内容，`立即获取`（Fetch now）会立即用它替换规则。该 URL 可以提供 `throne://route/` 链接、链接的 Base64 文本或配置档的 JSON。原始配置档不能作为远程配置档。
 
-自动更新还需要开启 `路由设置`（Routing Settings）→ `路由`（Routing）→ `更新`（Updates）→ `路由配置档自动更新`（Routing profiles auto update）→ `启用`（Enable），该项默认关闭。要立即更新，请点击 `路由`（Routing）标签页上的 `更新`（Update）。
+自动更新还需要开启 `网络设置`（Network Settings）→ `路由`（Routing）→ `更新`（Updates）→ `路由配置档自动更新`（Routing profiles auto update）→ `启用`（Enable），该项默认关闭。要立即更新，请点击 `路由`（Routing）标签页上的 `更新`（Update）。
 
 {% alert_warning() %}
-更新会替换规则和 `其余流量`（Everything else goes to），因此你对该配置档所做的更改会丢失。要自定义远程配置档，请先 `克隆`（Clone）它，然后在副本中取消勾选 `自动更新`（Auto update）。你禁用的规则和配置档自己的 DNS 设置会保留。
+更新会替换 `默认出站`（Default outbound）和来自 URL 的规则，因此你对它们所做的更改会丢失。你添加的规则、你禁用的规则和配置档自己的 DNS 设置会保留。要修改下载的规则本身，请先 `克隆`（Clone）该配置档，然后在副本中取消勾选 `自动更新`（Auto update）。
 {% end %}
 
 ## 按分组设置路由配置档 {#group-routing}
@@ -217,7 +217,7 @@ Throne 会把它保存为一个结构化路由配置档，使用服务商给出�
 
 原始配置档是一个完整的 JSON 格式的 sing-box `route` 对象，用于规则编辑器未提供的功能。可通过 `新建`（New）→ `原始配置档`（Raw profile）创建。
 
-出站以数字表示：`-1` 是 `proxy`，`-2` 是 `direct`，`-5` 是 `warp-bypass`（`不经出口的代理`），配置档 ID 则表示该已保存的配置档。在 `"outbound":` 之后，编辑器会提示你的配置档。如果缺少 `final`，Throne 会使用 `proxy`。
+出站以数字表示：`-1` 是 `proxy`，`-2` 是 `direct`，`-5` 是 `warp-bypass`（`绕过 WARP`），配置档 ID 则表示该已保存的配置档。在 `"outbound":` 之后，编辑器会提示你的配置档。如果缺少 `final`，Throne 会使用 `proxy`。
 
 原始配置档中没有定义内置规则集名称，Throne 也不会添加结构化配置档会获得的 DNS 步骤。对于 Tun 模式，请像这样开始编写规则：
 
@@ -245,7 +245,7 @@ Throne 会把它保存为一个结构化路由配置档，使用服务商给出�
 
 然后点击“设置已更改，重启进行应用”提示中的 `重启`（Restart）。目标会加入该列表已有的规则。如果该列表原本为空，它的新规则会添加到末尾，位于其上方、范围更广的规则仍可能先匹配，因此请在 `规则`（Rules）标签页上检查顺序。
 
-对于原始配置档、启用了 `防止修改`（Prevent modifications）的配置档、开启了 `自动更新`（Auto update）的远程配置档、由订阅更新的配置档，以及在 `路由设置`（Routing Settings）打开期间，这些操作都不可用。要修改远程配置档或来自订阅的配置档，请先克隆它，参见[远程配置档](#remote-profiles)和[来自订阅](#subscription-routing)。
+对于原始配置档、启用了 `防止修改`（Prevent modifications）的配置档、开启了 `自动更新`（Auto update）的远程配置档、由订阅更新的配置档，以及在 `网络设置`（Network Settings）打开期间，这些操作都不可用。要修改远程配置档或来自订阅的配置档，请先克隆它，参见[远程配置档](#remote-profiles)和[来自订阅](#subscription-routing)。
 
 如果没有该标签页，请开启 `设置`（Settings）→ `基本设置`（Basic Settings）→ `核心`（Core）→ `统计`（Statistics）→ `启用连接统计`（Enable connection statistics）。
 
@@ -268,7 +268,7 @@ Throne 会把它保存为一个结构化路由配置档，使用服务商给出�
 
 要导入配置档，请点击链接，或者复制链接后在主窗口中按 `Ctrl+V`。这会添加该配置档，但不会将其设为活动配置档。在 `路由`（Routing）标签页上使用 `导入`（Import）（`Ctrl+V`）还会选中它，因此点击 `确定`（OK）后它就会成为活动配置档。
 
-链接包含名称、`其余流量`（Everything else goes to）、规则（包括已禁用的规则）以及配置档自己的 DNS 设置。将流量发送到已保存配置档的规则会按名称引用该配置档；如果另一台设备上没有同名配置档，这些规则会使用 `代理`（Proxy）。OpenVPN 和 OpenConnect 端点在分享时不包含其凭据。关于链接格式，请参见[深度链接](@/advanced/deeplinks.zh.md#route)。
+链接包含名称、`默认出站`（Default outbound）、规则（包括已禁用的规则）以及配置档自己的 DNS 设置。将流量发送到已保存配置档的规则会按名称引用该配置档；如果另一台设备上没有同名配置档，这些规则会使用 `代理`（Proxy）。OpenVPN 和 OpenConnect 端点在分享时不包含其凭据。关于链接格式，请参见[深度链接](@/advanced/deeplinks.zh.md#route)。
 
 ## Android 版 {#android}
 

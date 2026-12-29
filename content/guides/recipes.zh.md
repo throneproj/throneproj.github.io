@@ -9,7 +9,7 @@ toc = true
 
 **中国或俄罗斯：** 通过 `路由`（Routing）→ `下载路由配置档`（Download routing profile）下载配置档，然后在 `路由` 菜单中选择 `Proxy China Blocked` 或 `Proxy Russia Blocked`。参见[下载现成的配置档](@/guides/routing.zh.md#download-profiles)。
 
-**任何国家：** 在 `设置`（Settings）→ `路由设置`（Routing Settings）→ `路由`（Routing）中点击 `新建`（New）→ `结构化配置档`（Structured profile），将 `其余流量`（Everything else goes to）设为 `直连`（Direct），并把被封锁的网站填入 `代理`（Proxy）列表，例如：
+**任何国家：** 在 `设置`（Settings）→ `网络设置`（Network Settings）→ `路由`（Routing）中点击 `新建`（New）→ `结构化配置档`（Structured profile），将 `默认出站`（Default outbound）设为 `直连`（Direct），并把被封锁的网站填入 `代理`（Proxy）列表，例如：
 
 ```text
 ruleset:geosite-youtube
@@ -112,6 +112,6 @@ ip:10.20.0.0/16
 2. 在 `连接`（Connections）标签页中，右键点击它的某个连接，然后选择 `代理`（Proxy）、`直连`（Direct）、`阻止`（Block）或 `特定配置档`（Specific profile）。
 3. 勾选该程序，例如 `Process Telegram.exe`，点击 `确定`（OK），然后点击提示中的 `重启`（Restart）。
 
-要只让部分程序走代理，请将 `其余流量`（Everything else goes to）设为 `直连`（Direct），并把这些程序填入 `代理`（Proxy）列表，例如 `processName:Telegram.exe`。要让除部分程序外的所有程序走代理，请把例外的程序填入 `直连`（Direct）列表。参见[连接标签页](@/guides/routing.zh.md#connections-tab)和[列表](@/guides/routing.zh.md#simple-rules)。
+要只让部分程序走代理，请将 `默认出站`（Default outbound）设为 `直连`（Direct），并把这些程序填入 `代理`（Proxy）列表，例如 `processName:Telegram.exe`。要让除部分程序外的所有程序走代理，请把例外的程序填入 `直连`（Direct）列表。参见[连接标签页](@/guides/routing.zh.md#connections-tab)和[列表](@/guides/routing.zh.md#simple-rules)。
 
 **Android：** 在 `设置`（Settings）→ `TUN / VPN` → `分应用代理`（Apps VPN mode）中选择应用，或者使用路由规则中的 `应用`（Apps）字段。参见[分应用代理](@/android/modes.zh.md#per-app-proxy)。

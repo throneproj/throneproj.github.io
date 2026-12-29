@@ -43,7 +43,7 @@ Android 版：
 
 ## 生成 WARP 配置 {#generate}
 
-1. 打开 `路由`（Routing）→ `路由设置`（Routing Settings）→ `出口`（Exit）标签页。
+1. 打开 `路由`（Routing）→ `网络设置`（Network Settings）→ `WARP` 标签页。
 2. 选择 `模式`（Mode）：`WireGuard`、`MASQUE` 或 `AmneziaWG`。
 3. 点击 `生成 WARP 配置`（Generate WARP config），首次生成时接受 Cloudflare WARP 服务条款。
 4. 按钮上显示“成功!”（Success!）后，点击 `确定`（OK）。
@@ -74,26 +74,26 @@ Cloudflare 的注册服务器 `api.cloudflareclient.com` 在一些国家被封�
 
 ## 开启 WARP {#enable}
 
-选择 `路由` → `出口方式`（Exit through）→ `Cloudflare WARP`，或在 `路由设置` 的 `出口`（Exit）标签页中做同样的选择。选择 `所选配置档`（Selected profile）会再次关闭 WARP。正在运行的配置档会以新设置重新启动。
+勾选 `路由`（Routing）→ `启用 WARP`（Enable WARP）即可开启，取消勾选即可关闭。正在运行的配置档会以新设置重新启动。`网络设置` 的 `WARP` 标签页中也有同样的选项；如果在那里更改，请自行重启正在运行的配置档。
 
 如果当前模式没有配置，或者 `AmneziaWG` 缺少签名，就无法开启 WARP：请先生成配置。要确认 WARP 是否生效，请打开一个显示 IP 地址的网站，它应当显示一个 Cloudflare 的地址。
 
 ## 让部分流量绕过出口 {#warp-bypass}
 
-`不经出口的代理`（Proxy without exit）会让流量经过你的配置档，但不经过 WARP 这一跳。请在路由配置档编辑器中设置（`路由` → `编辑当前配置档`（Edit current profile））：
+`绕过 WARP`（Bypass WARP）会让流量经过你的配置档，但不经过 WARP 这一跳。请在路由配置档编辑器中设置（`路由` → `编辑当前配置档`（Edit current profile））：
 
-| 目标 | `其余流量`（Everything else goes to） | 网站填入 |
+| 目标 | `默认出站`（Default outbound） | 网站填入 |
 | --- | --- | --- |
-| 大部分流量经过 WARP，部分网站不经过 | `代理`（Proxy） | `不经出口的代理` 列表 |
-| 大部分流量不经过 WARP，部分网站经过 | `不经出口的代理` | `代理` 列表 |
+| 大部分流量经过 WARP，部分网站不经过 | `代理`（Proxy） | `绕过 WARP` 列表 |
+| 大部分流量不经过 WARP，部分网站经过 | `绕过 WARP` | `代理` 列表 |
 
-规则也可以把流量发送到 `不经出口的代理`（参见[路由](@/guides/routing.zh.md#advanced-rules)）。当 `出口方式` 设为 `所选配置档` 时，它与 `代理` 的效果相同。
+规则也可以把流量发送到 `绕过 WARP`（参见[路由](@/guides/routing.zh.md#advanced-rules)）。WARP 关闭时，它与 `代理` 的效果相同。
 
 ## 将 WARP 用作普通配置档 {#warp-profiles}
 
-按[无需服务器即可连接](#no-server)创建的 WARP 配置档会直接连接 Cloudflare，也可以作为[代理链](@/advanced/chains.zh.md)中的一个跳点。使用它时请让 `出口方式`（Exit through）保持为 `所选配置档`（Selected profile），否则 Throne 会在它之后再添加一个 WARP 跳点。
+按[无需服务器即可连接](#no-server)创建的 WARP 配置档会直接连接 Cloudflare，也可以作为[代理链](@/advanced/chains.zh.md)中的一个跳点。使用它时请不要勾选 `启用 WARP`（Enable WARP），否则 Throne 会在它之后再添加一个 WARP 跳点。
 
-`路由设置` 中的 `模式` 不会影响它。普通 WireGuard 被封锁时，[查找 WARP 端点](#find-endpoint)会添加垃圾数据包。要让 WireGuard 配置档具备完整的 `AmneziaWG` 模式混淆效果，请勾选 `启用 Amnezia`（Enable Amnezia），点击 `Amnezia 选项`（Amnezia Options），将 `垃圾数据包数量 (Jc)`（Junk Packet Count (Jc)）设为 4、`垃圾数据包最小大小 (Jmin)`（Junk Packet Min Size (Jmin)）设为 40、`垃圾数据包最大大小 (Jmax)`（Junk Packet Max Size (Jmax)）设为 70，并将 H1 到 H4 分别设为 1、2、3 和 4。然后点击 `生成 QUIC 签名`（Generate QUIC signature），输入 `www.cloudflare.com` 并点击 `确定`。
+`网络设置` 中的 `模式` 不会影响它。普通 WireGuard 被封锁时，[查找 WARP 端点](#find-endpoint)会添加垃圾数据包。要让 WireGuard 配置档具备完整的 `AmneziaWG` 模式混淆效果，请勾选 `启用 Amnezia`（Enable Amnezia），点击 `Amnezia 选项`（Amnezia Options），将 `垃圾数据包数量 (Jc)`（Junk Packet Count (Jc)）设为 4、`垃圾数据包最小大小 (Jmin)`（Junk Packet Min Size (Jmin)）设为 40、`垃圾数据包最大大小 (Jmax)`（Junk Packet Max Size (Jmax)）设为 70，并将 H1 到 H4 分别设为 1、2、3 和 4。然后点击 `生成 QUIC 签名`（Generate QUIC signature），输入 `www.cloudflare.com` 并点击 `确定`。
 
 ## 查找可用的端点 {#find-endpoint}
 
@@ -115,7 +115,7 @@ Cloudflare 的注册服务器 `api.cloudflareclient.com` 在一些国家被封�
 
 ## Android 版 {#android}
 
-- 相关设置位于 `设置`（Settings）→ `路由`（Routing）→ `WARP`，其工作方式与桌面版相同，包括 `AmneziaWG`。
+- 相关设置位于 `设置`（Settings）→ `路由`（Routing）→ `出口方式`（Exit through），其工作方式与桌面版相同，包括 `AmneziaWG`。在那里选择 `Cloudflare WARP` 会开启 WARP，选择 `所选配置`（Selected profile）会关闭 WARP。
 - 如果注册被封锁，请先连接，然后开启 `设置` → `订阅`（Subscriptions）→ `使用代理`（Use proxy）。
 - 要快速切换 WARP，请打开 `设置` → `路由` → `当前路由配置`（Current routing profile），然后点按 `启用 WARP`（Enable WARP）或 `禁用 WARP`（Disable WARP）。
 - WireGuard 和 MASQUE 配置档编辑器中 `生成 WARP 身份`（Generate WARP identity）的下方有 `查找 WARP 端点`（Find WARP endpoint），WARP 配置档的 ⋮ 菜单中也有。从 ⋮ 菜单使用时，更改会立即保存。

@@ -12,10 +12,10 @@ toc = true
 | `服务器`（Server）菜单 | 右键点击配置档列表。 |
 | `首选项`（Preferences）菜单 | 工具栏中的 `设置`（Settings）按钮。 |
 | `Tun 设置` → `Bypass Process Name` | 路由配置档中 `直连`（Direct）列表里的 `processName:` 规则，例如 `processName:game.exe`。 |
-| `Tun 设置` → `Whitelist mode` | 一个 `其余流量`（Everything else goes to）设为 `直连` 的路由配置档，并将程序或网站放在 `代理`（Proxy）列表中。 |
+| `Tun 设置` → `Whitelist mode` | 一个 `默认出站`（Default outbound）设为 `直连` 的路由配置档，并将程序或网站放在 `代理`（Proxy）列表中。 |
 | `Tun 设置` → `Bypass CIDR` | `Tun 设置` → `私有地址范围绕过`（Private Range Bypass），或 `直连` 列表中的 `ip:` 规则。 |
 | 适用于你所在国家的路由 `Preset` | `路由`（Routing）→ `下载路由配置档`（Download routing profile）。 |
-| `默认出站`（Default Outbound）设为 `bypass` | 在路由配置档中将 `其余流量` 设为 `直连`。 |
+| `默认出站`（Default Outbound）设为 `bypass` | 在路由配置档中将 `默认出站` 设为 `直连`。 |
 | FlatGray、LightBlue 和 BlackSoft 等主题 | `基本设置`（Basic Settings）→ `外观`（Appearance）→ `主题`（Theme）。 |
 | `Copy links of selected (Neko Links)` | 标准分享链接。Throne 无法读取 `nekoray://` 或 `sn://` 链接。 |
 | `劫持`（Hijack）或 `系统 DNS`（System DNS）（Throne 1.3.2 及更早版本） | `Tun 模式`（Tun mode）。 |

@@ -12,10 +12,10 @@ toc = true
 | The `Server` menu | Right-click the profile list. |
 | The `Preferences` menu | The `Settings` button in the toolbar. |
 | `Tun Settings` → `Bypass Process Name` | `processName:` rules in the `Direct` list of your routing profile, for example `processName:game.exe`. |
-| `Tun Settings` → `Whitelist mode` | A routing profile with `Everything else goes to` set to `Direct`, and the programs or sites in the `Proxy` list. |
+| `Tun Settings` → `Whitelist mode` | A routing profile with `Default outbound` set to `Direct`, and the programs or sites in the `Proxy` list. |
 | `Tun Settings` → `Bypass CIDR` | `Tun Settings` → `Private Range Bypass`, or `ip:` rules in the `Direct` list. |
 | A routing `Preset` for your country | `Routing` → `Download routing profile`. |
-| `Default Outbound` set to `bypass` | `Everything else goes to` set to `Direct` in the routing profile. |
+| `Default Outbound` set to `bypass` | `Default outbound` set to `Direct` in the routing profile. |
 | Themes such as FlatGray, LightBlue and BlackSoft | `Basic Settings` → `Appearance` → `Theme`. |
 | `Copy links of selected (Neko Links)` | Standard share links. Throne cannot read `nekoray://` or `sn://` links. |
 | `Hijack` or `System DNS` (Throne 1.3.2 and older) | `Tun mode`. |

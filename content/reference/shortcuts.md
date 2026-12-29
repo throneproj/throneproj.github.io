@@ -57,7 +57,7 @@ Group actions work on the group of the open tab.
 - Start with `>` to search only commands, or with `@` to search only settings. `@` alone lists all settings.
 - Press `Enter` or double-click an entry to run it. `Esc` closes the window.
 
-It finds the settings of `Basic Settings`, `Routing Settings`, `Tun Settings`, `Preset Settings` and `Integration Settings`, and the commands that the menus show at the moment, including the profile list menu and your routing profiles.
+It finds the settings of `Basic Settings`, `Network Settings`, `Tun Settings`, `Preset Settings` and `Integration Settings`, and the commands that the menus show at the moment, including the profile list menu and your routing profiles.
 
 Only one of these windows can be open at a time: a settings window, `Manage Groups`, `OTP Manager`, `Traffic Statistics` and `About`. While one is open, `Search Settings` greys out entries that would open another one.
 
@@ -92,7 +92,7 @@ Other keys and mouse actions in the list:
 
 ### Actions without a default shortcut {#no-default}
 
-Most other menu items have no default shortcut but can get one, for example `Edit`, `Pin to top`, `Add subscription`, `Service check`, `Exit IP`, `Copy test result`, the `Clean up` commands, `Manage groups`, the settings windows, the windows of the `Tools` menu, the `Exit through` choices, `Block ads`, `Route lookup`, `Toggle WARP`, `Restart core` and `Refresh column widths`.
+Most other menu items have no default shortcut but can get one, for example `Edit`, `Pin to top`, `Add subscription`, `Service check`, `Exit IP`, `Copy test result`, the `Clean up` commands, `Manage groups`, the settings windows, the windows of the `Tools` menu, `Enable WARP`, `Enable ad blocker`, `Route lookup`, `Restart core` and `Refresh column widths`.
 
 ## Change a shortcut {#change-shortcuts}
 
@@ -114,7 +114,7 @@ Global hotkeys work in any app, even when the Throne window is hidden. All of th
 | --- | --- |
 | `Trigger main window` | Shows the main window, or hides it if it is active, like a click on the tray icon. |
 | `Manage groups` | Opens `Manage Groups`. |
-| `Open Routing Settings` | Opens `Routing Settings`. |
+| `Open Network Settings` | Opens `Network Settings`. |
 | `Proxy mode` | Opens the `Proxy mode` menu (`System proxy`, `Tun mode`) at the mouse pointer. |
 | `Toggle system proxy` | Turns `System proxy` on or off. |
 | `Start/Stop Profile` | Stops the running profile, or starts the last profile when none runs. |

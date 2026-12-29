@@ -42,8 +42,8 @@ toc = true
 
 ### 网站打不开，或日志中显示 DNS 错误 {#dns-errors}
 
-1. 在 `设置` → `路由设置`（Routing Settings）→ `DNS` 中，`远程 DNS`（Remote DNS）必须能够通过你的代理访问，`直连 DNS`（Direct DNS）必须能够在不使用代理的情况下工作。可以尝试其中一个预设服务器。
-2. 如果你的网络不支持 IPv6，请不要在 `路由设置` → `路由`（Routing）→ `域名策略`（Domain Strategy）的 `默认域策略`（Default Domain Strategy）或 `解析域策略`（Resolve Domain Strategy）中使用 `ipv6_only`（[#1743](https://github.com/throneproj/Throne/issues/1743)）。请将它们留空，或者使用 `prefer_ipv4`。
+1. 在 `设置` → `网络设置`（Network Settings）→ `DNS` 中，`远程 DNS`（Remote DNS）必须能够通过你的代理访问，`直连 DNS`（Direct DNS）必须能够在不使用代理的情况下工作。可以尝试其中一个预设服务器。
+2. 如果你的网络不支持 IPv6，请不要在 `网络设置` → `路由`（Routing）→ `域名策略`（Domain Strategy）的 `默认域策略`（Default Domain Strategy）或 `解析域策略`（Resolve Domain Strategy）中使用 `ipv6_only`（[#1743](https://github.com/throneproj/Throne/issues/1743)）。请将它们留空，或者使用 `prefer_ipv4`。
 
 ### 泄漏测试显示了我的运营商的 DNS {#dns-leak}
 

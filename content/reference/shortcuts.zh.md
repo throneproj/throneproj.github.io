@@ -57,7 +57,7 @@ toc = true
 - 以 `>` 开头只搜索命令，以 `@` 开头只搜索设置。只输入 `@` 会列出所有设置。
 - 按 `Enter` 或双击某一项即可运行它。`Esc` 会关闭该窗口。
 
-它可以找到 `基本设置`（Basic Settings）、`路由设置`（Routing Settings）、`Tun 设置`（Tun Settings）、`预设设置`（Preset Settings）和 `Integration Settings` 中的设置，以及菜单当前显示的命令，包括配置档列表的菜单和你的路由配置档。
+它可以找到 `基本设置`（Basic Settings）、`网络设置`（Network Settings）、`Tun 设置`（Tun Settings）、`预设设置`（Preset Settings）和 `Integration Settings` 中的设置，以及菜单当前显示的命令，包括配置档列表的菜单和你的路由配置档。
 
 以下窗口同一时间只能打开一个：设置窗口、`管理分组`（Manage Groups）、`OTP 管理器`（OTP Manager）、`流量统计`（Traffic Statistics）和 `关于`（About）。当其中一个窗口打开时，`搜索设置` 会将会打开其他窗口的项显示为灰色。
 
@@ -92,7 +92,7 @@ toc = true
 
 ### 没有默认快捷键的操作 {#no-default}
 
-其他大多数菜单项都没有默认快捷键，但可以为它们设置，例如 `编辑`（Edit）、`置顶`（Pin to top）、`添加订阅`（Add subscription）、`服务检查`（Service check）、`出口 IP`（Exit IP）、`复制测试结果`（Copy test result）、`清理`（Clean up）中的命令、`管理分组`（Manage groups）、各个设置窗口、`工具`（Tools）菜单中的窗口、`出口方式`（Exit through）的各个选项、`屏蔽广告`（Block ads）、`路由查询`（Route lookup）、`切换 WARP`（Toggle WARP）、`重启核心`（Restart core）和 `刷新列宽`（Refresh column widths）。
+其他大多数菜单项都没有默认快捷键，但可以为它们设置，例如 `编辑`（Edit）、`置顶`（Pin to top）、`添加订阅`（Add subscription）、`服务检查`（Service check）、`出口 IP`（Exit IP）、`复制测试结果`（Copy test result）、`清理`（Clean up）中的命令、`管理分组`（Manage groups）、各个设置窗口、`工具`（Tools）菜单中的窗口、`启用 WARP`（Enable WARP）、`启用广告拦截`（Enable ad blocker）、`路由查询`（Route lookup）、`重启核心`（Restart core）和 `刷新列宽`（Refresh column widths）。
 
 ## 更改快捷键 {#change-shortcuts}
 
@@ -114,7 +114,7 @@ toc = true
 | --- | --- |
 | `显示/隐藏主窗口`（Trigger main window） | 显示主窗口；如果主窗口处于活动状态，则将其隐藏，与点击托盘图标相同。 |
 | `管理分组`（Manage groups） | 打开 `管理分组`（Manage Groups）。 |
-| `打开路由设置`（Open Routing Settings） | 打开 `路由设置`（Routing Settings）。 |
+| `打开网络设置`（Open Network Settings） | 打开 `网络设置`（Network Settings）。 |
 | `代理模式`（Proxy mode） | 在鼠标指针处打开 `代理模式` 菜单，其中包含 `系统代理`（System proxy）和 `Tun 模式`（Tun mode）。 |
 | `切换系统代理`（Toggle system proxy） | 开启或关闭 `系统代理`。 |
 | `Start/Stop Profile` | 停止正在运行的配置档；如果没有配置档在运行，则启动上次的配置档。 |

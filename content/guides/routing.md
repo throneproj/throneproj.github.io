@@ -9,25 +9,25 @@ Routing decides where each connection goes: through the proxy, direct, or nowher
 
 ## How routing works {#how-routing-works}
 
-A routing profile is a list of rules plus `Everything else goes to`, the outbound for traffic that no rule matches. Throne checks the rules from top to bottom and the first match decides where the connection goes.
+A routing profile is a list of rules plus `Default outbound`, the outbound for traffic that no rule matches. Throne checks the rules from top to bottom and the first match decides where the connection goes.
 
 | Outbound | Where the traffic goes |
 | --- | --- |
 | `Proxy` | Through the running profile, and through the WARP exit when it is on. |
 | `Direct` | Straight to the internet. |
 | `Block` | Nowhere. The connection is refused. |
-| `Proxy without exit` | Through the running profile, without the exit. See [Skip the exit](@/advanced/warp.md#warp-bypass). |
+| `Bypass WARP` | Through the running profile, without the WARP exit. See [Skip the exit](@/advanced/warp.md#warp-bypass). |
 | A saved profile | Through that profile instead. Rules only, see [Rules](#advanced-rules). |
 
-`Routing` → `Exit through` adds a last hop to `Proxy` traffic: `Cloudflare WARP` (see [WARP](@/advanced/warp.md)). `Selected profile` adds none.
+`Routing` → `Enable WARP` adds Cloudflare WARP as a last hop to `Proxy` traffic, see [WARP](@/advanced/warp.md).
 
-One routing profile is active at a time. Switch it from the list at the top of the `Routing` menu, or from the tray menu → `Routing: <name>`. A running connection restarts with the new rules. A group can also use its own routing profile, see [Routing profile per group](#group-routing).
+One routing profile is active at a time. Switch it in the `Routing` menu, or from the tray menu → `Routing: <name>`. A running connection restarts with the new rules. A group can also use its own routing profile, see [Routing profile per group](#group-routing).
 
 ## Download ready-made profiles {#download-profiles}
 
 1. Open `Routing` → `Download routing profile` and choose `China`, `Iran` or `Russia`.
 2. Keep `Auto update` ticked and click `OK`.
-3. Choose one of the new profiles at the top of the `Routing` menu. Downloading alone does not activate it.
+3. Choose one of the new profiles in the `Routing` menu. Downloading alone does not activate it.
 
 | Profile | What it does |
 | --- | --- |
@@ -36,11 +36,11 @@ One routing profile is active at a time. Switch it from the list at the top of t
 
 Use a "Bypass" profile if most sites you visit are abroad. A "Proxy … Blocked" profile sends less traffic through your server, but a blocked site that is missing from the list will not load.
 
-The lists are maintained in [throneproj/routeprofiles](https://github.com/throneproj/routeprofiles). If the download fails, Throne uses the copies that came with it. To get the current ones, choose another `Remote Rule-set Mirror` (see [Rule-sets](#rule-sets)) and click `Update` on the `Routing` tab of `Routing Settings`.
+The lists are maintained in [throneproj/routeprofiles](https://github.com/throneproj/routeprofiles). If the download fails, Throne uses the copies that came with it. To get the current ones, choose another `Remote Rule-set Mirror` (see [Rule-sets](#rule-sets)) and click `Update` on the `Routing` tab of `Network Settings`.
 
 ## Routing profiles {#profiles}
 
-Routing profiles are managed on the `Routing` tab of `Settings` → `Routing Settings`, which is also the last item of the `Routing` menu. `Routing` → `Edit current profile` opens the active profile in the editor, and right-clicking a profile in the `Routing` menu opens that one. `Save` in the editor stores the profile at once, and `Cancel` in `Routing Settings` does not undo it. If a connection is running, click `Restart` in the "Settings changed, restart to apply" notice.
+Routing profiles are managed on the `Routing` tab of `Settings` → `Network Settings`, which is also the first item of the `Routing` menu. `Routing` → `Edit current profile` opens the active profile in the editor, and right-clicking a profile in the `Routing` menu opens that one. `Save` in the editor stores the profile at once, and `Cancel` in `Network Settings` does not undo it. If a connection is running, click `Restart` in the "Settings changed, restart to apply" notice.
 
 There are three kinds:
 
@@ -51,7 +51,7 @@ There are three kinds:
 To create a structured profile:
 
 1. On the `Routing` tab, click `New` → `Structured profile`.
-2. Enter a `Name` and choose `Everything else goes to`.
+2. Enter a `Name` and choose `Default outbound`.
 3. Add entries to the lists or add rules, and click `Save`.
 4. Activate it from the `Routing` menu.
 
@@ -68,7 +68,7 @@ The `Routing` tab also has these settings:
 
 ## Lists {#simple-rules}
 
-A profile has four lists: `Direct`, `Proxy`, `Block` and `Proxy without exit`. On the profile's `Rules` tab they are the rows tagged `Quick list`; select one to edit it. Type an entry and press `Enter` or click `Add`; pasting several lines adds them all. Double-click an entry to edit it.
+A profile has four lists: `Direct`, `Proxy`, `Block` and `Bypass WARP`. They are side by side on the profile's `Quick lists` tab. Type an entry and press `Enter` or click `Add`; pasting several lines adds them all. Double-click an entry to edit it.
 
 A line without a prefix is typed by its shape: `example.com` becomes a domain suffix, `10.0.0.0/8` an IP range, `app.exe` a program and a full path a program path. Built-in rule-set names and `.srs` or `.json` URLs become rule-sets. A prefix says it explicitly:
 
@@ -91,7 +91,7 @@ A line without a prefix is typed by its shape: `example.com` becomes a domain su
 Process rules only see traffic that reaches Throne. In system proxy mode, programs that ignore the proxy never reach it, so use process rules together with `Tun mode`. See [Tun mode](@/guides/tun_mode.md#enable).
 {% end %}
 
-**Example: proxy everything except local sites, and block ads.** Set `Everything else goes to` to `Proxy`. In `Direct`:
+**Example: proxy everything except local sites, and block ads.** Set `Default outbound` to `Proxy`. In `Direct`:
 
 ```text
 ruleset:geosite-ir
@@ -106,14 +106,14 @@ ruleset:geosite-category-ads-all
 
 Replace `ir` with your country code, for example `cn` or `ru`.
 
-**Example: only one program and one site through the proxy.** Set `Everything else goes to` to `Direct`. In `Proxy`:
+**Example: only one program and one site through the proxy.** Set `Default outbound` to `Direct`. In `Proxy`:
 
 ```text
 processName:Telegram.exe
 suffix:example.org
 ```
 
-Each list works like one rule. By default they run in the order `Direct`, `Proxy`, `Block`, `Proxy without exit`, and the first match wins, so an entry in `Proxy` has no effect if a broader entry in `Direct` matches the same traffic. To make an exception, for example to proxy `example.ir` while `geosite-ir` goes direct, add `example.ir` to `Proxy`, then drag the `Proxy` row above the `Direct` row on the `Rules` tab.
+Each list works like one rule. By default they run in the order `Direct`, `Proxy`, `Block`, `Bypass WARP`, and the first match wins, so an entry in `Proxy` has no effect if a broader entry in `Direct` matches the same traffic. To make an exception, for example to proxy `example.ir` while `geosite-ir` goes direct, add `example.ir` to `Proxy`, then drag the `Proxy` row above the `Direct` row on the `Rules` tab.
 
 ## Rules {#advanced-rules}
 
@@ -128,7 +128,7 @@ To add a rule, click `New rule` and enter a `Name`. Under `When`, click `+ Add c
 
 | Then | What it does |
 | --- | --- |
-| `Proxy`, `Direct`, `Proxy without exit` | Sends it there. |
+| `Proxy`, `Direct`, `Bypass WARP` | Sends it there. |
 | `Block` | Refuses it. `Reject with` chooses how. |
 | A specific profile | Sends it through a saved profile, shown as `[group] name`. Throne runs it next to the profile you started. |
 | `Resolve` | Looks up the IP address of the domain, then continues. |
@@ -162,11 +162,11 @@ A rule-set is a list of domains or IP ranges in a separate file. Use it as `rule
 - **Built-in names**: more than 2,000. Names starting with `geosite-` hold domains, such as `geosite-youtube` or `geosite-category-ads-all`. Names starting with `geoip-` hold IP ranges, such as `geoip-ir` or `geoip-telegram`. The editor suggests names as you type.
 - **Your own files**: the URL of any sing-box rule-set, binary or source. The file name must contain `.srs` or end in `.json`.
 
-Rule-sets are downloaded when a profile starts, through the proxy even if `Everything else goes to` is `Direct`. `Routing` → `Update rule-sets` downloads fresh copies. If GitHub is blocked or slow on your network, change `Routing Settings` → `Routing` → `Updates` → `Remote Rule-set Mirror`. The mirror also applies to the ad list of [Block ads](#adblock) and to routing profiles hosted on GitHub.
+Rule-sets are downloaded when a profile starts, through the proxy even if `Default outbound` is `Direct`. `Routing` → `Update rule-sets` downloads fresh copies. If GitHub is blocked or slow on your network, change `Network Settings` → `Routing` → `Updates` → `Remote Rule-set Mirror`. The mirror also applies to the ad list of [Block ads](#adblock) and to routing profiles hosted on GitHub.
 
 ## IP lists {#ip-lists}
 
-An IP list is a list of addresses that profiles can use: a group's or a profile's [`Server Address`](@/guides/subscriptions.md#server-address) can take the first address of a list, and a [DNS tunnel](@/advanced/dns_tunnels.md#resolvers) profile can take its resolvers from one. Routing rules do not use them. To manage them, open `Routing Settings` → `Routing` → `IP Lists` → `Manage IP lists`.
+An IP list is a list of addresses that profiles can use: a group's or a profile's [`Server Address`](@/guides/subscriptions.md#server-address) can take the first address of a list, and a [DNS tunnel](@/advanced/dns_tunnels.md#resolvers) profile can take its resolvers from one. Routing rules do not use them. To manage them, open `Network Settings` → `Routing` → `IP Lists` → `Manage IP lists`.
 
 Throne comes with `Cloudflare WARP (WireGuard)`, `Cloudflare WARP (MASQUE)`, `Iran DNS resolvers` and `Russia DNS resolvers`. `Import` → `Add default lists` restores them.
 
@@ -181,10 +181,10 @@ A remote profile is a structured profile that Throne downloads from a URL, like 
 
 To add one, click `New` → `Remote profile` on the `Routing` tab, enter the `URL`, tick `Auto update` and click `Save`. `Preview` shows what the URL holds, and `Fetch now` replaces the rules with it right away. The URL can serve a `throne://route/` link, its Base64 text or the profile's JSON. Raw profiles cannot be remote.
 
-Automatic updates also need `Routing Settings` → `Routing` → `Updates` → `Routing profiles auto update` → `Enable`, which is off by default. To update right away, click `Update` on the `Routing` tab.
+Automatic updates also need `Network Settings` → `Routing` → `Updates` → `Routing profiles auto update` → `Enable`, which is off by default. To update right away, click `Update` on the `Routing` tab.
 
 {% alert_warning() %}
-An update replaces the rules and `Everything else goes to`, so your changes to the profile are lost. To customize a remote profile, `Clone` it and untick `Auto update` in the copy. Rules you disabled and the profile's own DNS settings are kept.
+An update replaces `Default outbound` and the rules that came from the URL, so your changes to them are lost. Rules you added, rules you disabled and the profile's own DNS settings are kept. To change the downloaded rules themselves, `Clone` the profile and untick `Auto update` in the copy.
 {% end %}
 
 ## Routing profile per group {#group-routing}
@@ -217,7 +217,7 @@ Rules that send traffic anywhere other than `proxy`, `direct` or `block`, or tha
 
 A raw profile is a complete sing-box `route` object in JSON, for features that the rule editor does not offer. Create one with `New` → `Raw profile`.
 
-Outbounds are written as numbers: `-1` is `proxy`, `-2` is `direct`, `-5` is `warp-bypass` (`Proxy without exit`), and a profile ID is that saved profile. The editor suggests your profiles after `"outbound":`. Without `final`, Throne uses `proxy`.
+Outbounds are written as numbers: `-1` is `proxy`, `-2` is `direct`, `-5` is `warp-bypass` (`Bypass WARP`), and a profile ID is that saved profile. The editor suggests your profiles after `"outbound":`. Without `final`, Throne uses `proxy`.
 
 Built-in rule-set names are not defined in raw profiles, and Throne does not add the DNS step that structured profiles get. For Tun mode, start your rules like this:
 
@@ -245,7 +245,7 @@ Right-click a connection to change where such traffic goes in the routing profil
 
 Then click `Restart` in the "Settings changed, restart to apply" notice. A target joins the existing rule of that list. If the list was empty, its new rule goes to the end, where a broader rule above it can still match first, so check the order on the `Rules` tab.
 
-These actions are not available for raw profiles, for profiles with `Prevent modifications`, for remote profiles with `Auto update`, for profiles updated by a subscription, and while `Routing Settings` is open. To change a remote or subscription profile, clone it first, see [Remote profiles](#remote-profiles) and [From the subscription](#subscription-routing).
+These actions are not available for raw profiles, for profiles with `Prevent modifications`, for remote profiles with `Auto update`, for profiles updated by a subscription, and while `Network Settings` is open. To change a remote or subscription profile, clone it first, see [Remote profiles](#remote-profiles) and [From the subscription](#subscription-routing).
 
 If the tab is missing, turn on `Settings` → `Basic Settings` → `Core` → `Statistics` → `Enable connection statistics`.
 
@@ -268,7 +268,7 @@ Select a profile on the `Routing` tab and click `Export` (`Ctrl+C`) to copy it a
 
 To import one, click the link, or copy it and press `Ctrl+V` in the main window. This adds the profile without activating it. `Import` (`Ctrl+V`) on the `Routing` tab also selects it, so it becomes active when you click `OK`.
 
-The link carries the name, `Everything else goes to`, the rules (disabled ones included) and the profile's own DNS settings. Rules that send traffic to a saved profile refer to it by name; if the other device has no profile with that name, they use `Proxy`. OpenVPN and OpenConnect endpoints are shared without their credentials. For the link format, see [Deep Links](@/advanced/deeplinks.md#route).
+The link carries the name, `Default outbound`, the rules (disabled ones included) and the profile's own DNS settings. Rules that send traffic to a saved profile refer to it by name; if the other device has no profile with that name, they use `Proxy`. OpenVPN and OpenConnect endpoints are shared without their credentials. For the link format, see [Deep Links](@/advanced/deeplinks.md#route).
 
 ## On Android {#android}
 
