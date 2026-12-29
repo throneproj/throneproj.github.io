@@ -84,7 +84,7 @@ User-Agent و HWID در `تنظیمات` ← `اشتراک‌ها` هستند، 
 
 | پیام | علت | چه باید کرد |
 | --- | --- | --- |
-| «WARP فعال است اما پیکربندی آن ایجاد نشده. …» (WARP is enabled but its config has not been generated. …)؛ هنگام اتصال: «ناموفق: Warp is enabled but …» | برای حالت انتخاب‌شده پیکربندی WARP وجود ندارد. | در `تنظیمات` ← `مسیریابی` (Routing) ← `WARP` روی `ایجاد پیکربندی` (Generate WARP config) بزنید. |
+| «WARP فعال است اما پیکربندی آن ایجاد نشده. …» (WARP is enabled but its config has not been generated. …)؛ هنگام اتصال: «ناموفق: Warp is enabled but …» | برای حالت انتخاب‌شده پیکربندی WARP وجود ندارد. | در `تنظیمات` ← `مسیریابی` (Routing) ← `خروج از طریق` (Exit through) روی `ایجاد پیکربندی` (Generate WARP config) بزنید. |
 | «ایجاد پیکربندی WARP شکست خورد» (Failed to generate WARP config) | ثبت‌نام در Cloudflare ناموفق بود. برخی شبکه‌ها آن را مسدود می‌کنند. | به یک نمایهٔ سالم متصل شوید، `تنظیمات` ← `اشتراک‌ها` (Subscriptions) ← `استفاده از پراکسی` (Use proxy) را روشن کنید و دوباره بسازید. |
 | پیامی نمایش داده نمی‌شود، اما وقتی WARP روشن است چیزی بارگذاری نمی‌شود | در حالت‌های `WireGuard` و `AmneziaWG`، WARP به نمایه‌ای نیاز دارد که UDP را عبور دهد. | `حالت` (Mode) را روی `MASQUE` و `نسخه HTTP` (HTTP version) را روی `HTTP/2` بگذارید که فقط به TCP نیاز دارد، و برای آن یک پیکربندی بسازید. |
 

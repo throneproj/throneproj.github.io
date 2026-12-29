@@ -232,7 +232,7 @@ Built-in rule-set names are not defined in raw profiles, and Throne does not add
 }
 ```
 
-`Prevent modifications` uses the JSON exactly as written, which can break DNS, Xray profiles and chains. `Block ads`, `Enable DNS routing` and the Connections tab actions do not work with raw profiles, and Throne for Android cannot use them.
+`Prevent modifications` uses the JSON exactly as written, which can break DNS, Xray profiles and chains. `Enable ad blocker`, `Enable DNS routing` and the Connections tab actions do not work with raw profiles, and Throne for Android cannot use them.
 
 ## Connections tab {#connections-tab}
 
@@ -258,9 +258,9 @@ If the tab is missing, turn on `Settings` → `Basic Settings` → `Core` → `S
 
 ## Block ads {#adblock}
 
-`Routing` → `Block ads` blocks ads in whichever structured or remote profile is active, with the `adblocksingbox` list of the 217heidai/adblockfilters project. It runs before your own rules, so ads are blocked for direct and proxied traffic alike.
+`Routing` → `Enable ad blocker` blocks ads in whichever structured or remote profile is active, with the `adblocksingbox` list of the 217heidai/adblockfilters project. It runs before your own rules, so ads are blocked for direct and proxied traffic alike.
 
-If a site stops working, turn `Block ads` off to check whether the list blocks it. To block ads in one profile only, put `ruleset:geosite-category-ads-all` in its `Block` list instead.
+If a site stops working, turn `Enable ad blocker` off to check whether the list blocks it. To block ads in one profile only, put `ruleset:geosite-category-ads-all` in its `Block` list instead.
 
 ## Share profiles {#share-profiles}
 

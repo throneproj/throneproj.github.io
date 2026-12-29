@@ -65,6 +65,6 @@ The shared guides show the desktop menus. On Android, the same options are here:
 | `Network Settings` → `WARP` tab | `Settings` → `Routing` → `Exit through` |
 | `Settings` → `Tun Settings` | `Settings` → `TUN / VPN` |
 | `Settings` → `Preset Settings` | `Settings` → `Presets` |
-| `Settings` → `Basic Settings` → `Subscription` | `Settings` → `Subscriptions` |
-| `Settings` → `Basic Settings` → `Backup and Restore` | Drawer → `Backup & restore` |
+| `Settings` → `Basic Settings` → `Subscriptions` | `Settings` → `Subscriptions` |
+| `Settings` → `Basic Settings` → `Backup` | Drawer → `Backup & restore` |
 | `Settings` → `Basic Settings` → `Diagnostics` | `Settings` → `Diagnostics` |

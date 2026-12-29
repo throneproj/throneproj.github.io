@@ -84,7 +84,7 @@ Throne 连接期间，它自己的请求（例如订阅更新）也会遵循你�
 
 | 消息 | 原因 | 解决方法 |
 | --- | --- | --- |
-| “WARP 已启用但尚未生成配置。…”，连接时为“失败: Warp is enabled but …” | 所选模式没有 WARP 配置。 | 在 `设置`（Settings）→ `路由`（Routing）→ `WARP` 中点按 `生成配置`（Generate WARP config）。 |
+| “WARP 已启用但尚未生成配置。…”，连接时为“失败: Warp is enabled but …” | 所选模式没有 WARP 配置。 | 在 `设置`（Settings）→ `路由`（Routing）→ `出口方式`（Exit through）中点按 `生成配置`（Generate WARP config）。 |
 | “生成 WARP 配置失败” | 在 Cloudflare 注册失败。某些网络会阻止注册。 | 连接到一个可用的配置，开启 `设置` → `订阅`（Subscriptions）→ `使用代理`（Use proxy），然后重新生成。 |
 | 没有消息，但开启 WARP 时无法加载任何内容 | 在 `WireGuard` 和 `AmneziaWG` 模式下，WARP 需要一个能转发 UDP 的配置。 | 将 `模式`（Mode）设为 `MASQUE`，将 `HTTP 版本`（HTTP version）设为 `HTTP/2`，这样只需要 TCP，然后为它生成配置。 |
 

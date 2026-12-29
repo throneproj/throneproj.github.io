@@ -84,7 +84,7 @@ If the provider wants the request to come from one of its servers, choose that s
 
 | Message | Cause | What to do |
 | --- | --- | --- |
-| "WARP is enabled but its config has not been generated. …" (when you connect: "Failed: Warp is enabled but …") | There is no WARP config for the selected mode. | In `Settings` → `Routing` → `WARP`, tap `Generate WARP config`. |
+| "WARP is enabled but its config has not been generated. …" (when you connect: "Failed: Warp is enabled but …") | There is no WARP config for the selected mode. | In `Settings` → `Routing` → `Exit through`, tap `Generate WARP config`. |
 | "Failed to generate WARP config" | The registration at Cloudflare failed. Some networks block it. | Connect to a working profile, turn on `Settings` → `Subscriptions` → `Use proxy`, and generate again. |
 | No message, but nothing loads while WARP is on | In `WireGuard` and `AmneziaWG` mode, WARP needs a profile that forwards UDP. | Set `Mode` to `MASQUE` and `HTTP version` to `HTTP/2`, which needs only TCP, and generate a config for it. |
 

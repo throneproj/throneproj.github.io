@@ -65,6 +65,6 @@ TLS 伪装、Tailscale 和额外核心（Extra Core）配置、OTP 管理器、�
 | `网络设置` → `WARP` 标签页 | `设置` → `路由` → `出口方式`（Exit through） |
 | `设置`（Settings）→ `Tun 设置`（Tun Settings） | `设置` → `TUN / VPN` |
 | `设置` → `预设设置`（Preset Settings） | `设置` → `预设`（Presets） |
-| `设置` → `基本设置`（Basic Settings）→ `订阅`（Subscription） | `设置` → `订阅`（Subscriptions） |
-| `设置` → `基本设置` → `备份和恢复`（Backup and Restore） | 侧边菜单 → `备份与恢复`（Backup & restore） |
+| `设置` → `基本设置`（Basic Settings）→ `订阅`（Subscriptions） | `设置` → `订阅`（Subscriptions） |
+| `设置` → `基本设置` → `备份`（Backup） | 侧边菜单 → `备份与恢复`（Backup & restore） |
 | `设置` → `基本设置` → `诊断`（Diagnostics） | `设置` → `诊断`（Diagnostics） |

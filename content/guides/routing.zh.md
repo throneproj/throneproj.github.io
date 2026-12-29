@@ -232,7 +232,7 @@ Throne 会把它保存为一个结构化路由配置档，使用服务商给出�
 }
 ```
 
-`防止修改`（Prevent modifications）会完全按原样使用该 JSON，这可能导致 DNS、Xray 配置档和代理链失效。`屏蔽广告`（Block ads）、`启用 DNS 路由`（Enable DNS routing）以及连接标签页的操作都不适用于原始配置档，Throne for Android 也无法使用原始配置档。
+`防止修改`（Prevent modifications）会完全按原样使用该 JSON，这可能导致 DNS、Xray 配置档和代理链失效。`启用广告拦截`（Enable ad blocker）、`启用 DNS 路由`（Enable DNS routing）以及连接标签页的操作都不适用于原始配置档，Throne for Android 也无法使用原始配置档。
 
 ## 连接标签页 {#connections-tab}
 
@@ -258,9 +258,9 @@ Throne 会把它保存为一个结构化路由配置档，使用服务商给出�
 
 ## 屏蔽广告 {#adblock}
 
-`路由`（Routing）→ `屏蔽广告`（Block ads）会使用 217heidai/adblockfilters 项目的 `adblocksingbox` 列表，在当前活动的结构化或远程配置档中屏蔽广告。它在你自己的规则之前运行，因此无论是直连流量还是代理流量，广告都会被屏蔽。
+`路由`（Routing）→ `启用广告拦截`（Enable ad blocker）会使用 217heidai/adblockfilters 项目的 `adblocksingbox` 列表，在当前活动的结构化或远程配置档中屏蔽广告。它在你自己的规则之前运行，因此无论是直连流量还是代理流量，广告都会被屏蔽。
 
-如果某个网站无法正常使用，请关闭 `屏蔽广告`，检查是否是该列表屏蔽了它。如果只想在某一个配置档中屏蔽广告，请改为在该配置档的 `阻止`（Block）列表中填写 `ruleset:geosite-category-ads-all`。
+如果某个网站无法正常使用，请关闭 `启用广告拦截`，检查是否是该列表屏蔽了它。如果只想在某一个配置档中屏蔽广告，请改为在该配置档的 `阻止`（Block）列表中填写 `ruleset:geosite-category-ads-all`。
 
 ## 分享配置档 {#share-profiles}
 

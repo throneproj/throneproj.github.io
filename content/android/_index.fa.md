@@ -65,6 +65,6 @@ TLS spoof، نمایه‌های Tailscale و هستهٔ اضافی (Extra Core)�
 | `تنظیمات شبکه` ← زبانهٔ `WARP` | `تنظیمات` ← `مسیریابی` ← `خروج از طریق` (Exit through) |
 | `تنظیمات` ← `تنظیمات Tun` (Tun Settings) | `تنظیمات` ← `TUN / VPN` |
 | `تنظیمات` ← `Preset Settings` | `تنظیمات` ← `از پیش‌تنظیم‌ها` (Presets) |
-| `تنظیمات` ← `تنظیمات پایه` (Basic Settings) ← `اشتراک` (Subscription) | `تنظیمات` ← `اشتراک‌ها` (Subscriptions) |
-| `تنظیمات` ← `تنظیمات پایه` ← `Backup and Restore` | منوی کناری ← `پشتیبان‌گیری و بازیابی` (Backup & restore) |
+| `تنظیمات` ← `تنظیمات پایه` (Basic Settings) ← `اشتراک‌ها` (Subscriptions) | `تنظیمات` ← `اشتراک‌ها` (Subscriptions) |
+| `تنظیمات` ← `تنظیمات پایه` ← `پشتیبان‌گیری` (Backup) | منوی کناری ← `پشتیبان‌گیری و بازیابی` (Backup & restore) |
 | `تنظیمات` ← `تنظیمات پایه` ← `Diagnostics` | `تنظیمات` ← `عیب‌یابی` (Diagnostics) |
