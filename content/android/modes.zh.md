@@ -1,6 +1,6 @@
 +++
 title = "VPN 与代理模式"
-description = "在 VPN 模式和仅代理模式之间做出选择，指定哪些应用使用 Throne，与其他设备共享代理，并调整 TUN 和入站设置。"
+description = "选择 VPN、仅代理或 Root 模式，指定哪些应用使用 Throne，与其他设备共享代理，并调整 TUN 和入站设置。"
 weight = 30
 toc = true
 +++
@@ -13,6 +13,7 @@ toc = true
 | --- | --- | --- |
 | `VPN`（默认） | Android 通过虚拟网络接口（TUN）把所有应用的流量，或仅把你所选应用的流量，发送给 Throne。 | 你希望所有应用都使用 Throne。这是通常的选择。 |
 | `仅代理`（Proxy only） | Throne 只在 `127.0.0.1` 上开启一个本地 SOCKS5 和 HTTP 代理，默认端口为 `2080`。不会创建 VPN。 | 另一个 VPN 应用必须保持连接；你只需要在带有代理设置的应用中使用 Throne；或者你的设备无法授予 VPN 权限。 |
+| `Root` | 由一个以 root 权限运行的辅助程序把应用的流量发送给 Throne，不使用 Android VPN。实验性功能，仅限已 root 的设备。 | 不能让其他应用发现 VPN，或者连接到你热点的设备也要使用 Throne。 |
 
 如果在 Throne 已连接时更改本页上的设置，请在 Throne 显示“重载代理服务以应用修改”时点按 `应用`（Apply），或者重新连接。
 
@@ -21,7 +22,7 @@ toc = true
 在 VPN 模式下，Throne 按照路由配置的规定，将应用的每个连接经由代理发送、直接发送或阻止。
 
 - Android 同一时间只运行一个 VPN。Throne 连接后，其他任何应用的 VPN 都会断开。
-- 连接到手机热点的设备不会使用该 VPN。要让它们使用代理，请使用[局域网共享](#lan-sharing)。
+- 连接到手机热点的设备不会使用该 VPN。要让它们使用代理，请使用[局域网共享](#lan-sharing)或 [Root 模式](#root)。
 - 要让某些应用不走 VPN，或只让某些应用走 VPN，请使用[分应用代理](#per-app-proxy)。
 - 如果 Throne 被设为始终开启的 VPN，Android 会以 VPN 模式启动它。参见[始终开启的 VPN](@/android/permissions.zh.md#always-on)。
 
@@ -44,9 +45,33 @@ toc = true
 
 在此模式下，Throne 自己的请求（例如订阅更新）在有配置运行时经由本地代理发送，没有配置运行时直接连接，除非开启了 `设置` → `订阅`（Subscriptions）→ `使用代理`（Use proxy）。
 
+## Root 模式 {#root}
+
+在已 root 的设备上，Throne 可以不借助 Android VPN 工作，因此检测 VPN 的应用不会发现 VPN。此模式是实验性的。
+
+1. 将 `设置`（Settings）→ `通用`（General）→ `运行模式`（Service mode）设为 `Root`，并在 root 管理器询问时允许 root 权限。如果没有 `Root` 选项，说明 Throne 没有检测到 root；使用 KernelSU 时，请先在其中允许 Throne。
+2. 连接。如果看到“另一个 VPN 正在运行”，请先断开另一个 VPN 应用。
+
+相关选项位于 `设置` → `通用` → `Root`：
+
+| 设置 | 默认值 | 作用 |
+| --- | --- | --- |
+| `无接口 (TPROXY)`（No interface (TPROXY)） | 关闭 | 不使用网络接口。并非所有内核都支持。 |
+| `隐藏接口`（Hide interface） | 开启 | 不给网络接口分配地址，因此大多数应用看不到它。此时它的 MTU 为 1500。 |
+| `隐藏本地端口`（Hide local ports） | 开启 | 手机上的其他应用无法访问 Throne 的代理端口和 DNS 端口。 |
+| `所有应用的 DNS`（DNS for all apps） | 开启 | 对于分应用代理排除的应用，Throne 也会应答它们的 DNS 查询。 |
+| `其他用户的应用`（Apps in other users） | 关闭 | 工作资料和其他 Android 用户中的应用也使用 Throne。 |
+| `网络共享设备`（Tethered devices） | 开启 | 连接到你热点的设备也使用 Throne。开启 `仅热点`（Hotspot only）后，手机自身的应用会直接连接。 |
+| `隐藏 VPN 服务`（Hide VPN service） | 关闭 | 其他应用无法看出 Throne 是 VPN 应用。 |
+
+- 在 Android 12 及更高版本上，连接到你热点的设备的 IPv6 流量可能会绕过 Throne。
+- `启用 FakeDNS`（Enable FakeDNS）、`为 VPN 附加 HTTP 代理`（Append HTTP proxy to VPN）和 `禁用混合入站`（Disable mixed inbound）在 Root 模式下不起作用。
+- 在 VPN 模式下，同一界面中有 `在 VPN 模式下使用`（Use in VPN mode，默认关闭）：开启后，root 会把应用的 TCP 连接重定向到 Throne，`隐藏本地端口` 在该模式下也会生效。
+- 该界面中的 `电池优化豁免`（Battery exemptions）会解除 Android 对 Throne 的[后台限制](@/android/permissions.zh.md#battery)。
+
 ## 分应用代理 {#per-app-proxy}
 
-分应用代理决定哪些应用使用 VPN。它只在 VPN 模式下有效。
+分应用代理决定哪些应用使用 VPN。它在 VPN 模式和 Root 模式下有效。
 
 1. 开启 `设置`（Settings）→ `TUN / VPN` → `分应用代理`（Apps VPN mode），应用列表随即打开。
 2. 在列表顶部选择模式：`代理`（Proxy）只让所选应用走 VPN，`绕过`（Bypass）让所选应用不走 VPN。
@@ -70,7 +95,7 @@ org.telegram.messenger
 
 ## 局域网共享 {#lan-sharing}
 
-局域网共享可以让你网络中或你手机热点上的其他设备把手机上的 Throne 用作代理。它在两种运行模式下都有效。
+局域网共享可以让你网络中或你手机热点上的其他设备把手机上的 Throne 用作代理。它在所有运行模式下都有效。
 
 1. 打开 `设置`（Settings）→ `入站`（Inbound），开启 `允许来自局域网的连接`（Allow connections from the LAN）。
 2. 开启 `启用授权`（Enable authorization），并设置 `用户名`（Username）和 `密码`（Password）。
@@ -84,7 +109,7 @@ org.telegram.messenger
 
 ## TUN / VPN 设置 {#tun-settings}
 
-这些设置位于 `设置`（Settings）→ `TUN / VPN`，只在 VPN 模式下生效。
+这些设置位于 `设置`（Settings）→ `TUN / VPN`，在 VPN 模式和 Root 模式下生效。
 
 | 设置 | 默认值 | 作用 |
 | --- | --- | --- |
@@ -104,7 +129,7 @@ org.telegram.messenger
 
 | 设置 | 默认值 | 作用 |
 | --- | --- | --- |
-| `禁用混合入站`（Disable mixed inbound） | 关闭 | 在 VPN 模式下，Throne 不开启本地代理。这也会移除 [VPN 的 HTTP 代理](#http-proxy)和局域网共享。在 `仅代理` 模式下不起作用。 |
+| `禁用混合入站`（Disable mixed inbound） | 关闭 | 在 VPN 模式下，Throne 不开启本地代理。这也会移除 [VPN 的 HTTP 代理](#http-proxy)和局域网共享。在其他模式下不起作用。 |
 | `代理端口`（Proxy port） | `2080` | 本地代理的端口。在工作资料或其他 Android 用户中，默认值为 2080 加上该用户的编号。 |
 | `启用授权`（Enable authorization） | 关闭 | 每个客户端都必须提供 `用户名`（Username）和 `密码`（Password）。 |
 | `DNS 服务器端口`（DNS server port） | `5533` | Throne 本地 DNS 服务器在 `127.0.0.1` 上使用的端口。如果另一个应用或另一个 Android 用户已经在使用该端口，请选择其他端口。参见 [Android 上的 DNS](@/guides/dns.zh.md#android)。 |

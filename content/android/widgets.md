@@ -1,6 +1,6 @@
 +++
 title = "Widgets, Tile & Automation"
-description = "Control Throne for Android from home-screen widgets, the notification, the Quick Settings tile, shortcuts and automation apps such as Tasker."
+description = "Control Throne for Android from home-screen widgets, the notification, the Quick Settings tile, shortcuts and automation apps such as Tasker, or by the network you use."
 weight = 40
 toc = true
 +++
@@ -45,6 +45,20 @@ To put one profile on the home screen (Android 8.0 and newer):
 2. In the profile editor, tap ⋮ → `Create shortcut` and confirm in your launcher's dialog.
 
 The shortcut starts Throne with this profile, switches to it if another profile is running, or stops Throne if this profile is running.
+
+## Actions by network {#network-actions}
+
+`Settings` → `General` → `Actions by network` pauses the VPN or switches to another profile on the networks you choose, for example at home.
+
+1. Tap `Mobile data` or `Other Wi-Fi networks`, or `Add a Wi-Fi network` for one network.
+2. Choose `Pause the VPN`, `Switch to a profile` or `No action`.
+
+- While the VPN is paused, the notification shows "Paused on …" with the buttons `Resume` and `Stop`. On another network, Throne connects again by itself.
+- After `Switch to a profile`, Throne returns to your own profile when you leave the network.
+- If you start Throne or choose a profile by hand, this holds until the network changes.
+- While Throne is stopped, nothing happens.
+- The VPN is not paused in `Proxy only` mode, with the [kill switch](@/advanced/kill_switch.md#android) on, or while Android blocks connections without VPN.
+- Networks that you add need [location access](@/android/permissions.md#location).
 
 ## Automation {#automation}
 

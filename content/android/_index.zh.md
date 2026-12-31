@@ -28,13 +28,14 @@ Throne for Android（前身为 NekoBox for Android）运行与 Throne 桌面版�
 
 | 方面 | Throne 桌面版 | Throne for Android |
 | --- | --- | --- |
-| 流量如何进入 Throne | `Tun 模式`（Tun Mode）和 `系统代理`（System Proxy） | `设置`（Settings）→ `通用`（General）→ `运行模式`（Service mode）：`VPN`（默认）或 `仅代理`（Proxy only）。参见 [VPN 与代理模式](@/android/modes.zh.md)。 |
+| 流量如何进入 Throne | `Tun 模式`（Tun Mode）和 `系统代理`（System Proxy） | `设置`（Settings）→ `通用`（General）→ `运行模式`（Service mode）：`VPN`（默认）、`仅代理`（Proxy only），或已 root 的设备上的 `Root`。参见 [VPN 与代理模式](@/android/modes.zh.md)。 |
 | 选择应用 | 按进程名或路径匹配的路由规则 | `分应用代理`（Apps VPN mode）以及按应用匹配的路由规则 |
 | 备份 | `.thrbackup` 文件，也可以存放在 WebDAV 上 | 同样如此，但只包含配置、路由配置和设置。参见 [WebDAV 备份](@/guides/backup.zh.md#webdav)。 |
 | 默认 TUN MTU | 1500 | 9000 |
 | 原始（raw）路由配置 | 支持 | 不支持。来自桌面版备份的原始路由配置会以只读形式保留。 |
 | sing-box 仪表板 | `工具`（Tools）→ `打开网络仪表盘`（Open Web dashboard）。sing-box API 默认关闭。 | 侧边菜单 → `sing-box 仪表板`（sing-box dashboard）。该 API 默认开启，并且只在本设备上监听。 |
 | 断网保护 | [Kill Switch（断网保护）](@/advanced/kill_switch.zh.md) | Android 的“屏蔽未使用 VPN 的所有连接”（Block connections without VPN）最为接近。参见[始终开启的 VPN](@/android/permissions.zh.md#always-on)。 |
+| 按网络执行操作 | 不可用 | `设置` → `通用` → `按网络执行操作`（Actions by network）会在你指定的网络上暂停 VPN 或切换配置。参见[按网络执行操作](@/android/widgets.zh.md#network-actions)。 |
 
 TLS 伪装、Tailscale 和额外核心（Extra Core）配置、OTP 管理器、路由配置中的 OpenVPN 和 OpenConnect 端点、Throne API、`thronectl` 以及无界面模式在 Android 上均不可用。
 

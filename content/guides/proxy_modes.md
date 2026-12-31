@@ -80,4 +80,4 @@ These settings control the mixed port: `Settings` → `Basic Settings` → `Conn
 
 ## On Android {#android}
 
-Throne for Android has a `VPN` mode, which works like Tun mode and is the default, and a `Proxy only` mode. See [VPN & Proxy Modes](@/android/modes.md).
+Throne for Android has a `VPN` mode, which works like Tun mode and is the default, a `Proxy only` mode and, on rooted devices, a `Root` mode. See [VPN & Proxy Modes](@/android/modes.md).

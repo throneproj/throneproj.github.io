@@ -80,4 +80,4 @@ $env:HTTP_PROXY = "http://127.0.0.1:2080"; $env:HTTPS_PROXY = "http://127.0.0.1:
 
 ## در Android {#android}
 
-Throne برای Android یک حالت `VPN` دارد که مانند حالت Tun کار می‌کند و پیش‌فرض است، و یک حالت `فقط به حالت پراکسی` (Proxy only). [حالت‌های VPN و پروکسی](@/android/modes.fa.md) را ببینید.
+Throne برای Android یک حالت `VPN` دارد که مانند حالت Tun کار می‌کند و پیش‌فرض است، یک حالت `فقط به حالت پراکسی` (Proxy only) و، در دستگاه‌های روت‌شده، یک حالت `روت` (Root). [حالت‌های VPN و پروکسی](@/android/modes.fa.md) را ببینید.

@@ -10,7 +10,7 @@ toc = true
 | VPN 连接 | 首次以 `VPN` 模式连接时 | 无法启动 VPN 模式 |
 | 通知（Android 13+） | 首次启动时 | VPN 可以工作，但其通知被隐藏 |
 | 电池优化 | 首次启动时 | Android 可能会在后台停止 VPN |
-| 位置 | 使用 Wi-Fi 规则时 | Wi-Fi 规则无法匹配 |
+| 位置 | 使用 Wi-Fi 规则，或在[按网络执行操作](@/android/widgets.zh.md#network-actions)中添加 Wi-Fi 网络时 | Wi-Fi 规则和这些网络无法匹配 |
 | 已安装应用 | 大多数设备上不会请求 | 应用列表为空 |
 | 相机 | 扫描二维码时 | 扫描器会关闭。请改用 `从剪切板导入`（Import from clipboard）或 `从文件中导入`（Import from file）。 |
 | 安装应用 | 首次进行[应用内更新](@/android/installation.zh.md#updater)时 | 改为在浏览器中下载更新 |
@@ -54,7 +54,7 @@ VPN 运行时，Throne 会显示一条通知，其中包含配置名称、速度
 1. 打开 `设置`（Settings）→ `通用`（General）→ `始终开启的 VPN`（Always-on VPN）。Throne 会打开 Android 的 VPN 设置。
 2. 在列表中打开 Throne 的设置（通常是一个齿轮图标），然后开启“始终开启的 VPN”。
 
-Throne 需要一个已选择的配置。在 Android 10 及更高版本上，如果没有选择配置，Throne 会显示通知“始终开启的 VPN 没有配置”；当 Android 启动 Throne 时，它会把 `仅代理`（Proxy only）模式切换为 `VPN`。在 Android 7 至 9 上，请将 `运行模式`（Service mode）保持为 `VPN`。
+Throne 需要一个已选择的配置。在 Android 10 及更高版本上，如果没有选择配置，Throne 会显示通知“始终开启的 VPN 没有配置”；当 Android 启动 Throne 时，它会把 `仅代理`（Proxy only）或 `Root` 模式切换为 `VPN`。在 Android 7 至 9 上，请将 `运行模式`（Service mode）保持为 `VPN`。
 
 Android 的“屏蔽未使用 VPN 的所有连接”（Block connections without VPN）选项会在 Throne 未连接时阻止所有流量。Throne for Android 没有自己的断网保护（kill switch），因此这个选项是最接近的功能。开启后，当 Throne 停止或无法连接时，应用将无法上网，并且 Android 会忽略[允许应用绕过 VPN](@/android/modes.zh.md#allow-bypass)（Allow apps to bypass VPN）。
 
@@ -62,17 +62,17 @@ Android 的“屏蔽未使用 VPN 的所有连接”（Block connections without
 
 `设置`（Settings）→ `通用`（General）→ `自动连接`（Auto connect）（默认关闭）会在设备启动后你解锁时，以及 Throne 更新后，启动所选配置。与该设置的说明不同，即使之前没有连接，它也会启动所选配置。它使用当前的 `运行模式`，因此在 `VPN` 模式下，请在依赖此功能之前先允许一次 VPN 请求。
 
-在 `VPN` 模式下，始终开启的 VPN 是更好的选择，因为由 Android 本身保持 VPN 运行。`自动连接` 适用于 `仅代理` 模式。如果开机时启动失败，请检查[电池优化](#battery)。
+在 `VPN` 模式下，始终开启的 VPN 是更好的选择，因为由 Android 本身保持 VPN 运行。`自动连接` 适用于 `仅代理` 和 `Root` 模式。如果开机时启动失败，请检查[电池优化](#battery)。
 
 ## 用于 Wi-Fi 规则的位置权限 {#location}
 
-匹配 Wi-Fi 名称（SSID）或接入点（BSSID）的路由规则需要位置权限，因为没有该权限时 Android 会向应用隐藏已连接的 Wi-Fi。Throne 绝不读取你的位置。这些规则需要：
+匹配 Wi-Fi 名称（SSID）或接入点（BSSID）的路由规则，以及[按网络执行操作](@/android/widgets.zh.md#network-actions)中的 Wi-Fi 网络，都需要位置权限，因为没有该权限时 Android 会向应用隐藏已连接的 Wi-Fi。Throne 绝不读取你的位置。它们需要：
 
 - 精确位置权限；
 - 在 Android 10 及更高版本上选择 `始终允许`（Allow all the time），因为 Throne 的界面关闭后 VPN 仍在运行；
 - 在 Android 9 及更高版本上开启位置信息服务。
 
-当你保存带有 Wi-Fi 条件的规则时，Throne 会请求该权限。如果 Throne 运行时缺少该权限，会出现通知“Wi-Fi 规则未启用”，点按该通知即可修复。其他规则（包括 `网络类型`（Network type）和 `按流量计费网络`（Metered network））无需位置权限即可工作。
+当你保存带有 Wi-Fi 条件的规则或添加 Wi-Fi 网络时，Throne 会请求该权限。如果 Throne 运行时缺少该权限，会出现通知“Wi-Fi 规则未启用”，点按该通知即可修复。其他规则（包括 `网络类型`（Network type）和 `按流量计费网络`（Metered network））无需位置权限即可工作。
 
 ## 已安装应用 {#installed-apps}
 

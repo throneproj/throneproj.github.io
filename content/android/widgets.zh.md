@@ -1,6 +1,6 @@
 +++
 title = "小部件、图块与自动化"
-description = "通过主屏幕小部件、通知、快捷设置图块、快捷方式以及 Tasker 等自动化应用控制 Throne for Android。"
+description = "通过主屏幕小部件、通知、快捷设置图块、快捷方式、Tasker 等自动化应用，或根据你所用的网络来控制 Throne for Android。"
 weight = 40
 toc = true
 +++
@@ -45,6 +45,20 @@ Throne 运行时会显示一条通知，其中包含配置名称和当前速度�
 2. 在配置编辑器中，点按 ⋮ → `创建快捷方式`（Create shortcut），并在启动器的对话框中确认。
 
 该快捷方式会以此配置启动 Throne；如果正在运行其他配置，则切换到此配置；如果正在运行的就是此配置，则停止 Throne。
+
+## 按网络执行操作 {#network-actions}
+
+`设置`（Settings）→ `通用`（General）→ `按网络执行操作`（Actions by network）会在你指定的网络上（例如在家中）暂停 VPN 或切换到另一个配置。
+
+1. 点按 `移动数据`（Mobile data）或 `其他 Wi-Fi 网络`（Other Wi-Fi networks）；要单独设置某个网络，请点按 `添加 Wi-Fi 网络`（Add a Wi-Fi network）。
+2. 选择 `暂停 VPN`（Pause the VPN）、`切换到配置`（Switch to a profile）或 `无操作`（No action）。
+
+- VPN 暂停期间，通知会显示“已暂停：…”，并带有 `恢复`（Resume）和 `停止`（Stop）按钮。换到其他网络后，Throne 会自动重新连接。
+- 使用 `切换到配置` 时，你离开该网络后，Throne 会切换回你自己的配置。
+- 如果你手动启动 Throne 或选择配置，这一选择会保持到网络发生变化为止。
+- Throne 停止时，不会执行任何操作。
+- 在 `仅代理`（Proxy only）模式下、[断网保护（kill switch）](@/advanced/kill_switch.zh.md#android)开启时，或 Android 屏蔽未使用 VPN 的连接时，VPN 不会暂停。
+- 你添加的网络需要[位置权限](@/android/permissions.zh.md#location)。
 
 ## 自动化 {#automation}
 

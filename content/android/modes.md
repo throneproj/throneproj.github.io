@@ -1,6 +1,6 @@
 +++
 title = "VPN & Proxy Modes"
-description = "Choose VPN or Proxy only mode, pick which apps use Throne, share the proxy with other devices, and adjust the TUN and inbound settings."
+description = "Choose VPN, Proxy only or Root mode, pick which apps use Throne, share the proxy with other devices, and adjust the TUN and inbound settings."
 weight = 30
 toc = true
 +++
@@ -13,6 +13,7 @@ Set the mode in `Settings` → `General` → `Service mode`. Changing it stops a
 | --- | --- | --- |
 | `VPN` (default) | Android sends the traffic of all apps, or of the apps you choose, to Throne through a virtual network interface (TUN). | You want every app to use Throne. This is the normal choice. |
 | `Proxy only` | Throne only opens a local SOCKS5 and HTTP proxy on `127.0.0.1`, port `2080` by default. No VPN is created. | Another VPN app must stay connected, you only need Throne in apps that have proxy settings, or your device cannot grant VPN access. |
+| `Root` | A root helper sends the traffic of your apps to Throne, without an Android VPN. Experimental, only on rooted devices. | Other apps must not see a VPN, or the devices on your hotspot should use Throne too. |
 
 If you change a setting on this page while Throne is connected, tap `Apply` when Throne shows "Reload proxy service to apply changes", or reconnect.
 
@@ -21,7 +22,7 @@ If you change a setting on this page while Throne is connected, tap `Apply` when
 In VPN mode, Throne sends each connection of your apps through a proxy, sends it directly or blocks it, as your routing profile says.
 
 - Android runs only one VPN at a time. Connecting Throne disconnects the VPN of any other app.
-- Devices on your phone's hotspot do not use the VPN. To give them the proxy, use [LAN sharing](#lan-sharing).
+- Devices on your phone's hotspot do not use the VPN. To give them the proxy, use [LAN sharing](#lan-sharing) or [Root mode](#root).
 - To keep some apps out of the VPN, or to send only some apps through it, use [per-app proxy](#per-app-proxy).
 - If Throne is the always-on VPN, Android starts it in VPN mode. See [Always-on VPN](@/android/permissions.md#always-on).
 
@@ -44,9 +45,33 @@ In `Proxy only` mode, Throne runs a local proxy and nothing else. Android does n
 
 In this mode, Throne's own requests, such as subscription updates, go through the local proxy while a profile runs, and directly while none runs, unless `Settings` → `Subscriptions` → `Use proxy` is on.
 
+## Root mode {#root}
+
+On a rooted device, Throne can work without an Android VPN, so apps that look for a VPN do not find one. This mode is experimental.
+
+1. Set `Settings` → `General` → `Service mode` to `Root` and allow root access when your root manager asks. If `Root` is missing, Throne found no root; with KernelSU, allow Throne there first.
+2. Connect. If you see "Another VPN is active", disconnect the other VPN app first.
+
+`Settings` → `General` → `Root` has the options:
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `No interface (TPROXY)` | Off | Works without a network interface. Not every kernel supports it. |
+| `Hide interface` | On | Gives the network interface no address, so most apps do not see it. Its MTU is then 1500. |
+| `Hide local ports` | On | Other apps on the phone cannot reach Throne's proxy and DNS ports. |
+| `DNS for all apps` | On | Throne also answers the DNS queries of apps that per-app proxy leaves out. |
+| `Apps in other users` | Off | Covers the apps in work profiles and other Android users too. |
+| `Tethered devices` | On | Covers the devices on your hotspot. With `Hotspot only`, the phone's own apps connect directly. |
+| `Hide VPN service` | Off | Other apps cannot see that Throne is a VPN app. |
+
+- On Android 12 and newer, IPv6 traffic of the devices on your hotspot can bypass Throne.
+- `Enable FakeDNS`, `Append HTTP proxy to VPN` and `Disable mixed inbound` have no effect in Root mode.
+- In VPN mode, the same screen has `Use in VPN mode` (off by default): root then redirects the TCP connections of your apps to Throne, and `Hide local ports` works there too.
+- `Battery exemptions` on that screen lifts Android's [background limits](@/android/permissions.md#battery) for Throne.
+
 ## Per-app proxy {#per-app-proxy}
 
-Per-app proxy decides which apps use the VPN. It works only in VPN mode.
+Per-app proxy decides which apps use the VPN. It works in VPN and Root mode.
 
 1. Turn on `Settings` → `TUN / VPN` → `Apps VPN mode`. The app list opens.
 2. Choose the mode at the top: `Proxy` sends only the selected apps through the VPN, and `Bypass` keeps the selected apps out of it.
@@ -70,7 +95,7 @@ To send an app to a specific outbound, use a routing rule with the `Apps` condit
 
 ## LAN sharing {#lan-sharing}
 
-LAN sharing lets other devices on your network, or on your phone's hotspot, use Throne on your phone as a proxy. It works in both service modes.
+LAN sharing lets other devices on your network, or on your phone's hotspot, use Throne on your phone as a proxy. It works in every service mode.
 
 1. Open `Settings` → `Inbound` and turn on `Allow connections from the LAN`.
 2. Turn on `Enable authorization` and set a `Username` and a `Password`.
@@ -84,7 +109,7 @@ Without authorization, any device on the same network can use your proxy.
 
 ## TUN / VPN settings {#tun-settings}
 
-These settings are in `Settings` → `TUN / VPN`. They apply only in VPN mode.
+These settings are in `Settings` → `TUN / VPN`. They apply in VPN and Root mode.
 
 | Setting | Default | What it does |
 | --- | --- | --- |
@@ -104,7 +129,7 @@ Restoring the settings of a desktop backup also restores the desktop MTU, which 
 
 | Setting | Default | What it does |
 | --- | --- | --- |
-| `Disable mixed inbound` | Off | In VPN mode, Throne does not open the local proxy. This also removes the [HTTP proxy of the VPN](#http-proxy) and LAN sharing. No effect in `Proxy only` mode. |
+| `Disable mixed inbound` | Off | In VPN mode, Throne does not open the local proxy. This also removes the [HTTP proxy of the VPN](#http-proxy) and LAN sharing. No effect in the other modes. |
 | `Proxy port` | `2080` | The port of the local proxy. In a work profile or another Android user, the default is 2080 plus the number of that user. |
 | `Enable authorization` | Off | Every client must send the `Username` and `Password`. |
 | `DNS server port` | `5533` | The port of Throne's local DNS server on `127.0.0.1`. Choose another port if another app or Android user already uses it. See [DNS on Android](@/guides/dns.md#android). |

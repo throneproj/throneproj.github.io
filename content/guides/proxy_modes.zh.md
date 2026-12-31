@@ -80,4 +80,4 @@ $env:HTTP_PROXY = "http://127.0.0.1:2080"; $env:HTTPS_PROXY = "http://127.0.0.1:
 
 ## Android 版 {#android}
 
-Throne for Android 提供 `VPN` 模式（类似 Tun 模式，也是默认模式）和 `仅代理`（Proxy only）模式。参见 [VPN 与代理模式](@/android/modes.zh.md)。
+Throne for Android 提供 `VPN` 模式（类似 Tun 模式，也是默认模式）、`仅代理`（Proxy only）模式，以及仅限已 root 设备的 `Root` 模式。参见 [VPN 与代理模式](@/android/modes.zh.md)。

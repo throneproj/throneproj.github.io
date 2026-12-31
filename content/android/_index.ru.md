@@ -28,13 +28,14 @@ Throne не появляется в меню Android «Поделиться» д
 
 | Область | Throne для компьютера | Throne для Android |
 | --- | --- | --- |
-| Как трафик попадает в Throne | `Режим TUN` (Tun Mode) и `Системный прокси` (System Proxy) | `Настройки` (Settings) → `Основные` (General) → `Сервисный режим` (Service mode): `VPN` (по умолчанию) или `Только прокси` (Proxy only). См. [Режимы VPN и прокси](@/android/modes.ru.md). |
+| Как трафик попадает в Throne | `Режим TUN` (Tun Mode) и `Системный прокси` (System Proxy) | `Настройки` (Settings) → `Основные` (General) → `Сервисный режим` (Service mode): `VPN` (по умолчанию), `Только прокси` (Proxy only) или, на устройствах с root, `Root`. См. [Режимы VPN и прокси](@/android/modes.ru.md). |
 | Выбор приложений | Правила маршрутизации по имени или пути процесса | Прокси для отдельных приложений — `Режим VPN для приложений` (Apps VPN mode) — и правила маршрутизации по приложениям |
 | Резервные копии | Файлы `.thrbackup`, в том числе на WebDAV | То же, но только с профилями, профилями маршрутизации и настройками. См. [Резервные копии на WebDAV](@/guides/backup.ru.md#webdav). |
 | MTU TUN по умолчанию | 1500 | 9000 |
 | Raw-профили маршрутизации | Поддерживаются | Не поддерживаются. Raw-профили из резервной копии с компьютера сохраняются только для чтения. |
 | Панель sing-box | `Утилиты` (Tools) → `Открыть веб-панель` (Open Web dashboard). API sing-box по умолчанию выключен. | Боковое меню → `Панель sing-box` (sing-box dashboard). API по умолчанию включён и доступен только на самом устройстве. |
 | Kill switch | [Kill Switch](@/advanced/kill_switch.ru.md) | Ближе всего к нему параметр Android «Block connections without VPN» (блокировать подключения без VPN). См. [Постоянная VPN](@/android/permissions.ru.md#always-on). |
+| Действия по сети | Недоступны | `Настройки` → `Основные` → `Действия по сети` (Actions by network): приостанавливают VPN или меняют профиль в выбранных вами сетях. См. [Действия по сети](@/android/widgets.ru.md#network-actions). |
 
 На Android недоступны TLS spoof, профили Tailscale и дополнительного ядра (Extra Core), менеджер OTP (OTP Manager), конечные точки OpenVPN и OpenConnect в профилях маршрутизации, Throne API, `thronectl` и режим headless.
 
