@@ -38,7 +38,7 @@ Throne 会按照你的配置档和路由规则发送你的流量。它自行发�
 | 服务检查列表 | 进行服务检查时，每天最多一次 | GitHub 上的 throneproj/routeprofiles 仓库，经由镜像访问 | 代理设置 |
 | 连通性检查 | 自动选择器运行期间，且仅当设置了 `直连测试 URL`（Direct Test URL）或 `连通性 URL`（Connectivity URL）时 | 该 URL | 直连 |
 | 域名解析 | 解析你的服务器域名时 | 发往你的 `直连 DNS`（Direct DNS）服务器的 DNS 查询（默认为系统的解析器） | 直连 |
-| 更新检查 | `检查更新`（Check for updates）；只有点击 `更新`（Update）后才会下载 | `api.github.com`（发布列表和更新日志），然后是 GitHub 上的发布文件 | 代理设置 |
+| 更新检查 | `检查更新`（Check for updates）；只有点击 `更新`（Update）后才会下载 | `throneproj.github.io` 和 `api.github.com`（发布列表和更新日志），然后是 GitHub 上的发布文件 | 代理设置 |
 | WARP 注册 | 生成 WARP 配置或身份时 | `api.cloudflareclient.com`，或你在 `注册域名`（Registration Domains）中设置的域名 | 代理设置 |
 | Xray geo 资源 | 某个 Xray 配置需要 `geoip.dat` 或 `geosite.dat` 且你同意时，或点击 `下载`（Download）时 | `GeoIP 资源 URL`（GeoIP Asset URL）和 `GeoSite 资源的 URL`（GeoSite Asset URL）（默认指向 GitHub） | 代理设置 |
 | 端点和解析器搜索 | `查找 WARP 端点`（Find WARP endpoint）和 `查找解析器`（Find resolvers） | 所尝试的地址。`查找 WARP 端点` 还会对公共 DNS 服务器（例如 `1.1.1.1:443`）进行 TCP 检查，并通过每个有应答的端点加载测试 URL。`查找解析器` 还会向你的网络的 DNS 服务器查询根服务器，并向 `192.0.2.1` 发送一个查询，只有在网络劫持 DNS 时该地址才会应答 | 直连，Tun 模式下也是如此 |

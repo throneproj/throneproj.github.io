@@ -38,7 +38,7 @@ Requests marked "Proxy setting" go out directly, unless `Send Throne's own reque
 | Service check list | A service check, at most once a day | throneproj/routeprofiles on GitHub, through the mirror | Proxy setting |
 | Connectivity check | While an auto selector runs, only with a `Direct Test URL` or `Connectivity URL` set | That URL | Direct |
 | Domain lookup | Resolving the domains of your servers | DNS queries to your `Direct DNS` server (your system's resolver by default) | Direct |
-| Update check | `Check for updates`; downloads only after you click `Update` | `api.github.com` (releases and changelog), then the release file on GitHub | Proxy setting |
+| Update check | `Check for updates`; downloads only after you click `Update` | `throneproj.github.io` and `api.github.com` (releases and changelog), then the release file on GitHub | Proxy setting |
 | WARP registration | Generating a WARP config or identity | `api.cloudflareclient.com`, or the `Registration Domains` you set | Proxy setting |
 | Xray geo assets | An Xray config needs `geoip.dat` or `geosite.dat` and you agree, or you click `Download` | The `GeoIP Asset URL` and `GeoSite Asset URL` (GitHub by default) | Proxy setting |
 | Endpoint and resolver search | `Find WARP endpoint` and `Find resolvers` | The addresses tried. `Find WARP endpoint` also makes a TCP check to public DNS servers such as `1.1.1.1:443` and loads the test URL through each endpoint that answers. `Find resolvers` also asks your network's DNS servers for the root servers and sends one query to `192.0.2.1`, which answers only when the network intercepts DNS | Direct, even in Tun mode |

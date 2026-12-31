@@ -5,7 +5,7 @@ on:
   push:
     branches: [main]
   schedule:
-    # Hourly check for new Throne releases; deploys only when a version changed.
+    # Hourly check for new Throne releases; deploys only when a version or the update feed changed.
     - cron: "17 * * * *"
   repository_dispatch:
     types: [throne-release]
@@ -67,9 +67,17 @@ jobs:
           fi
           printf 'desktop: "%s"\nandroid: "%s"\n' "$desktop" "$android" > data/versions.yml
           printf '{"desktop":"%s","android":"%s"}\n' "$desktop" "$android" > static/versions.json
-          deployed="$(curl -fsSL https://throneproj.github.io/versions.json 2>/dev/null || true)"
-          if [ "$GITHUB_EVENT_NAME" = "schedule" ] && [ "$deployed" = "$(cat static/versions.json)" ]; then
-            echo "The site already links desktop $desktop and Android $android."
+          live() { curl -fsSL "https://throneproj.github.io/$1" 2>/dev/null || true; }
+          # A deploy replaces the whole site, so a feed that could not be made anew is carried over.
+          if ! python scripts/update_feed.py static/updates.json; then
+            echo "::warning::Could not make the update feed; keeping the deployed one."
+            live updates.json > static/updates.json
+          fi
+          [ -s static/updates.json ] || rm -f static/updates.json
+          if [ "$GITHUB_EVENT_NAME" = "schedule" ] &&
+            [ "$(live versions.json)" = "$(cat static/versions.json)" ] &&
+            [ "$(live updates.json)" = "$(cat static/updates.json 2>/dev/null)" ]; then
+            echo "The site already links desktop $desktop and Android $android, and its update feed is current."
             echo "deploy=false" >> "$GITHUB_OUTPUT"
           else
             echo "Linking desktop $desktop and Android $android."
