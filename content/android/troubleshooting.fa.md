@@ -16,7 +16,7 @@ toc = true
 | «اجازه ایجاد سرویس VPN داده نشد.» (Permission denied to create a VPN service) | درخواست VPN را رد کرده‌اید، یا برنامهٔ VPN دیگری روی Always-on VPN (VPN همیشه روشن) تنظیم شده است. | دوباره متصل شوید و درخواست را تأیید کنید. اگر درخواستی ظاهر نشد، Always-on VPN را برای برنامهٔ دیگر در تنظیمات VPN در Android خاموش کنید. |
 | «تأیید VPN در دسترس نیست» (VPN confirmation unavailable) | دستگاه صفحه‌ای برای درخواست VPN ندارد. | [مجوز VPN](@/android/permissions.fa.md#vpn-permission) را ببینید. |
 | «ناموفق: …» همراه با «configure tun interface» | Android از ساختن رابط VPN خودداری کرد. | اتصال برنامه‌های VPN دیگر را قطع کنید، مطمئن شوید هیچ‌کدام روی Always-on VPN تنظیم نشده‌اند و دستگاه را دوباره راه‌اندازی کنید. |
-| «ناموفق: Profile … has a type this build cannot use: …» (نوع نمایهٔ … در این نسخه قابل استفاده نیست: …) | نوع نمایه فقط در دسکتاپ وجود دارد؛ مانند Tailscale یا هستهٔ اضافی (Extra Core). | از نمایهٔ دیگری استفاده کنید. |
+| «ناموفق: Profile … has a type this build cannot use: …» (نوع نمایهٔ … در این نسخه قابل استفاده نیست: …) | نوع نمایه فقط در دسکتاپ وجود دارد؛ مانند هستهٔ اضافی (Extra Core). | از نمایهٔ دیگری استفاده کنید. |
 | «اتصال برقرار نشد: DNS شبکه (…) پاسخی نداد. …» (Could not connect: the network's DNS (…) did not answer. …) یا همین پیام برای «DNS سیستم» | `DNS مستقیم` (Direct DNS) پاسخ نداد. با مقدار پیش‌فرض (`localhost`)، این همان سرور DNS شبکهٔ فعلی است. | در پیام روی `DNS` بزنید و `DNS مستقیم` را روی سروری بگذارید که در این شبکه پاسخ می‌دهد؛ برای نمونه `tls://1.1.1.1`. [DNS در Android](@/guides/dns.fa.md#android) را ببینید. |
 | «دانلود مجموعه قوانین ممکن نشد: …» (Could not download the rule-sets: …) | یک قانون از مجموعه‌قوانینی (rule-set) استفاده می‌کند که هرگز دانلود نشده است، و دانلود ناموفق بود. | روی `به‌هرحال متصل شو` (Connect anyway) و سپس `اتصال` (Connect) بزنید. این قوانین تا وقتی دانلود موفق نشود با هیچ چیزی تطبیق داده نمی‌شوند. |
 | «دانلود geoip.dat از … ممکن نشد: …» (Could not download geoip.dat from …) یا همین پیام برای `geosite.dat` | یک پیکربندی Xray با قوانین `geoip:` یا `geosite:` به این فایل نیاز دارد. | روی `داده‌های جغرافیایی` (Geo assets) بزنید، با نمایهٔ دیگری متصل شوید و روی `اکنون دانلود کن` (Download now) بزنید، یا `منبع` (Source) دیگری انتخاب کنید. |
@@ -35,6 +35,7 @@ toc = true
 
 ### وقتی Throne خاموش است اینترنت ندارید {#blocked-without-vpn}
 
+- `تنظیمات` ← `عمومی` (General) ← `Kill switch` تا وقتی Throne متصل نیست ترافیک را مسدود می‌کند. Throne را متصل کنید، یا در اعلان روی `غیرفعال کردن Kill switch` (Disable kill switch) بزنید. [کیل‌سوییچ در Android](@/advanced/kill_switch.fa.md#android) را ببینید.
 - Always-on VPN در Android همراه با «Block connections without VPN» (مسدود کردن اتصال‌های بدون VPN)، تا وقتی Throne متصل نیست کل ترافیک را مسدود می‌کند. Throne را متصل کنید، یا این گزینه را در تنظیمات VPN در Android خاموش کنید. [Always-on VPN](@/android/permissions.fa.md#always-on) را ببینید.
 - با `تنظیمات` ← `DNS` ← `فعال کردن FakeDNS` (Enable FakeDNS)، برخی برنامه‌ها پس از توقف Throne اتصال خود را از دست می‌دهند. آن برنامه‌ها را دوباره راه‌اندازی کنید، یا `فعال کردن FakeDNS` را خاموش کنید.
 
@@ -55,6 +56,7 @@ toc = true
 | پیام | علت | چه باید کرد |
 | --- | --- | --- |
 | «درخواست با پراکسی اما بدون پروفایل شروع شد.» (Request with proxy but no profile started.) | `تنظیمات` ← `اشتراک‌ها` (Subscriptions) ← `استفاده از پراکسی` (Use proxy) روشن است و Throne متصل نیست. | ابتدا متصل شوید، یا `استفاده از پراکسی` را خاموش کنید. |
+| «تا زمانی که هیچ پروفایلی اجرا نشده، Kill switch این درخواست را مسدود می‌کند.» (The kill switch blocks this request while no profile is running.) | `تنظیمات` ← `عمومی` ← `Kill switch` روشن است و Throne متصل نیست. | ابتدا متصل شوید. |
 | «خطای انتقال … - پاسخ سرور: …» (Error transferring … - server replied: …) | سرور درخواست را رد کرده است؛ برای نمونه با 403 یا 404. | نشانی را بررسی کنید. بسیاری از ارائه‌دهندگان فقط برخی برنامه‌ها را می‌پذیرند: همان user agent را که ارائه‌دهنده‌تان اعلام کرده تنظیم کنید، یا ارسال HWID را روشن کنید. |
 | «پروفایلی در اشتراک یافت نشد؛ بدون تغییر ماند.» (No profiles found in the subscription; it was left unchanged.) | پاسخ هیچ نمایه‌ای ندارد که Throne بتواند بخواند. | اغلب همان مشکل user agent یا HWID است. [قالب‌های واردکردن](@/reference/protocols.fa.md#import-formats) را هم بررسی کنید. |
 | «سرور به‌جای اشتراک یک صفحه وب برگرداند. …» (The server returned a web page instead of a subscription. …) | اغلب یک CAPTCHA یا بررسی ربات. | در تنظیمات `پیشرفته` (Advanced) گروه، `نسخه TLS` (TLS version)، `نسخه HTTP` (HTTP version) یا `عامل کاربر` (User agent) دیگری را امتحان کنید. |
@@ -99,7 +101,7 @@ User-Agent و HWID در `تنظیمات` ← `اشتراک‌ها` هستند، 
 
 ## نمایه‌ای که در دسکتاپ کار می‌کند اما در Android نه {#desktop-vs-android}
 
-1. نمایه‌های Tailscale و هستهٔ اضافی (Extra Core) در Android کار نمی‌کنند و تنظیمات TLS spoof نادیده گرفته می‌شوند.
+1. نمایه‌های هستهٔ اضافی (Extra Core) در Android کار نمی‌کنند و تنظیمات TLS spoof نادیده گرفته می‌شوند.
 2. Throne برای Android نمایه‌هایی از اشتراک را که هسته‌اش نمی‌تواند اجرا کند وارد نمی‌کند؛ برای نمونه با transportی که sing-box آن را ندارد، یا XHTTP روی نوعی از نمایه به‌جز VLESS. `گزارش‌ها` (Logs) دلیل رد شدن هر کدام را نشان می‌دهد.
 3. یک پیکربندی Xray با قوانین `geoip:` یا `geosite:` به `geoip.dat` و `geosite.dat` نیاز دارد که Throne آن‌ها را از `منبع` (Source) در `مسیریابی` (Routing) ← ⋮ ← `داده‌های جغرافیایی Xray` (Xray geo assets) دانلود می‌کند. اگر فایل نصب‌شده دسته‌ای (category) را که پیکربندی لازم دارد ندارد، منبعی را انتخاب کنید که آن را دارد؛ مانند منبعی که دسکتاپ شما استفاده می‌کند.
 4. `تنظیمات` ← `از پیش‌تنظیم‌ها` (Presets) و در `تنظیمات` ← `هسته`، `ترجیح VLESS در Xray` (Xray VLESS preference) و `اعتماد به گواهی‌های سیستم در Xray` (Trust system certificates in Xray) را مقایسه کنید. ترجیح VLESS هنگام وارد کردن اعمال می‌شود، پس پس از تغییر آن اشتراک را دوباره به‌روزرسانی کنید. در Android، اعتماد به گواهی‌های سیستم شامل گواهی‌هایی که خودتان نصب کرده‌اید نمی‌شود.

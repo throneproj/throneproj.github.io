@@ -55,7 +55,7 @@ toc = true
 3. 向列表中添加条目或添加规则，然后点击 `保存`（Save）。
 4. 在 `路由`（Routing）菜单中启用它。
 
-Throne 会自行把 DNS 查询交给它的 DNS 处理并嗅探连接，因此新配置档一开始没有规则。配置档的 `DNS` 标签页可以为它设置自己的 DNS 服务器，参见[按路由配置档设置 DNS](@/guides/dns.zh.md#route-dns)。当你有 OpenVPN 或 OpenConnect 配置档时会出现 `端点`（Endpoints）标签页，它会让这些配置档与代理同时运行，参见[分离隧道](@/advanced/vpn_profiles.zh.md#split-tunnel)。
+Throne 会自行把 DNS 查询交给它的 DNS 处理并嗅探连接，因此新配置档一开始没有规则。配置档的 `DNS` 标签页可以为它设置自己的 DNS 服务器，参见[按路由配置档设置 DNS](@/guides/dns.zh.md#route-dns)。当你有 OpenVPN 或 Tailscale 等 VPN 配置档时会出现 `端点`（Endpoints）标签页，它会让 VPN 配置档与代理同时运行，参见[分离隧道](@/advanced/vpn_profiles.zh.md#split-tunnel)。
 
 `路由`（Routing）标签页上还有以下设置：
 
@@ -153,7 +153,7 @@ suffix:example.org
 
 每个条件是一个框：框中任意一个值匹配，该框即匹配；所有框都必须匹配。域名、IP 和规则集条件共用一个框，两个目标端口条件、来源地址以及来源端口也分别共用一个框。`反转`（Invert）让规则匹配它原本不会匹配的流量。没有条件的规则是错误的，因为它会捕获所有流量。底部的 `sing-box JSON` 显示核心实际收到的规则。
 
-额外核心（Extra Core）配置档、完整的自定义配置以及包含自动选择器的代理链不能作为规则的配置档。
+额外核心（Extra Core）配置档、完整的 sing-box 配置以及包含自动选择器的代理链不能作为规则的配置档。
 
 ## 规则集 {#rule-sets}
 
@@ -268,7 +268,7 @@ Throne 会把它保存为一个结构化路由配置档，使用服务商给出�
 
 要导入配置档，请点击链接，或者复制链接后在主窗口中按 `Ctrl+V`。这会添加该配置档，但不会将其设为活动配置档。在 `路由`（Routing）标签页上使用 `导入`（Import）（`Ctrl+V`）还会选中它，因此点击 `确定`（OK）后它就会成为活动配置档。
 
-链接包含名称、`默认出站`（Default outbound）、规则（包括已禁用的规则）以及配置档自己的 DNS 设置。将流量发送到已保存配置档的规则会按名称引用该配置档；如果另一台设备上没有同名配置档，这些规则会使用 `代理`（Proxy）。OpenVPN 和 OpenConnect 端点在分享时不包含其凭据。关于链接格式，请参见[深度链接](@/advanced/deeplinks.zh.md#route)。
+链接包含名称、`默认出站`（Default outbound）、规则（包括已禁用的规则）以及配置档自己的 DNS 设置。将流量发送到已保存配置档的规则会按名称引用该配置档；如果另一台设备上没有同名配置档，这些规则会使用 `代理`（Proxy）。VPN 端点在分享时不包含其凭据。关于链接格式，请参见[深度链接](@/advanced/deeplinks.zh.md#route)。
 
 ## Android 版 {#android}
 
@@ -277,6 +277,7 @@ Throne for Android 拥有相同的路由配置档、规则和规则集。从侧�
 - **应用规则。** `应用`（Apps）字段匹配 Android 应用；`未知应用`（Unknown apps）匹配找不到所属应用的连接。`包名正则`（Package name regex）匹配包名。这些规则在桌面版上永远不会匹配。
 - **网络规则。** `网络类型`（Network type）匹配 Wi-Fi、移动数据或以太网，`按流量计费网络`（Metered network）匹配按流量计费的网络。桌面版在导入链接时会排除这些规则。
 - **Wi-Fi 规则**需要将位置权限设为“始终允许”（Allow all the time），并开启位置信息。
-- 不支持**原始配置档**，也不支持导入的链接中的 VPN 端点。
+- 不支持**原始配置档**。
+- **端点**是路由配置档编辑器中的一张卡片：点按 `添加端点`（Add endpoint）。参见[分离隧道](@/advanced/vpn_profiles.zh.md#split-tunnel)。
 - `AdBlock` 和 `自动更新远程配置`（Auto update remote profiles）位于 `设置`（Settings）→ `路由`（Routing）中。
 - 如果某个规则集无法下载，`仍然连接`（Connect anyway）会在没有它的情况下连接。在通过代理下载到它之前，使用它的规则不会匹配任何内容。

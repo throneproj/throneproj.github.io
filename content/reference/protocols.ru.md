@@ -29,9 +29,9 @@ toc = true
 | `ShadowTLS` | |
 | `WireGuard` | Для AmneziaWG отметьте `Включить Amnezia` (Enable Amnezia) (на Android: `Включить AmneziaWG` (Enable AmneziaWG)). `Параметры Amnezia` (Amnezia Options) → `Сгенерировать QUIC-сигнатуру` (Generate QUIC signature) делает рукопожатие похожим на подключение HTTP/3 к выбранному вами домену. Может создать учетную запись Cloudflare WARP, см. [WARP](@/advanced/warp.ru.md#generate). |
 | `MASQUE` | HTTP/3 или HTTP/2. Может создать идентификационные данные Cloudflare WARP. |
-| `OpenVPN` | Импортирует файлы `.ovpn`. Одноразовые пароли (OTP) работают только на компьютере. См. [OpenVPN](@/advanced/vpn_profiles.ru.md#openvpn). |
-| `OpenConnect` | Серверы AnyConnect, GlobalProtect, Fortinet, F5, Pulse и Juniper (`nc`). OTP работает только на компьютере. См. [OpenConnect](@/advanced/vpn_profiles.ru.md#openconnect). |
-| `Tailscale` | Только на компьютере. Подключается к вашей сети Tailscale и может использовать выходной узел, см. [Tailscale](@/advanced/vpn_profiles.ru.md#tailscale). |
+| `OpenVPN` | Импортирует файлы `.ovpn`. См. [OpenVPN](@/advanced/vpn_profiles.ru.md#openvpn). |
+| `OpenConnect` | Серверы AnyConnect, GlobalProtect, Fortinet, F5, Pulse и Juniper (`nc`). См. [OpenConnect](@/advanced/vpn_profiles.ru.md#openconnect). |
+| `Tailscale` | Подключается к вашей сети Tailscale и может использовать выходной узел, см. [Tailscale](@/advanced/vpn_profiles.ru.md#tailscale). |
 | `SSH` | |
 | `DNSTT / VayDNS` | DNS-туннель к серверу dnstt или VayDNS, см. [DNSTT и VayDNS](@/advanced/dns_tunnels.ru.md#dnstt). |
 | `MasterDNS` | DNS-туннель к серверу MasterDnsVPN или StormDNS, см. [MasterDNS](@/advanced/dns_tunnels.ru.md#masterdns). |
@@ -107,8 +107,9 @@ toc = true
 - `Импортировать из файла` (Import from file) принимает и файл `.zip` и импортирует все файлы внутри него, например несколько конфигураций WireGuard или OpenVPN.
 - Ссылки `clash://install-config?url=…` открывают Throne и добавляют URL как подписку.
 - Если в другом приложении нажать на ссылку протокола (`vless://…`) или на ссылку `throne://`, Throne откроется и перед импортом профиля спросит подтверждение.
-- Системное меню «Поделиться» в Android предлагает Throne только для двоичных файлов, например резервных копий. Ссылки из мессенджеров копируйте и импортируйте через `Импорт из буфера обмена` (Import from clipboard), другие файлы открывайте через `Импортировать из файла`.
-- Профили `Tailscale` и `Доп. ядро` (Extra Core) на Android использовать нельзя.
+- Чтобы импортировать файл `.ovpn` или `.conf`, откройте его в файловом менеджере с помощью Throne.
+- Системное меню «Поделиться» в Android предлагает Throne для файлов `.ovpn` и `.zip` и для двоичных файлов, например резервных копий, но не для текста. Ссылки из мессенджеров копируйте и импортируйте через `Импорт из буфера обмена` (Import from clipboard), другие файлы открывайте через `Импортировать из файла`.
+- Профили `Доп. ядро` (Extra Core) на Android использовать нельзя.
 
 ## Ссылки для обмена {#share-links}
 
@@ -156,8 +157,10 @@ Throne читает и записывает в стандартных ссылк
 
 Нажмите кнопку «Поделиться» у профиля, а у карточек в два столбца и в режиме `Компактные строки профилей` (Compact profile rows) — ⋮ → `Поделиться` (Share):
 
-- `QR-код` (QR code) → `Стандарт` (Standard) или `Ссылка Throne` (Throne link)
-- `Экспорт в буфер обмена` (Export to clipboard) → `Стандарт` или `Ссылка Throne`
-- `Конфигурация` (Configuration) → `Экспорт в буфер обмена` или `Экспорт в файл` (Export to file): конфигурация ядра, которую создаёт Throne, а не ссылка для обмена
+- `QR-код и ссылка` (QR code and link) → `Стандарт` (Standard) или `Deep link`: QR-код стандартной ссылки или ссылки Throne
+- `Копировать ссылку` (Copy link): стандартная ссылка
+- `Копировать deep link` (Copy deep link): ссылка Throne
+- `Экспортировать конфиг` (Export config) → `Экспорт в буфер обмена` (Export to clipboard) или `Экспорт в файл` (Export to file): конфигурация ядра, которую создаёт Throne, а не ссылка для обмена
+- `Экспортировать .conf для WireGuard` (Export WireGuard .conf) или `Экспортировать .conf для AmneziaWG` (Export AmneziaWG .conf) → те же два варианта: файл конфигурации для приложения WireGuard или AmneziaWG, только для профилей `WireGuard`
 
-Пункта `Стандарт` нет, если у типа профиля нет стандартной ссылки, а у цепочки есть только `Конфигурация`. Чтобы скопировать ссылки всей группы, откройте `Группы` (Groups), нажмите `Другие параметры` (More options) у группы и выберите `Копировать ссылки для обмена профилями` (Copy profile share links) или `Копировать ссылки для обмена профилями (deep link)` (Copy profile share links (deep links)).
+Пунктов `Стандарт` и `Копировать ссылку` нет, если у типа профиля нет стандартной ссылки, а у цепочки есть только `Экспортировать конфиг`. Чтобы скопировать ссылки всей группы, откройте `Группы` (Groups), нажмите `Другие параметры` (More options) у группы и выберите `Копировать ссылки для обмена профилями` (Copy profile share links) или `Копировать ссылки для обмена профилями (deep link)` (Copy profile share links (deep links)).

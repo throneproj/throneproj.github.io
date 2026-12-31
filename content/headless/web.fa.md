@@ -164,7 +164,7 @@ sudo thronectl web passwd --state-dir /var/lib/throne-web    # systemd unit
 
 - موارد OTP،
 - نمایهٔ مسیریابی خودِ یک گروه (برای یک اشتراک جدید، [`thronectl sub add`](@/headless/thronectl.fa.md#profiles) آن را تنظیم می‌کند)،
-- نقاط پایانی (endpoints) OpenVPN و OpenConnect یک نمایهٔ مسیریابی،
+- نقاط پایانی VPN (endpoints) یک نمایهٔ مسیریابی،
 - نمایه‌های هستهٔ اضافی (Extra Core)، و نمایه‌هایی با تنظیماتی که فقط پنجرهٔ Throne می‌تواند تنظیم کند، مانند پیوند به یک حساب OTP،
 - تنظیماتی که API مدیریت نمی‌کند.
 

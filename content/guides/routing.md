@@ -55,7 +55,7 @@ To create a structured profile:
 3. Add entries to the lists or add rules, and click `Save`.
 4. Activate it from the `Routing` menu.
 
-Throne hands DNS lookups to its DNS and sniffs connections by itself, so a new profile starts without rules. A profile's `DNS` tab can give it its own DNS servers, see [DNS per routing profile](@/guides/dns.md#route-dns). Its `Endpoints` tab, shown when you have OpenVPN or OpenConnect profiles, runs them next to the proxy, see [split tunnel](@/advanced/vpn_profiles.md#split-tunnel).
+Throne hands DNS lookups to its DNS and sniffs connections by itself, so a new profile starts without rules. A profile's `DNS` tab can give it its own DNS servers, see [DNS per routing profile](@/guides/dns.md#route-dns). Its `Endpoints` tab, shown when you have a VPN profile such as OpenVPN or Tailscale, runs it next to the proxy, see [split tunnel](@/advanced/vpn_profiles.md#split-tunnel).
 
 The `Routing` tab also has these settings:
 
@@ -153,7 +153,7 @@ The choices that send traffic somewhere also have `Connection options`. `Fragmen
 
 Each condition is a box that matches when any one of its values matches, and every box must match. The domain, IP and rule-set conditions share one box, as do the two destination port conditions, the source addresses and the source ports. `Invert` makes the rule match what it would otherwise not match. A rule without conditions is an error, because it would catch all traffic. `sing-box JSON` at the bottom shows the rule as the core gets it.
 
-Extra Core profiles, full custom configs and chains that hold an auto selector cannot be the profile of a rule.
+Extra Core profiles, full sing-box configs and chains that hold an auto selector cannot be the profile of a rule.
 
 ## Rule-sets {#rule-sets}
 
@@ -268,7 +268,7 @@ Select a profile on the `Routing` tab and click `Export` (`Ctrl+C`) to copy it a
 
 To import one, click the link, or copy it and press `Ctrl+V` in the main window. This adds the profile without activating it. `Import` (`Ctrl+V`) on the `Routing` tab also selects it, so it becomes active when you click `OK`.
 
-The link carries the name, `Default outbound`, the rules (disabled ones included) and the profile's own DNS settings. Rules that send traffic to a saved profile refer to it by name; if the other device has no profile with that name, they use `Proxy`. OpenVPN and OpenConnect endpoints are shared without their credentials. For the link format, see [Deep Links](@/advanced/deeplinks.md#route).
+The link carries the name, `Default outbound`, the rules (disabled ones included) and the profile's own DNS settings. Rules that send traffic to a saved profile refer to it by name; if the other device has no profile with that name, they use `Proxy`. VPN endpoints are shared without their credentials. For the link format, see [Deep Links](@/advanced/deeplinks.md#route).
 
 ## On Android {#android}
 
@@ -277,6 +277,7 @@ Throne for Android has the same routing profiles, rules and rule-sets. Open `Rou
 - **App rules.** The `Apps` field matches Android apps; `Unknown apps` matches connections whose app cannot be found. `Package name regex` matches package names. These rules never match on the desktop.
 - **Network rules.** `Network type` matches Wi-Fi, mobile data or Ethernet, and `Metered network` matches metered networks. The desktop leaves these rules out when it imports a link.
 - **Wi-Fi rules** need location access set to "Allow all the time", with location turned on.
-- **Raw profiles** and the VPN endpoints of imported links are not supported.
+- **Raw profiles** are not supported.
+- **Endpoints** are a card in the routing profile editor: tap `Add endpoint`. See [Split tunnel](@/advanced/vpn_profiles.md#split-tunnel).
 - `AdBlock` and `Auto update remote profiles` are in `Settings` → `Routing`.
 - If a rule-set cannot be downloaded, `Connect anyway` connects without it. Its rules match nothing until it has been downloaded through the proxy.

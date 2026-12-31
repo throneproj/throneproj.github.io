@@ -156,7 +156,7 @@ Throne for Android 支持同样的四个命令，并可以生成 `add` 和 `rout
 在其他应用中点按链接，或在 `配置`（Profiles）界面使用 `添加服务器配置`（Add profile）→ `从剪切板导入`（Import from clipboard）或 `扫描二维码`（Scan QR code）。二维码适用于全部四个命令，`route` 和 `remoteroute` 链接也可以通过 `路由`（Routing）界面上的 + → `从剪贴板导入`（Import from clipboard）或 `扫描二维码` 导入。与桌面版的区别：
 
 - 在其他应用中点按 `add` 链接时会先询问。通过剪贴板或二维码导入时则不会询问。
-- 原始路由配置档（`"raw": true`）会被拒绝，分享的路由配置档中的端点会被丢弃。
+- 原始路由配置档（`"raw": true`）会被拒绝。
 - 定时更新需要开启 `设置`（Settings）→ `订阅`（Subscriptions）→ `订阅自动更新`（Subscription auto update），远程路由配置档还需要开启 `设置` → `路由` → `自动更新远程配置`（Auto update remote profiles）。两者默认均为关闭。
 
 ## 故障排除 {#troubleshooting}

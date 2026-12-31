@@ -118,5 +118,5 @@ TLS 伪装需要发送原始数据包，因此核心需要 [Tun 模式](@/guides
 
 - 同样的预设位于 `设置`（Settings）→ `预设`（Presets），其中 `默认开启` 叫作 `On by default`。ECH 按配置档设置。
 - 配置档编辑器中的 `启用多路复用`（Enable multiplexer）也提供 `自定义`（Custom）选项，选择后会在其下方直接显示多路复用的各个字段。
-- 路由规则可以对其匹配的连接进行分片，选项为 `TLS 分片`（TLS fragment）、`TLS 分片回退延迟`（TLS fragment fallback delay）和 `TLS 记录分片`（TLS record fragment）。
+- 路由规则可以对其匹配的连接进行分片：`TLS 分片`（TLS fragment）可选 `分段`（Segment）、`乱序`（Disorder）或 `记录`（Record），另有 `TLS 分片回退延迟`（TLS fragment fallback delay）。
 - TLS 伪装不可用。

@@ -94,6 +94,9 @@ Tailnet names (under `ts.net`) are resolved with Tailscale's DNS, other names wi
 
 ## Android {#android}
 
-- OpenVPN and OpenConnect profiles work, with the same import formats, but without OTP, `Only route advertised network` and `Tunnel DNS`. They must sign in with the saved username and password. OTP entries from a desktop backup are not restored.
-- Routing-profile endpoints (split tunnel) do not run. A routing profile from a desktop backup keeps them, but Android does not start them.
-- Tailscale profiles are not supported. On both platforms, the auto selector skips OpenVPN and OpenConnect profiles.
+All these types work on Android, with the same import formats. Create a profile with `Add profile` → `Manual settings`. The differences:
+
+- **Sign-in.** When a server asks for more than the saved login, the `Sign-in required` window opens. If Throne is closed, tap its notification.
+- **One-time codes.** There is no OTP Manager, so type the codes yourself. `{otp}` does not work, and OTP entries from a desktop backup are not restored.
+- **Split tunnel.** In the routing profile editor, tap `Add endpoint` on the `Endpoints` card.
+- **Taildrop.** Received files stay in Throne's private storage, where you cannot open them.

@@ -99,13 +99,12 @@ Android 没有用于 WebDAV 的代理选项：在 VPN 模式下，这些请求�
 
 | 项目 | 在 Android 上 |
 | --- | --- |
-| `OTP 条目`、`IP lists and scans`、`自定义图标`，以及分组的 `Server Address` | 不会恢复。 |
+| `OTP 条目`、`自定义图标`，以及分组的 `Server Address` | 不会恢复。 |
 | 两个应用都有的设置 | 采用备份中的值。例如，Tun MTU 会变为 1500（Android 默认值：9000）。 |
 | `允许来自局域网的连接`（Allow connections from the LAN） | 如果备份允许其他设备连接而你的手机原先不允许，会被关闭并显示警告。 |
 | 使用 Android 不支持的条件的路由规则 | 会被跳过并显示警告。 |
 | 原始路由配置档 | 会保留，但为只读且不会使用。如果其中某个原本处于活动状态，第一个可用的路由配置档会成为活动配置档。 |
-| 路由配置档中的 OpenVPN 和 OpenConnect 端点 | 会保留，但不会运行。 |
-| Tailscale 和额外核心（Extra Core）配置档 | 会恢复，但无法启动。 |
+| 额外核心（Extra Core）配置档 | 会恢复，但无法启动。 |
 
 反过来，匹配 Android 应用的规则以及分应用代理设置在桌面版上不起作用。
 

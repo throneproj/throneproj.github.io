@@ -118,5 +118,5 @@ Tick it in the profile editor under `Advanced Settings` → `Dial Fields`. It ca
 
 - The same presets are in `Settings` → `Presets`, with `On by default` instead of `Default on`. ECH is set per profile.
 - `Enable multiplexer` in the profile editor also offers `Custom`, which shows the multiplex fields right below it.
-- Routing rules can fragment the connections they match, with `TLS fragment`, `TLS fragment fallback delay` and `TLS record fragment`.
+- Routing rules can fragment the connections they match, with `TLS fragment` (`Segment`, `Disorder` or `Record`) and `TLS fragment fallback delay`.
 - TLS spoof is not available.

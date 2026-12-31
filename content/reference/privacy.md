@@ -61,6 +61,7 @@ DNS queries for your apps' traffic go to the servers in `Network Settings` → `
 
 - Its own requests go through the local proxy while a profile runs if `Settings` → `Subscriptions` → `Use proxy` is on, or in `Proxy only` mode. With no profile running, subscription updates and WARP registration fail if `Use proxy` is on, else go out directly. Update checks, routing profile downloads and the rule-set list always go out directly.
 - `Check for updates daily` (off by default) checks `throneproj.github.io` and GitHub once a day.
+- With the [kill switch](@/advanced/kill_switch.md#android) on, its own requests need a running profile.
 - Xray geo assets are downloaded from GitHub without asking when an Xray config needs them.
 - WebDAV backups never go through the local proxy.
 

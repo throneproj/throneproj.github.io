@@ -173,5 +173,5 @@ URL 测试和出口 IP 测试都适用于 DNS 隧道配置档。第一个请求�
 Throne for Android 有同样的 DNS 隧道，也能导入同样的链接，包括在其他应用中点按的链接。区别：
 
 - 通过 `添加服务器配置`（Add profile）→ `手动输入`（Manual settings）→ `DNSTT / VayDNS` 或 `MasterDNS` 创建配置档。对于 XDNS，选择 `VLESS (Xray)`，将 `传输协议`（Network）设为 `mKCP`，并在 `Finalmask` 中添加 `xdns` 掩码。
-- 没有 IP 列表，也没有 `查找解析器`（Find resolvers）：只使用配置档中手动输入的解析器。
+- IP 列表位于 `路由`（Routing）→ ⋮ → `IP 列表`（IP lists）。
 - URL 测试不会为第一个请求额外留出时间。

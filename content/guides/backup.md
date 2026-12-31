@@ -99,13 +99,12 @@ A desktop backup changes a few things when you restore it on Android:
 
 | Item | On Android |
 | --- | --- |
-| `OTP entries`, `IP lists and scans`, `Custom icons`, and the `Server Address` of groups | Not restored. |
+| `OTP entries`, `Custom icons`, and the `Server Address` of groups | Not restored. |
 | Settings that both apps have | Take the backup's values. For example, the Tun MTU becomes 1500 (Android default: 9000). |
 | `Allow connections from the LAN` | Turned off, with a warning, if the backup allows other devices to connect but your phone did not. |
 | Routing rules with conditions that Android does not support | Skipped, with a warning. |
 | Raw routing profiles | Kept, but read-only and unused. If one was active, the first usable routing profile becomes active. |
-| OpenVPN and OpenConnect endpoints of a routing profile | Kept, but they do not run. |
-| Tailscale and Extra Core profiles | Restored, but they cannot be started. |
+| Extra Core profiles | Restored, but they cannot be started. |
 
 In the other direction, rules that match Android apps and the per-app proxy settings have no effect on the desktop.
 

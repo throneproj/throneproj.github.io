@@ -56,7 +56,7 @@ adb shell appops set com.nb4a.throne ACTIVATE_VPN allow
 
 Throne нужен выбранный профиль. На Android 10 и новее, если профиль не выбран, Throne показывает уведомление «У всегда активного VPN нет профиля» (Always-on VPN has no profile), а когда Android запускает его в режиме `Только прокси` или `Root`, переключает режим на `VPN`. На Android с 7 по 9 оставляйте `Сервисный режим` (Service mode) в значении `VPN`.
 
-Параметр Android «Block connections without VPN» (блокировать подключения без VPN) блокирует весь трафик, пока Throne не подключён. В Throne для Android нет собственного kill switch, поэтому этот параметр — ближайшее к нему. Пока он включён, у приложений нет интернета, когда Throne остановлен или не может подключиться, а Android игнорирует [Разрешить приложениям обходить VPN](@/android/modes.ru.md#allow-bypass) (Allow apps to bypass VPN).
+Параметр Android «Block connections without VPN» (блокировать подключения без VPN) блокирует весь трафик, пока Throne не подключён. В отличие от [kill switch](@/advanced/kill_switch.ru.md#android) самого Throne, он действует и после перезагрузки телефона, ещё до запуска Throne. Пока он включён, у приложений нет интернета, когда Throne остановлен или не может подключиться, а Android игнорирует [Разрешить приложениям обходить VPN](@/android/modes.ru.md#allow-bypass) (Allow apps to bypass VPN).
 
 ## Автоматическое подключение {#auto-connect}
 

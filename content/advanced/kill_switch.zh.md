@@ -23,8 +23,8 @@ toc = true
 
 ## 开启断网保护 {#enable}
 
-1. 打开 `设置`（Settings）→ `基本设置`（Basic Settings）→ `安全`（Security）→ `防护`（Protection）。
-2. 勾选 `断网保护`（Kill switch），然后点击 `确定`（OK）。
+1. 打开 `设置`（Settings）→ `基本设置`（Basic Settings）→ `安全`（Security）→ `保护`（Protection）。
+2. 勾选 `急停开关`（Kill switch），然后点击 `确定`（OK）。
 
 断网保护需要与 Tun 模式相同的权限，参见[要求](#requirements)。在 Linux 和 macOS 上，开启它会重启 Throne 的核心和正在运行的配置档。在你关闭它之前，它每次都会随 Throne 一起启动。
 
@@ -34,7 +34,7 @@ toc = true
 - **琥珀色：** 没有配置档运行或 Tun 模式已关闭，因此大部分流量会被拦截。
 - **红色：** 断网保护出现了问题，参见[无法工作时](#failures)。
 
-要关闭它，取消勾选 `断网保护`（Kill switch），或者右键点击启动按钮 → `禁用断网保护`（Disable kill switch）。
+要关闭它，取消勾选 `急停开关`（Kill switch），或者右键点击启动按钮 → `禁用急停开关`（Disable kill switch）。
 
 ## 始终允许的流量 {#allowed}
 
@@ -94,7 +94,15 @@ Throne 的设置无需互联网连接即可使用，因此可以在设置中或�
 
 ## Android 版 {#android}
 
-Throne for Android 没有断网保护。请使用 Android 自带的功能：将 Throne 设为始终开启的 VPN，并开启“屏蔽未使用 VPN 的所有连接”（Block connections without VPN）。参见[始终开启的 VPN](@/android/permissions.zh.md#always-on)。
+在 `设置`（Settings）→ `通用`（General）→ `急停开关`（Kill switch）中开启断网保护。它在 `VPN` 模式和 [`Root`](@/android/modes.zh.md#root) 模式下有效，在 `仅代理`（Proxy only）模式下无效。
+
+它在你下次连接时生效。此后，只要 Throne 未连接，应用就无法上网：启动过程中、启动失败后，以及你停止 Throne 之后。此时会显示通知“急停开关正在拦截流量”（Kill switch is blocking traffic），其中有 `禁用急停开关`（Disable kill switch）按钮。
+
+- 只要 `设置` → `TUN / VPN` → `绕过私有网段`（Bypass private ranges）处于开启状态（默认），本地网络就仍可访问。
+- 被[分应用代理](@/android/modes.zh.md#per-app-proxy)排除在 VPN 之外的应用不会被拦截。
+- Throne 自己的请求（例如订阅更新）只有在配置档运行时才能成功。
+- 当另一个 VPN 应用连接，或你在 Android 设置中断开 VPN 时，断网保护随之结束。
+- 手机重启后，或 Android 关闭 Throne 后，在 Throne 重新连接之前，任何流量都不会被拦截。要覆盖这些情况，请同时开启 Android 的“屏蔽未使用 VPN 的所有连接”（Block connections without VPN），参见[始终开启的 VPN](@/android/permissions.zh.md#always-on)。
 
 ## 无界面 Throne {#headless}
 

@@ -94,7 +94,15 @@ If Throne does not respond:
 
 ## On Android {#android}
 
-Throne for Android has no kill switch. Use Android's own: set Throne as the always-on VPN and turn on "Block connections without VPN". See [Always-on VPN](@/android/permissions.md#always-on).
+Turn it on in `Settings` → `General` → `Kill switch`. It works in `VPN` and [`Root`](@/android/modes.md#root) mode, not in `Proxy only` mode.
+
+It takes effect the next time you connect. From then on, apps have no internet while Throne is not connected: during a start, after a failed start, and after you stop Throne. The notification "Kill switch is blocking traffic" then has the button `Disable kill switch`.
+
+- The local network stays reachable while `Settings` → `TUN / VPN` → `Bypass private ranges` is on (the default).
+- Apps that [per-app proxy](@/android/modes.md#per-app-proxy) keeps out of the VPN are not blocked.
+- Throne's own requests, such as subscription updates, work only while a profile runs.
+- It ends when another VPN app connects or when you disconnect the VPN in Android's settings.
+- After a phone restart, or if Android closes Throne, nothing is blocked until Throne connects again. To cover this too, turn on Android's "Block connections without VPN", see [Always-on VPN](@/android/permissions.md#always-on).
 
 ## Headless Throne {#headless}
 

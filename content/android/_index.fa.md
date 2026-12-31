@@ -30,14 +30,14 @@ Throne برای لینک‌های متنی در منوی اشتراک‌گذار
 | --- | --- | --- |
 | ترافیک چگونه به Throne می‌رسد | `حالت Tun` (Tun Mode) و `پروکسی سیستمی` (System Proxy) | `تنظیمات` (Settings) ← `عمومی` (General) ← `حالت سرویس` (Service mode): `VPN` (پیش‌فرض)، `فقط به حالت پراکسی` (Proxy only) یا، در دستگاه‌های روت‌شده، `روت` (Root). [حالت‌های VPN و پروکسی](@/android/modes.fa.md) را ببینید. |
 | انتخاب برنامه‌ها | قوانین مسیریابی بر اساس نام یا مسیر پردازه (process) | پروکسی به‌تفکیک برنامه با `تانل‌کردن اپلیکیشن‌ها` (Apps VPN mode) و قوانین مسیریابی بر اساس برنامه |
-| پشتیبان‌ها | فایل‌های `.thrbackup`، همچنین روی WebDAV | همین‌طور، ولی فقط با نمایه‌ها، نمایه‌های مسیریابی و تنظیمات. [پشتیبان‌گیری در WebDAV](@/guides/backup.fa.md#webdav) را ببینید. |
+| پشتیبان‌ها | فایل‌های `.thrbackup`، همچنین روی WebDAV | همین‌طور، ولی بدون موارد OTP و نمادهای سفارشی. [پشتیبان‌گیری در WebDAV](@/guides/backup.fa.md#webdav) را ببینید. |
 | MTU پیش‌فرض TUN | 1500 | 9000 |
 | نمایه‌های مسیریابی خام (raw) | پشتیبانی می‌شود | پشتیبانی نمی‌شود. نمایه‌های خامِ پشتیبان دسکتاپ به‌صورت فقط‌خواندنی نگه داشته می‌شوند. |
 | داشبورد sing-box | `Tools` → `Open Web dashboard`. API مربوط به sing-box به‌طور پیش‌فرض خاموش است. | منوی کناری ← `داشبورد sing-box` (sing-box dashboard). این API به‌طور پیش‌فرض روشن است و فقط روی خود دستگاه گوش می‌دهد. |
-| کیل‌سوییچ (kill switch) | [کیل‌سوییچ](@/advanced/kill_switch.fa.md) | گزینهٔ «Block connections without VPN» (مسدود کردن اتصال‌های بدون VPN) در Android نزدیک‌ترین گزینه است. [Always-on VPN](@/android/permissions.fa.md#always-on) را ببینید. |
+| کیل‌سوییچ (kill switch) | [کیل‌سوییچ](@/advanced/kill_switch.fa.md) | `تنظیمات` ← `عمومی` ← `Kill switch`. [کیل‌سوییچ در Android](@/advanced/kill_switch.fa.md#android) را ببینید. |
 | اقدام‌ها بر اساس شبکه | موجود نیست | `تنظیمات` ← `عمومی` ← `اقدام‌ها بر اساس شبکه` (Actions by network) در شبکه‌هایی که انتخاب می‌کنید VPN را موقتاً متوقف می‌کند یا نمایه را عوض می‌کند. [اقدام‌ها بر اساس شبکه](@/android/widgets.fa.md#network-actions) را ببینید. |
 
-TLS spoof، نمایه‌های Tailscale و هستهٔ اضافی (Extra Core)، OTP Manager، نقطه‌های پایانی OpenVPN و OpenConnect در نمایه‌های مسیریابی، Throne API، `thronectl` و حالت بدون رابط گرافیکی (headless) در Android موجود نیستند.
+TLS spoof، نمایه‌های هستهٔ اضافی (Extra Core)، OTP Manager، Throne API، `thronectl` و حالت بدون رابط گرافیکی (headless) در Android موجود نیستند.
 
 برای `نمودارهای زنده` (Live graphs) (سرعت، CPU، حافظه و اتصال‌های هسته) و `آزمایش سرعت اتصال فعلی` (Speed test current connection)، انگشت خود را روی نوار پایین صفحه نگه دارید.
 
@@ -67,5 +67,6 @@ TLS spoof، نمایه‌های Tailscale و هستهٔ اضافی (Extra Core)�
 | `تنظیمات` ← `تنظیمات Tun` (Tun Settings) | `تنظیمات` ← `TUN / VPN` |
 | `تنظیمات` ← `Preset Settings` | `تنظیمات` ← `از پیش‌تنظیم‌ها` (Presets) |
 | `تنظیمات` ← `تنظیمات پایه` (Basic Settings) ← `اشتراک‌ها` (Subscriptions) | `تنظیمات` ← `اشتراک‌ها` (Subscriptions) |
+| `تنظیمات` ← `تنظیمات پایه` ← `تست` (Testing) | `تنظیمات` ← `آزمایش` (Testing) |
 | `تنظیمات` ← `تنظیمات پایه` ← `پشتیبان‌گیری` (Backup) | منوی کناری ← `پشتیبان‌گیری و بازیابی` (Backup & restore) |
 | `تنظیمات` ← `تنظیمات پایه` ← `Diagnostics` | `تنظیمات` ← `عیب‌یابی` (Diagnostics) |

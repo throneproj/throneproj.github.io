@@ -164,7 +164,7 @@ sudo thronectl web passwd --state-dir /var/lib/throne-web    # юнит systemd
 
 - записи OTP,
 - собственный профиль маршрутизации группы (для новой подписки его задаёт [`thronectl sub add`](@/headless/thronectl.ru.md#profiles)),
-- конечные точки (endpoints) OpenVPN и OpenConnect в профиле маршрутизации,
+- конечные точки (endpoints) VPN в профиле маршрутизации,
 - профили дополнительного ядра (Extra Core) и профили с настройками, которые может задать только окно Throne, например со ссылкой на запись OTP,
 - настройки, которыми API не управляет.
 

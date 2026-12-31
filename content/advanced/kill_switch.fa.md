@@ -94,7 +94,15 @@ Throne این دسترسی‌ها را مانند حالت Tun تنظیم می�
 
 ## در Android {#android}
 
-Throne برای Android کیل‌سوییچ ندارد. از کیل‌سوییچ خود Android استفاده کنید: Throne را به‌عنوان Always-on VPN تنظیم کنید و «Block connections without VPN» (مسدود کردن اتصال‌های بدون VPN) را روشن کنید. [Always-on VPN](@/android/permissions.fa.md#always-on) را ببینید.
+آن را در `تنظیمات` (Settings) ← `عمومی` (General) ← `Kill switch` روشن کنید. در حالت `VPN` و [`روت`](@/android/modes.fa.md#root) (Root) کار می‌کند، نه در حالت `فقط به حالت پراکسی` (Proxy only).
+
+دفعهٔ بعد که متصل شوید فعال می‌شود. از آن پس، تا وقتی Throne متصل نیست برنامه‌ها به اینترنت دسترسی ندارند: هنگام شروع اتصال، پس از شروع ناموفق و پس از آنکه Throne را متوقف کنید. در این حالت، اعلان «Kill switch در حال مسدود کردن ترافیک است» (Kill switch is blocking traffic) دکمهٔ `غیرفعال کردن Kill switch` (Disable kill switch) را دارد.
+
+- تا وقتی `تنظیمات` ← `TUN / VPN` ← `دور زدن محدوده‌های خصوصی` (Bypass private ranges) روشن است (پیش‌فرض)، شبکهٔ محلی در دسترس می‌ماند.
+- برنامه‌هایی که [پروکسی به‌تفکیک برنامه](@/android/modes.fa.md#per-app-proxy) بیرون از VPN نگه می‌دارد مسدود نمی‌شوند.
+- درخواست‌های خود Throne، مانند به‌روزرسانی اشتراک‌ها، فقط وقتی کار می‌کنند که نمایه‌ای در حال اجرا باشد.
+- وقتی برنامهٔ VPN دیگری متصل شود، یا وقتی VPN را در تنظیمات Android قطع کنید، کیل‌سوییچ دیگر چیزی را مسدود نمی‌کند.
+- پس از راه‌اندازی دوبارهٔ گوشی، یا اگر Android برنامهٔ Throne را ببندد، تا اتصال بعدی Throne چیزی مسدود نمی‌شود. برای پوشش این حالت هم، «Block connections without VPN» (مسدود کردن اتصال‌های بدون VPN) را در Android روشن کنید؛ [Always-on VPN](@/android/permissions.fa.md#always-on) را ببینید.
 
 ## Throne بدون رابط گرافیکی {#headless}
 

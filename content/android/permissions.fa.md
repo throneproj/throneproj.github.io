@@ -56,7 +56,7 @@ adb shell appops set com.nb4a.throne ACTIVATE_VPN allow
 
 Throne به یک نمایهٔ انتخاب‌شده نیاز دارد. در Android 10 و جدیدتر، اگر نمایه‌ای انتخاب نشده باشد، اعلان «VPN همیشه‌روشن پروفایلی ندارد» (Always-on VPN has no profile) را نشان می‌دهد، و وقتی Android آن را اجرا کند، حالت `فقط به حالت پراکسی` (Proxy only) یا `روت` (Root) را به `VPN` تغییر می‌دهد. در Android 7 تا 9، `حالت سرویس` (Service mode) را روی `VPN` نگه دارید.
 
-گزینهٔ «Block connections without VPN» (مسدود کردن اتصال‌های بدون VPN) در Android، تا وقتی Throne متصل نیست، کل ترافیک را مسدود می‌کند. Throne برای Android کیل‌سوییچ (kill switch) مخصوص خودش را ندارد؛ بنابراین این گزینه نزدیک‌ترین چیز به آن است. تا وقتی این گزینه روشن است، اگر Throne متوقف باشد یا نتواند متصل شود، برنامه‌ها به اینترنت دسترسی ندارند، و Android تنظیم [اجازه دور زدن VPN به برنامه‌ها](@/android/modes.fa.md#allow-bypass) (Allow apps to bypass VPN) را نادیده می‌گیرد.
+گزینهٔ «Block connections without VPN» (مسدود کردن اتصال‌های بدون VPN) در Android، تا وقتی Throne متصل نیست، کل ترافیک را مسدود می‌کند. برخلاف [کیل‌سوییچ](@/advanced/kill_switch.fa.md#android) (kill switch) خود Throne، پس از راه‌اندازی دوبارهٔ گوشی و پیش از شروع Throne هم کار می‌کند. تا وقتی این گزینه روشن است، اگر Throne متوقف باشد یا نتواند متصل شود، برنامه‌ها به اینترنت دسترسی ندارند، و Android تنظیم [اجازه دور زدن VPN به برنامه‌ها](@/android/modes.fa.md#allow-bypass) (Allow apps to bypass VPN) را نادیده می‌گیرد.
 
 ## اتصال خودکار {#auto-connect}
 

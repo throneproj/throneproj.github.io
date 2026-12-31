@@ -29,9 +29,9 @@ toc = true
 | `ShadowTLS` | |
 | `WireGuard` | 如需使用 AmneziaWG，请勾选 `启用 Amnezia`（Enable Amnezia；Android 上为 `启用 AmneziaWG`（Enable AmneziaWG））。`Amnezia 选项`（Amnezia Options）→ `生成 QUIC 签名`（Generate QUIC signature）会让握手看起来像是到你所选域名的 HTTP/3 连接。可以创建 Cloudflare WARP 账户，参见 [WARP](@/advanced/warp.zh.md#generate)。 |
 | `MASQUE` | HTTP/3 或 HTTP/2。可以创建 Cloudflare WARP 身份。 |
-| `OpenVPN` | 可导入 `.ovpn` 文件。一次性密码（OTP）仅在桌面版上可用。参见 [OpenVPN](@/advanced/vpn_profiles.zh.md#openvpn)。 |
-| `OpenConnect` | 支持 AnyConnect、GlobalProtect、Fortinet、F5、Pulse 和 Juniper（`nc`）服务器。OTP 仅在桌面版上可用。参见 [OpenConnect](@/advanced/vpn_profiles.zh.md#openconnect)。 |
-| `Tailscale` | 仅限桌面版。加入你的 Tailscale 网络，并可使用出口节点，参见 [Tailscale](@/advanced/vpn_profiles.zh.md#tailscale)。 |
+| `OpenVPN` | 可导入 `.ovpn` 文件。参见 [OpenVPN](@/advanced/vpn_profiles.zh.md#openvpn)。 |
+| `OpenConnect` | 支持 AnyConnect、GlobalProtect、Fortinet、F5、Pulse 和 Juniper（`nc`）服务器。参见 [OpenConnect](@/advanced/vpn_profiles.zh.md#openconnect)。 |
+| `Tailscale` | 加入你的 Tailscale 网络，并可使用出口节点，参见 [Tailscale](@/advanced/vpn_profiles.zh.md#tailscale)。 |
 | `SSH` | |
 | `DNSTT / VayDNS` | 连接 dnstt 或 VayDNS 服务器的 DNS 隧道，参见 [DNSTT 和 VayDNS](@/advanced/dns_tunnels.zh.md#dnstt)。 |
 | `MasterDNS` | 连接 MasterDnsVPN 或 StormDNS 服务器的 DNS 隧道，参见 [MasterDNS](@/advanced/dns_tunnels.zh.md#masterdns)。 |
@@ -107,8 +107,9 @@ toc = true
 - `从文件中导入`（Import from file）也接受 `.zip` 文件，并会导入其中的每个文件，例如多个 WireGuard 或 OpenVPN 配置。
 - `clash://install-config?url=…` 链接会打开 Throne，并将该 URL 添加为订阅。
 - 在其他应用中点按协议链接（`vless://…`）或 `throne://` 链接时，Throne 会打开，并在导入配置档之前先征求你的确认。
-- Android 的分享面板只会为二进制文件（例如备份文件）提供 Throne 选项。聊天应用中的链接请复制后使用 `从剪切板导入`（Import from clipboard）导入，其他文件请用 `从文件中导入` 打开。
-- `Tailscale` 和 `额外核心`（Extra Core）配置档无法在 Android 上使用。
+- 在文件管理器中打开 `.ovpn` 或 `.conf` 文件，即可将其导入 Throne。
+- Android 的分享面板会为 `.ovpn` 和 `.zip` 文件以及二进制文件（例如备份文件）提供 Throne 选项，但不会为文本提供。聊天应用中的链接请复制后使用 `从剪切板导入`（Import from clipboard）导入，其他文件请用 `从文件中导入` 打开。
+- `额外核心`（Extra Core）配置档无法在 Android 上使用。
 
 ## 分享链接 {#share-links}
 
@@ -156,8 +157,10 @@ Throne 会在标准链接中读写以下 TLS 参数：
 
 点按配置档的分享按钮；双列卡片和 `紧凑配置行`（Compact profile rows）则点按 ⋮ → `分享`（Share）：
 
-- `二维码`（QR code）→ `标准`（Standard）或 `Throne 链接`（Throne link）
-- `导出到剪切板`（Export to clipboard）→ `标准` 或 `Throne 链接`
-- `配置`（Configuration）→ `导出到剪切板` 或 `导出到文件`（Export to file）：Throne 生成的核心配置，而不是分享链接
+- `二维码和链接`（QR code and link）→ `标准`（Standard）或 `深度链接`（Deep link）：标准链接或 Throne 链接的二维码
+- `复制链接`（Copy link）：标准链接
+- `复制深度链接`（Copy deep link）：Throne 链接
+- `导出配置`（Export config）→ `导出到剪切板`（Export to clipboard）或 `导出到文件`（Export to file）：Throne 生成的核心配置，而不是分享链接
+- `导出 WireGuard .conf`（Export WireGuard .conf）或 `导出 AmneziaWG .conf`（Export AmneziaWG .conf）→ 同样的两个选项：供 WireGuard 或 AmneziaWG 应用使用的配置文件，仅限 `WireGuard` 配置档
 
-如果配置档类型没有标准链接，就不会出现 `标准`；代理链只有 `配置`。要复制整个分组的链接，请打开 `分组`（Groups），点按该分组上的 `更多选项`（More options），然后选择 `复制配置分享链接`（Copy profile share links）或 `复制配置分享链接（深度链接）`（Copy profile share links (deep links)）。
+如果配置档类型没有标准链接，就不会出现 `标准` 和 `复制链接`；代理链只有 `导出配置`。要复制整个分组的链接，请打开 `分组`（Groups），点按该分组上的 `更多选项`（More options），然后选择 `复制配置分享链接`（Copy profile share links）或 `复制配置分享链接（深度链接）`（Copy profile share links (deep links)）。

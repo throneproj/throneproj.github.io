@@ -94,7 +94,15 @@ Throne настраивает эти права так же, как для ре�
 
 ## На Android {#android}
 
-В Throne для Android нет kill switch. Используйте встроенный в Android: назначьте Throne постоянной VPN (always-on VPN) и включите «Block connections without VPN» (блокировать подключения без VPN). См. [Постоянная VPN](@/android/permissions.ru.md#always-on).
+Kill switch включается в `Настройки` (Settings) → `Основные` (General) → `Kill switch`. Он работает в режимах `VPN` и [`Root`](@/android/modes.ru.md#root), но не в режиме `Только прокси` (Proxy only).
+
+Он начинает действовать при следующем подключении. После этого у приложений нет интернета, пока Throne не подключён: во время запуска, после неудачного запуска и после остановки Throne. В это время в уведомлении «Kill switch блокирует трафик» (Kill switch is blocking traffic) есть кнопка `Отключить kill switch` (Disable kill switch).
+
+- Локальная сеть остаётся доступной, пока включён параметр `Настройки` → `TUN / VPN` → `Обходить частные диапазоны` (Bypass private ranges) (по умолчанию включён).
+- Приложения, которые [прокси для отдельных приложений](@/android/modes.ru.md#per-app-proxy) оставляет вне VPN, не блокируются.
+- Собственные запросы Throne, например обновление подписок, работают, только пока запущен профиль.
+- Блокировка прекращается, когда подключается другое VPN-приложение или когда вы отключаете VPN в настройках Android.
+- После перезагрузки телефона или если Android закрыл Throne, ничего не блокируется, пока Throne снова не подключится. Чтобы защититься и в это время, включите в Android «Block connections without VPN» (блокировать подключения без VPN), см. [Постоянная VPN](@/android/permissions.ru.md#always-on).
 
 ## Throne в режиме headless {#headless}
 

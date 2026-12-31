@@ -164,7 +164,7 @@ The web UI does not edit:
 
 - OTP entries,
 - a group's own routing profile (for a new subscription, [`thronectl sub add`](@/headless/thronectl.md#profiles) sets it),
-- the OpenVPN and OpenConnect endpoints of a routing profile,
+- the VPN endpoints of a routing profile,
 - Extra Core profiles, and profiles with settings that only Throne's window may set, such as a link to an OTP entry,
 - settings that the API does not manage.
 

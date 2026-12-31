@@ -16,7 +16,7 @@ When a start fails, Throne shows the reason at the bottom of the screen, with a 
 | "Permission denied to create a VPN service" | You declined the VPN request, or another VPN app is set to Always-on VPN. | Connect again and allow the request. If none appears, turn off Always-on VPN for the other app in Android's VPN settings. |
 | "VPN confirmation unavailable" | The device has no screen for the VPN request. | See [VPN permission](@/android/permissions.md#vpn-permission). |
 | "Failed: …" with "configure tun interface" | Android refused to create the VPN interface. | Disconnect other VPN apps, make sure none is set to Always-on VPN, and restart the device. |
-| "Failed: Profile … has a type this build cannot use: …" | The profile type exists only on desktop, such as Tailscale or Extra Core. | Use another profile. |
+| "Failed: Profile … has a type this build cannot use: …" | The profile type exists only on desktop, such as Extra Core. | Use another profile. |
 | "Could not connect: the network's DNS (…) did not answer. …" (or "the system DNS") | `Direct DNS` did not answer. By default (`localhost`), it is the DNS server of the current network. | Tap `DNS` in the message and set `Direct DNS` to a server that answers on this network, for example `tls://1.1.1.1`. See [DNS on Android](@/guides/dns.md#android). |
 | "Could not download the rule-sets: …" | A rule uses a rule-set that was never downloaded, and the download failed. | Tap `Connect anyway`, then `Connect`. These rules match nothing until the download works. |
 | "Could not download geoip.dat from …" (or `geosite.dat`) | An Xray config with `geoip:` or `geosite:` rules needs the file. | Tap `Geo assets`, connect with another profile and tap `Download now`, or choose another `Source`. |
@@ -35,6 +35,7 @@ For any other "Failed: …" message, tap `Logs` and read the last lines.
 
 ### No internet while Throne is off {#blocked-without-vpn}
 
+- `Settings` → `General` → `Kill switch` blocks traffic while Throne is not connected. Connect Throne, or tap `Disable kill switch` in the notification. See [Kill switch on Android](@/advanced/kill_switch.md#android).
 - Android's Always-on VPN with "Block connections without VPN" blocks all traffic while Throne is not connected. Connect Throne, or turn the option off in Android's VPN settings. See [Always-on VPN](@/android/permissions.md#always-on).
 - With `Settings` → `DNS` → `Enable FakeDNS`, some apps lose their connection when Throne stops. Restart those apps, or turn off `Enable FakeDNS`.
 
@@ -55,6 +56,7 @@ A manual update shows its errors at the bottom of the screen. Automatic updates 
 | Message | Cause | What to do |
 | --- | --- | --- |
 | "Request with proxy but no profile started." | `Settings` → `Subscriptions` → `Use proxy` is on, and Throne is not connected. | Connect first, or turn off `Use proxy`. |
+| "The kill switch blocks this request while no profile is running." | `Settings` → `General` → `Kill switch` is on, and Throne is not connected. | Connect first. |
 | "Error transferring … - server replied: …" | The server refused the request, for example with 403 or 404. | Check the URL. Many providers accept only some apps: set the user agent your provider names, or turn on HWID sending. |
 | "No profiles found in the subscription; it was left unchanged." | The answer has no profiles that Throne can read. | Often the same user agent or HWID problem. Also check the [import formats](@/reference/protocols.md#import-formats). |
 | "The server returned a web page instead of a subscription. …" | Often a CAPTCHA or a bot check. | Try another `TLS version`, `HTTP version` or `User agent` in the group's `Advanced` settings. |
@@ -99,7 +101,7 @@ See [Cloudflare WARP](@/advanced/warp.md).
 
 ## A profile works on desktop but not on Android {#desktop-vs-android}
 
-1. Tailscale and Extra Core profiles do not work on Android, and TLS spoof settings are ignored.
+1. Extra Core profiles do not work on Android, and TLS spoof settings are ignored.
 2. Throne for Android does not import subscription profiles that its core cannot run, for example with a transport that sing-box does not have, or XHTTP on a profile type other than VLESS. `Logs` shows why each one was skipped.
 3. An Xray config with `geoip:` or `geosite:` rules needs `geoip.dat` and `geosite.dat`, which Throne downloads from the `Source` in `Routing` → ⋮ → `Xray geo assets`. If the installed file lacks a category that the config needs, choose a source that has it, such as the one your desktop uses.
 4. Compare `Settings` → `Presets` and, in `Settings` → `Core`, `Xray VLESS preference` and `Trust system certificates in Xray`. The VLESS preference is applied at import, so update the subscription after you change it. On Android, trusting system certificates does not include certificates that you installed yourself.

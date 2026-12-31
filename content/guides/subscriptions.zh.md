@@ -192,9 +192,9 @@ hwid=value,os=value,osVersion=value,model=value
 
 Throne for Android 具有相同的分组、选项和更新。从侧边菜单打开 `分组`（Groups）。不同之处：
 
-- **名称过滤。** 分组编辑器中的 `过滤`（Filter）选项只保留名称与 `仅保留名称匹配项`（Only names matching）匹配的配置档，例如 `HK|SG|Japan`，并删除与 `移除名称匹配项`（Remove names matching）匹配的配置档，例如 `到期|流量|官网`。两者都是正则表达式，不区分大小写，在每次更新时生效。如果过滤后一个配置档都不剩，分组保持不变。
+- **过滤。** 分组编辑器中的 `过滤`（Filter）有相同的[选项](#filter-profiles)。`仅保留匹配项`（Keep only matching）在这里叫作 `仅保留名称匹配项`（Only names matching），`移除匹配项`（Remove matching）叫作 `移除名称匹配项`（Remove names matching）。
 - **信息卡片。** 在分组编辑器中关闭 `订阅信息卡片`（Subscription info card），即可隐藏该分组的[服务商信息](#provider-info)。
-- **服务器地址。** Android 版没有此设置。
+- **服务器地址。** 分组没有此设置。每个配置档在自己的编辑器中设置：`服务器地址`（Server address）→ `自身地址`（Own address）或 `IP 列表`（IP list）。
 - **文件。** `URL` 也接受 `content://` 地址，因此订阅可以来自另一个应用提供的文件。
 - **所有分组的设置**位于 `设置`（Settings）→ `订阅`（Subscriptions）。如果 `UserAgent`（User agent）为空，应用会发送 `Throne/Android/` 加上版本号。
 - **`仅代理`（Proxy only）模式**会通过正在运行的配置档发送更新；没有配置档在运行时则直接发出。

@@ -56,7 +56,7 @@ With Always-on VPN, Android starts Throne when the device starts and keeps it co
 
 Throne needs a selected profile. On Android 10 and newer, it shows the notification "Always-on VPN has no profile" when none is selected, and switches `Proxy only` or `Root` mode to `VPN` when Android starts it. On Android 7 to 9, keep `Service mode` on `VPN`.
 
-Android's option "Block connections without VPN" blocks all traffic while Throne is not connected. Throne for Android has no kill switch of its own, so this option comes closest. While it is on, apps have no internet when Throne is stopped or cannot connect, and Android ignores [Allow apps to bypass VPN](@/android/modes.md#allow-bypass).
+Android's option "Block connections without VPN" blocks all traffic while Throne is not connected. Unlike Throne's own [kill switch](@/advanced/kill_switch.md#android), it also works after a phone restart, before Throne starts. While it is on, apps have no internet when Throne is stopped or cannot connect, and Android ignores [Allow apps to bypass VPN](@/android/modes.md#allow-bypass).
 
 ## Auto connect {#auto-connect}
 

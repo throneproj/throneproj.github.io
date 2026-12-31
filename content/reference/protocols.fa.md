@@ -29,9 +29,9 @@ toc = true
 | `ShadowTLS` | |
 | `WireGuard` | برای AmneziaWG، تیک `Enable Amnezia` را بزنید (در Android: `فعال‌سازی AmneziaWG` (Enable AmneziaWG)). `Amnezia Options` ← `Generate QUIC signature` باعث می‌شود handshake مانند یک اتصال HTTP/3 به دامنه‌ای که انتخاب می‌کنید به نظر برسد. می‌تواند یک حساب Cloudflare WARP بسازد؛ [WARP](@/advanced/warp.fa.md#generate) را ببینید. |
 | `MASQUE` | HTTP/3 یا HTTP/2. می‌تواند یک هویت Cloudflare WARP بسازد. |
-| `OpenVPN` | فایل‌های `.ovpn` را وارد می‌کند. گذرواژه‌های یک‌بارمصرف (OTP) فقط در دسکتاپ کار می‌کنند. [OpenVPN](@/advanced/vpn_profiles.fa.md#openvpn) را ببینید. |
-| `OpenConnect` | سرورهای AnyConnect، GlobalProtect، Fortinet، F5، Pulse و Juniper (`nc`). OTP فقط در دسکتاپ کار می‌کند. [OpenConnect](@/advanced/vpn_profiles.fa.md#openconnect) را ببینید. |
-| `Tailscale` | فقط دسکتاپ. به شبکهٔ Tailscale شما می‌پیوندد و می‌تواند از یک گرهٔ خروجی (exit node) استفاده کند؛ [Tailscale](@/advanced/vpn_profiles.fa.md#tailscale) را ببینید. |
+| `OpenVPN` | فایل‌های `.ovpn` را وارد می‌کند. [OpenVPN](@/advanced/vpn_profiles.fa.md#openvpn) را ببینید. |
+| `OpenConnect` | سرورهای AnyConnect، GlobalProtect، Fortinet، F5، Pulse و Juniper (`nc`). [OpenConnect](@/advanced/vpn_profiles.fa.md#openconnect) را ببینید. |
+| `Tailscale` | به شبکهٔ Tailscale شما می‌پیوندد و می‌تواند از یک گرهٔ خروجی (exit node) استفاده کند؛ [Tailscale](@/advanced/vpn_profiles.fa.md#tailscale) را ببینید. |
 | `SSH` | |
 | `DNSTT / VayDNS` | تونل DNS به یک سرور dnstt یا VayDNS؛ [DNSTT و VayDNS](@/advanced/dns_tunnels.fa.md#dnstt) را ببینید. |
 | `MasterDNS` | تونل DNS به یک سرور MasterDnsVPN یا StormDNS؛ [MasterDNS](@/advanced/dns_tunnels.fa.md#masterdns) را ببینید. |
@@ -107,8 +107,9 @@ toc = true
 - `وارد کردن از یک فایل` فایل `.zip` را هم می‌پذیرد و همهٔ فایل‌های درون آن را وارد می‌کند؛ برای مثال چند پیکربندی WireGuard یا OpenVPN.
 - لینک‌های `clash://install-config?url=…` Throne را باز می‌کنند و آن نشانی را به‌عنوان اشتراک اضافه می‌کنند.
 - وقتی در برنامهٔ دیگری روی یک لینک پروتکل (`vless://…`) یا یک لینک `throne://` می‌زنید، Throne باز می‌شود و پیش از واردکردن نمایه از شما می‌پرسد.
-- برگهٔ اشتراک‌گذاری Android (share sheet) فقط برای فایل‌های باینری، مانند فایل‌های پشتیبان، Throne را پیشنهاد می‌دهد. لینک‌ها را از برنامه‌های پیام‌رسان کپی کنید و از `وارد کردن از بریده‌دان` استفاده کنید؛ فایل‌های دیگر را با `وارد کردن از یک فایل` باز کنید.
-- نمایه‌های `Tailscale` و `هسته اضافی` در Android قابل استفاده نیستند.
+- برای وارد کردن یک فایل `.ovpn` یا `.conf`، آن را در برنامهٔ مدیریت فایل با Throne باز کنید.
+- برگهٔ اشتراک‌گذاری Android (share sheet) برای فایل‌های `.ovpn` و `.zip` و فایل‌های باینری، مانند فایل‌های پشتیبان، Throne را پیشنهاد می‌دهد، اما نه برای متن. لینک‌ها را از برنامه‌های پیام‌رسان کپی کنید و از `وارد کردن از بریده‌دان` استفاده کنید؛ فایل‌های دیگر را با `وارد کردن از یک فایل` باز کنید.
+- نمایه‌های `هسته اضافی` (Extra Core) در Android قابل استفاده نیستند.
 
 ## لینک‌های اشتراک‌گذاری {#share-links}
 
@@ -156,8 +157,10 @@ Throne این پارامترهای TLS را در لینک‌های استاند�
 
 روی دکمهٔ اشتراک‌گذاری یک نمایه بزنید، یا در کارت‌های دوستونه و `ردیف‌های فشردهٔ پروفایل` (Compact profile rows) روی ⋮ ← `اشتراک‌گذاری` (Share) بزنید:
 
-- `کد QR` (QR code) ← `استاندارد` (Standard) یا `پیوند Throne` (Throne link)
-- `صدور در بریده‌دان` (Export to clipboard) ← `استاندارد` یا `پیوند Throne`
-- `پیکربندی` (Configuration) ← `صدور در بریده‌دان` یا `صدور به صورت فایل` (Export to file): پیکربندی هسته‌ای که Throne تولید می‌کند، نه لینک اشتراک‌گذاری
+- `کد QR و پیوند` (QR code and link) ← `استاندارد` (Standard) یا `پیوند عمیق` (Deep link): کد QR لینک استاندارد یا لینک Throne
+- `کپی پیوند` (Copy link): لینک استاندارد
+- `کپی پیوند عمیق` (Copy deep link): لینک Throne
+- `استخراج پیکربندی` (Export config) ← `صدور در بریده‌دان` (Export to clipboard) یا `صدور به صورت فایل` (Export to file): پیکربندی هسته‌ای که Throne تولید می‌کند، نه لینک اشتراک‌گذاری
+- `استخراج .conf برای WireGuard` (Export WireGuard .conf) یا `استخراج .conf برای AmneziaWG` (Export AmneziaWG .conf) ← همان دو گزینه: فایل پیکربندی برای برنامهٔ WireGuard یا AmneziaWG، فقط برای نمایه‌های `WireGuard`
 
-اگر نوع نمایه لینک استاندارد نداشته باشد، `استاندارد` نمایش داده نمی‌شود، و زنجیره فقط `پیکربندی` را دارد. برای لینک‌های یک گروه کامل، `گروه‌ها` را باز کنید، روی `گزینه‌های بیشتر` (More options) در آن گروه بزنید و `کپی پیوندهای اشتراک‌گذاری پروفایل` (Copy profile share links) یا `کپی پیوندهای اشتراک‌گذاری پروفایل (پیوندهای عمیق)` (Copy profile share links (deep links)) را انتخاب کنید.
+اگر نوع نمایه لینک استاندارد نداشته باشد، `استاندارد` و `کپی پیوند` نمایش داده نمی‌شوند، و زنجیره فقط `استخراج پیکربندی` را دارد. برای لینک‌های یک گروه کامل، `گروه‌ها` را باز کنید، روی `گزینه‌های بیشتر` (More options) در آن گروه بزنید و `کپی پیوندهای اشتراک‌گذاری پروفایل` (Copy profile share links) یا `کپی پیوندهای اشتراک‌گذاری پروفایل (پیوندهای عمیق)` (Copy profile share links (deep links)) را انتخاب کنید.

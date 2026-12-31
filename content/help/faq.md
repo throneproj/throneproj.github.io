@@ -45,7 +45,7 @@ Only if you turn it on. `Settings` → `Basic Settings` → `Subscriptions` → 
 
 ## Is there a kill switch? {#kill-switch}
 
-Yes: `Settings` → `Basic Settings` → `Security` → `Protection` → `Kill switch`. While Throne runs, it blocks all traffic that does not go through Throne, even when no profile runs, and it needs the same rights as Tun mode. See [Kill Switch](@/advanced/kill_switch.md). On Android, set Throne as the always-on VPN and turn on the system option that blocks connections without VPN; see [Permissions & Background](@/android/permissions.md#always-on).
+Yes: `Settings` → `Basic Settings` → `Security` → `Protection` → `Kill switch`. While Throne runs, it blocks all traffic that does not go through Throne, even when no profile runs, and it needs the same rights as Tun mode. See [Kill Switch](@/advanced/kill_switch.md). On Android, turn on `Settings` → `General` → `Kill switch`; see [Kill switch on Android](@/advanced/kill_switch.md#android).
 
 ## Why does Tun mode need administrator or root rights? {#tun-admin}
 

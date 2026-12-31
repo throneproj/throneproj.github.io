@@ -94,6 +94,9 @@ tailnet 名称（位于 `ts.net` 下）使用 Tailscale 的 DNS 解析，其他�
 
 ## Android 版 {#android}
 
-- OpenVPN 和 OpenConnect 配置档同样可用，支持相同的导入格式，但没有 OTP、`仅路由通告的网络` 和 `隧道 DNS`。配置档必须使用已保存的用户名和密码登录。桌面版备份中的 OTP 条目不会被恢复。
-- 路由配置档端点（分离隧道）无法运行。来自桌面版备份的路由配置档会保留端点，但 Android 不会启动它们。
-- 不支持 Tailscale 配置档。在两个平台上，自动选择器都会跳过 OpenVPN 和 OpenConnect 配置档。
+以上所有类型在 Android 上都可以使用，并支持相同的导入格式。通过 `添加服务器配置`（Add profile）→ `手动输入`（Manual settings）创建配置档。不同之处：
+
+- **登录。** 当服务器要求的信息超出已保存的登录凭据时，会打开 `需要登录`（Sign-in required）窗口。如果 Throne 的界面已关闭，请点按它的通知。
+- **一次性验证码。** 没有 OTP 管理器，请自行输入验证码。`{otp}` 不起作用，桌面版备份中的 OTP 条目也不会被恢复。
+- **分离隧道。** 在路由配置档编辑器的 `端点`（Endpoints）卡片中点按 `添加端点`（Add endpoint）。
+- **Taildrop。** 收到的文件保存在 Throne 的私有存储空间中，你无法打开它们。

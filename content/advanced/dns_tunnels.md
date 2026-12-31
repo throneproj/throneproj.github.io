@@ -173,5 +173,5 @@ If a test fails, look for the reason on the `Logs` tab, check `Domain` and `Publ
 Throne for Android has the same DNS tunnels and imports the same links, also when you tap them in another app. The differences:
 
 - Create a profile with `Add profile` → `Manual settings` → `DNSTT / VayDNS` or `MasterDNS`. For XDNS, choose `VLESS (Xray)`, set `Network` to `mKCP` and add the `xdns` mask in `Finalmask`.
-- There are no IP lists and no `Find resolvers`: only the resolvers typed in the profile are used.
+- The IP lists are in `Routing` → ⋮ → `IP lists`.
 - URL tests get no extra time for the first request.

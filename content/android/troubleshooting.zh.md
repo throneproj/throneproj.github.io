@@ -16,7 +16,7 @@ toc = true
 | “VPN 服务权限请求被拒绝” | 你拒绝了 VPN 请求，或者另一个 VPN 应用被设为始终开启的 VPN。 | 重新连接并允许请求。如果没有出现请求，请在 Android 的 VPN 设置中为另一个应用关闭始终开启的 VPN。 |
 | “无法请求 VPN 确认” | 设备没有用于 VPN 请求的界面。 | 参见 [VPN 权限](@/android/permissions.zh.md#vpn-permission)。 |
 | 包含“configure tun interface”（配置 TUN 接口）的“失败: …” | Android 拒绝创建 VPN 接口。 | 断开其他 VPN 应用，确认它们都没有被设为始终开启的 VPN，然后重启设备。 |
-| “失败: Profile … has a type this build cannot use: …”（配置 … 的类型在此版本中无法使用：…） | 该配置类型仅存在于桌面版，例如 Tailscale 或额外核心（Extra Core）。 | 使用其他配置。 |
+| “失败: Profile … has a type this build cannot use: …”（配置 … 的类型在此版本中无法使用：…） | 该配置类型仅存在于桌面版，例如额外核心（Extra Core）。 | 使用其他配置。 |
 | “无法连接：网络的 DNS (…) 未应答。…”或“无法连接：系统 DNS 未应答。…” | `直连 DNS`（Direct DNS）没有应答。默认值（`localhost`）使用的是当前网络的 DNS 服务器。 | 点按消息中的 `DNS`，将 `直连 DNS` 设为在此网络上能够应答的服务器，例如 `tls://1.1.1.1`。参见 [Android 上的 DNS](@/guides/dns.zh.md#android)。 |
 | “无法下载规则集：…” | 某条规则使用了从未下载过的规则集，而下载失败了。 | 点按 `仍然连接`（Connect anyway），然后点按 `连接`（Connect）。在下载成功之前，这些规则不会匹配任何内容。 |
 | “无法从 … 下载 geoip.dat：…”（或 `geosite.dat`） | 带有 `geoip:` 或 `geosite:` 规则的 Xray 配置需要该文件。 | 点按 `Geo 资源`（Geo assets），使用其他配置连接后点按 `立即下载`（Download now），或选择其他 `来源`（Source）。 |
@@ -35,6 +35,7 @@ toc = true
 
 ### Throne 关闭时无法上网 {#blocked-without-vpn}
 
+- 开启 `设置`（Settings）→ `通用`（General）→ `急停开关`（Kill switch）后，只要 Throne 未连接，流量就会被拦截。请连接 Throne，或在通知中点按 `禁用急停开关`（Disable kill switch）。参见 [Android 上的断网保护](@/advanced/kill_switch.zh.md#android)。
 - Android 的“始终开启的 VPN”与“屏蔽未使用 VPN 的所有连接”（Block connections without VPN）同时开启时，只要 Throne 未连接，Android 就会阻止所有流量。请连接 Throne，或在 Android 的 VPN 设置中关闭该选项。参见[始终开启的 VPN](@/android/permissions.zh.md#always-on)。
 - 开启 `设置` → `DNS` → `启用 FakeDNS`（Enable FakeDNS）时，Throne 停止后某些应用会失去连接。请重启这些应用，或关闭 `启用 FakeDNS`。
 
@@ -55,6 +56,7 @@ toc = true
 | 消息 | 原因 | 解决方法 |
 | --- | --- | --- |
 | “请求使用代理但未启动配置。” | 开启了 `设置`（Settings）→ `订阅`（Subscriptions）→ `使用代理`（Use proxy），而 Throne 未连接。 | 先连接，或关闭 `使用代理`。 |
+| “没有配置运行时，急停开关会阻止这个请求。” | 开启了 `设置` → `通用`（General）→ `急停开关`（Kill switch），而 Throne 未连接。 | 先连接。 |
 | “传输 … 出错 - 服务器回复：…” | 服务器拒绝了请求，例如返回 403 或 404。 | 检查 URL。许多服务商只接受部分应用：请设置服务商指定的 User-Agent，或开启 HWID 发送。 |
 | “订阅中未发现配置；保持不变。” | 返回内容中没有 Throne 能读取的配置。 | 通常同样是 User-Agent 或 HWID 的问题。另请检查[导入格式](@/reference/protocols.zh.md#import-formats)。 |
 | “服务器返回的是网页而不是订阅。…” | 通常是验证码（CAPTCHA）或机器人检查。 | 在分组的 `高级`（Advanced）设置中，尝试其他 `TLS 版本`（TLS version）、`HTTP 版本`（HTTP version）或 `UserAgent`（User agent）。 |
@@ -99,7 +101,7 @@ Throne 连接期间，它自己的请求（例如订阅更新）也会遵循你�
 
 ## 配置在桌面版上可用，但在 Android 上不可用 {#desktop-vs-android}
 
-1. Tailscale 和额外核心（Extra Core）配置无法在 Android 上工作，TLS 伪装设置也会被忽略。
+1. 额外核心（Extra Core）配置无法在 Android 上工作，TLS 伪装设置也会被忽略。
 2. Throne for Android 不会导入其核心无法运行的订阅配置，例如使用了 sing-box 没有的传输方式，或者在 VLESS 以外的配置类型上使用 XHTTP。`日志`（Logs）会列出每个配置被跳过的原因。
 3. 带有 `geoip:` 或 `geosite:` 规则的 Xray 配置需要 `geoip.dat` 和 `geosite.dat`，Throne 会从 `路由`（Routing）→ ⋮ → `Xray Geo 资源`（Xray geo assets）中的 `来源`（Source）下载它们。如果已安装的文件不包含配置所需的某个类别，请选择包含该类别的来源，例如你的桌面版使用的来源。
 4. 比较 `设置` → `预设`（Presets），以及 `设置` → `核心` 中的 `Xray VLESS 偏好`（Xray VLESS preference）和 `在 Xray 中信任系统证书`（Trust system certificates in Xray）。VLESS 偏好在导入时生效，因此更改后请重新更新订阅。在 Android 上，信任系统证书不包括你自己安装的证书。

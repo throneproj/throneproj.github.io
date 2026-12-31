@@ -45,7 +45,7 @@ Throne — продолжение Nekoray, который больше не ра
 
 ## Есть ли kill switch? {#kill-switch}
 
-Да: `Настройки` (Settings) → `Основные настройки` (Basic Settings) → `Безопасность` (Security) → `Защита` (Protection) → `Kill switch`. Пока Throne работает, он блокирует весь трафик, который идет не через Throne, даже когда ни один профиль не запущен; ему нужны те же права, что и режиму Tun. См. [Kill Switch](@/advanced/kill_switch.ru.md). На Android назначьте Throne постоянной VPN (always-on VPN) и включите системный параметр, который блокирует подключения без VPN; см. [Разрешения и работа в фоне](@/android/permissions.ru.md#always-on).
+Да: `Настройки` (Settings) → `Основные настройки` (Basic Settings) → `Безопасность` (Security) → `Защита` (Protection) → `Kill switch`. Пока Throne работает, он блокирует весь трафик, который идет не через Throne, даже когда ни один профиль не запущен; ему нужны те же права, что и режиму Tun. См. [Kill Switch](@/advanced/kill_switch.ru.md). На Android включите `Настройки` → `Основные` (General) → `Kill switch`; см. [Kill switch на Android](@/advanced/kill_switch.ru.md#android).
 
 ## Почему режиму Tun нужны права администратора или root? {#tun-admin}
 

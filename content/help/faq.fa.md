@@ -45,7 +45,7 @@ Throne ادامهٔ Nekoray است که دیگر توسعه داده نمی‌ش
 
 ## آیا کیل‌سوییچ (kill switch) وجود دارد؟ {#kill-switch}
 
-بله: `تنظیمات` (Settings) ← `تنظیمات پایه` (Basic Settings) ← `امنیت` (Security) ← `محافظت` (Protection) ← `Kill switch`. تا وقتی Throne در حال اجراست، همهٔ ترافیکی را که از Throne عبور نمی‌کند مسدود می‌کند، حتی وقتی هیچ نمایه‌ای در حال اجرا نیست، و به همان دسترسی‌های حالت Tun نیاز دارد. [کیل‌سوییچ (Kill Switch)](@/advanced/kill_switch.fa.md) را ببینید. در Android، Throne را به‌عنوان Always-on VPN (VPN همیشه روشن) تنظیم کنید و گزینهٔ سیستمی مسدود کردن اتصال‌های بدون VPN را روشن کنید؛ [مجوزها و اجرا در پس‌زمینه](@/android/permissions.fa.md#always-on) را ببینید.
+بله: `تنظیمات` (Settings) ← `تنظیمات پایه` (Basic Settings) ← `امنیت` (Security) ← `محافظت` (Protection) ← `Kill switch`. تا وقتی Throne در حال اجراست، همهٔ ترافیکی را که از Throne عبور نمی‌کند مسدود می‌کند، حتی وقتی هیچ نمایه‌ای در حال اجرا نیست، و به همان دسترسی‌های حالت Tun نیاز دارد. [کیل‌سوییچ (Kill Switch)](@/advanced/kill_switch.fa.md) را ببینید. در Android، `تنظیمات` ← `عمومی` (General) ← `Kill switch` را روشن کنید؛ [کیل‌سوییچ در Android](@/advanced/kill_switch.fa.md#android) را ببینید.
 
 ## چرا حالت Tun به دسترسی مدیر یا root نیاز دارد؟ {#tun-admin}
 

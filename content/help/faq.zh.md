@@ -45,7 +45,7 @@ Throne 是 Nekoray 的延续，Nekoray 已不再开发。Throne 运行在自己�
 
 ## 有断网保护（kill switch）吗？ {#kill-switch}
 
-有：`设置` → `基本设置` → `安全`（Security）→ `防护`（Protection）→ `断网保护`（Kill switch）。Throne 运行期间，它会拦截所有不经过 Throne 的流量，即使没有配置档运行时也是如此；它需要与 Tun 模式相同的权限。参见 [Kill Switch（断网保护）](@/advanced/kill_switch.zh.md)。在 Android 上，请将 Throne 设为始终开启的 VPN，并开启系统中阻止未使用 VPN 的连接的选项；参见[权限与后台运行](@/android/permissions.zh.md#always-on)。
+有：`设置` → `基本设置` → `安全`（Security）→ `保护`（Protection）→ `急停开关`（Kill switch）。Throne 运行期间，它会拦截所有不经过 Throne 的流量，即使没有配置档运行时也是如此；它需要与 Tun 模式相同的权限。参见 [Kill Switch（断网保护）](@/advanced/kill_switch.zh.md)。在 Android 上，请开启 `设置` → `通用`（General）→ `急停开关`（Kill switch）；参见 [Android 上的断网保护](@/advanced/kill_switch.zh.md#android)。
 
 ## 为什么 Tun 模式需要管理员或 root 权限？ {#tun-admin}
 

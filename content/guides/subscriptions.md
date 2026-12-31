@@ -192,9 +192,9 @@ A subscription that returns complete Xray configs gives one `Custom Xray Config`
 
 Throne for Android has the same groups, options and updates. Open `Groups` from the drawer. The differences:
 
-- **Name filters.** The group editor's `Filter` options keep only the profiles whose name matches `Only names matching`, for example `HK|SG|Japan`, and remove those that match `Remove names matching`, for example `expire|traffic|website`. Both are regular expressions, case does not matter, and they apply at every update. If they would leave no profile, the group stays unchanged.
+- **Filter.** The group editor's `Filter` has the same [options](#filter-profiles). `Keep only matching` is called `Only names matching` here, and `Remove matching` is `Remove names matching`.
 - **Info card.** Turn off `Subscription info card` in the group editor to hide the [provider information](#provider-info) of that group.
-- **Server address.** Not available on Android.
+- **Server address.** Groups have none. A profile has its own in its editor: `Server address` → `Own address` or `IP list`.
 - **Files.** `URL` also accepts a `content://` address, so a subscription can come from a file that another app provides.
 - **Settings for all groups** are in `Settings` → `Subscriptions`. An empty `User agent` sends `Throne/Android/` and the version.
 - **`Proxy only` mode** sends updates through the running profile, or directly while no profile runs.

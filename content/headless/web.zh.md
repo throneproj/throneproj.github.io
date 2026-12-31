@@ -164,7 +164,7 @@ Web 界面不能编辑：
 
 - OTP 条目，
 - 分组自己的路由配置档（对于新订阅，可以用 [`thronectl sub add`](@/headless/thronectl.zh.md#profiles) 设置它），
-- 路由配置档中的 OpenVPN 和 OpenConnect 端点（endpoints），
+- 路由配置档中的 VPN 端点（endpoints），
 - 额外核心配置档，以及带有只能由 Throne 窗口设置的设置的配置档，例如关联了 OTP 条目的配置档，
 - API 不管理的设置。
 

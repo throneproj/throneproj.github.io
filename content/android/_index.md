@@ -30,14 +30,14 @@ Throne does not appear in the Android share menu for text links. Copy the link a
 | --- | --- | --- |
 | How traffic reaches Throne | `Tun Mode` and `System Proxy` | `Settings` → `General` → `Service mode`: `VPN` (default), `Proxy only` or, on rooted devices, `Root`. See [VPN & Proxy Modes](@/android/modes.md). |
 | Choosing apps | Routing rules by process name or path | Per-app proxy (`Apps VPN mode`) and routing rules by app |
-| Backups | `.thrbackup` files, also on WebDAV | The same, with only profiles, routing profiles and settings. See [WebDAV backups](@/guides/backup.md#webdav). |
+| Backups | `.thrbackup` files, also on WebDAV | The same, without OTP entries and custom icons. See [WebDAV backups](@/guides/backup.md#webdav). |
 | Default TUN MTU | 1500 | 9000 |
 | Raw routing profiles | Supported | Not supported. Raw profiles from a desktop backup are kept read-only. |
 | sing-box dashboard | `Tools` → `Open Web dashboard`. The sing-box API is off by default. | Drawer → `sing-box dashboard`. The API is on by default and listens only on the device. |
-| Kill switch | [Kill Switch](@/advanced/kill_switch.md) | Android's "Block connections without VPN" comes closest. See [Always-on VPN](@/android/permissions.md#always-on). |
+| Kill switch | [Kill Switch](@/advanced/kill_switch.md) | `Settings` → `General` → `Kill switch`. See [Kill switch on Android](@/advanced/kill_switch.md#android). |
 | Actions by network | Not available | `Settings` → `General` → `Actions by network` pauses the VPN or switches profiles on the networks you choose. See [Actions by network](@/android/widgets.md#network-actions). |
 
-TLS spoof, Tailscale and Extra Core profiles, the OTP Manager, OpenVPN and OpenConnect endpoints in routing profiles, the Throne API, `thronectl` and headless mode are not available on Android.
+TLS spoof, Extra Core profiles, the OTP Manager, the Throne API, `thronectl` and headless mode are not available on Android.
 
 Touch and hold the bar at the bottom of the screen for `Live graphs` (speed, CPU, memory and connections of the core) and `Speed test current connection`.
 
@@ -67,5 +67,6 @@ The shared guides show the desktop menus. On Android, the same options are here:
 | `Settings` → `Tun Settings` | `Settings` → `TUN / VPN` |
 | `Settings` → `Preset Settings` | `Settings` → `Presets` |
 | `Settings` → `Basic Settings` → `Subscriptions` | `Settings` → `Subscriptions` |
+| `Settings` → `Basic Settings` → `Testing` | `Settings` → `Testing` |
 | `Settings` → `Basic Settings` → `Backup` | Drawer → `Backup & restore` |
 | `Settings` → `Basic Settings` → `Diagnostics` | `Settings` → `Diagnostics` |

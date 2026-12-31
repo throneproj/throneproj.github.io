@@ -56,7 +56,7 @@ VPN 运行时，Throne 会显示一条通知，其中包含配置名称、速度
 
 Throne 需要一个已选择的配置。在 Android 10 及更高版本上，如果没有选择配置，Throne 会显示通知“始终开启的 VPN 没有配置”；当 Android 启动 Throne 时，它会把 `仅代理`（Proxy only）或 `Root` 模式切换为 `VPN`。在 Android 7 至 9 上，请将 `运行模式`（Service mode）保持为 `VPN`。
 
-Android 的“屏蔽未使用 VPN 的所有连接”（Block connections without VPN）选项会在 Throne 未连接时阻止所有流量。Throne for Android 没有自己的断网保护（kill switch），因此这个选项是最接近的功能。开启后，当 Throne 停止或无法连接时，应用将无法上网，并且 Android 会忽略[允许应用绕过 VPN](@/android/modes.zh.md#allow-bypass)（Allow apps to bypass VPN）。
+Android 的“屏蔽未使用 VPN 的所有连接”（Block connections without VPN）选项会在 Throne 未连接时阻止所有流量。与 Throne 自己的[断网保护（kill switch）](@/advanced/kill_switch.zh.md#android)不同，它在手机重启后、Throne 启动之前也有效。开启后，当 Throne 停止或无法连接时，应用将无法上网，并且 Android 会忽略[允许应用绕过 VPN](@/android/modes.zh.md#allow-bypass)（Allow apps to bypass VPN）。
 
 ## 自动连接 {#auto-connect}
 

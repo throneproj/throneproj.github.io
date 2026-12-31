@@ -29,9 +29,9 @@ Create a profile with `Program` → `New profile` (`Ctrl+N`), or on Android with
 | `ShadowTLS` | |
 | `WireGuard` | For AmneziaWG, tick `Enable Amnezia` (Android: `Enable AmneziaWG`). `Amnezia Options` → `Generate QUIC signature` makes the handshake look like HTTP/3 to a domain you choose. Can create a Cloudflare WARP account, see [WARP](@/advanced/warp.md#generate). |
 | `MASQUE` | HTTP/3 or HTTP/2. Can create a Cloudflare WARP identity. |
-| `OpenVPN` | Imports `.ovpn` files. One-time passwords (OTP) work only on the desktop. See [OpenVPN](@/advanced/vpn_profiles.md#openvpn). |
-| `OpenConnect` | AnyConnect, GlobalProtect, Fortinet, F5, Pulse and Juniper (`nc`) servers. OTP works only on the desktop. See [OpenConnect](@/advanced/vpn_profiles.md#openconnect). |
-| `Tailscale` | Desktop only. Joins your Tailscale network and can use an exit node, see [Tailscale](@/advanced/vpn_profiles.md#tailscale). |
+| `OpenVPN` | Imports `.ovpn` files. See [OpenVPN](@/advanced/vpn_profiles.md#openvpn). |
+| `OpenConnect` | AnyConnect, GlobalProtect, Fortinet, F5, Pulse and Juniper (`nc`) servers. See [OpenConnect](@/advanced/vpn_profiles.md#openconnect). |
+| `Tailscale` | Joins your Tailscale network and can use an exit node, see [Tailscale](@/advanced/vpn_profiles.md#tailscale). |
 | `SSH` | |
 | `DNSTT / VayDNS` | DNS tunnel to a dnstt or VayDNS server, see [DNSTT and VayDNS](@/advanced/dns_tunnels.md#dnstt). |
 | `MasterDNS` | DNS tunnel to a MasterDnsVPN or StormDNS server, see [MasterDNS](@/advanced/dns_tunnels.md#masterdns). |
@@ -107,8 +107,9 @@ These values do not stop the import. Throne leaves the value out, imports the re
 - `Import from file` also takes a `.zip` file and imports every file in it, for example several WireGuard or OpenVPN configs.
 - `clash://install-config?url=…` links open Throne and add the URL as a subscription.
 - When you tap a protocol link (`vless://…`) or a `throne://` link in another app, Throne opens and asks before it imports the profile.
-- The Android share sheet offers Throne only for binary files, such as backups. Copy links from chat apps and use `Import from clipboard`; open other files with `Import from file`.
-- `Tailscale` and `Extra Core` profiles cannot be used on Android.
+- Open an `.ovpn` or `.conf` file in a file manager to import it with Throne.
+- The Android share sheet offers Throne for `.ovpn` and `.zip` files and for binary files, such as backups, but not for text. Copy links from chat apps and use `Import from clipboard`; open other files with `Import from file`.
+- `Extra Core` profiles cannot be used on Android.
 
 ## Share links {#share-links}
 
@@ -156,8 +157,10 @@ For the links of a whole group, use `Groups` → `Edit group` → `Copy profile 
 
 Tap the share button of a profile, or ⋮ → `Share` on double-column cards and `Compact profile rows`:
 
-- `QR code` → `Standard` or `Throne link`
-- `Export to clipboard` → `Standard` or `Throne link`
-- `Configuration` → `Export to clipboard` or `Export to file`: the core config Throne generates, not a share link
+- `QR code and link` → `Standard` or `Deep link`: a QR code of the standard link or the Throne link
+- `Copy link`: the standard link
+- `Copy deep link`: the Throne link
+- `Export config` → `Export to clipboard` or `Export to file`: the core config Throne generates, not a share link
+- `Export WireGuard .conf` or `Export AmneziaWG .conf` → the same two choices: a config file for the WireGuard or AmneziaWG app, only for `WireGuard` profiles
 
-`Standard` is missing when the type has no standard link, and a chain offers only `Configuration`. For the links of a whole group, open `Groups`, tap `More options` on the group and choose `Copy profile share links` or `Copy profile share links (deep links)`.
+`Standard` and `Copy link` are missing when the type has no standard link, and a chain offers only `Export config`. For the links of a whole group, open `Groups`, tap `More options` on the group and choose `Copy profile share links` or `Copy profile share links (deep links)`.
