@@ -154,7 +154,7 @@ Right-click a profile and open `Share`:
 | `QR code and link` | The standard link and its QR code. Tick `Deep link` for the Throne link. |
 | `Copy link` (`Ctrl+C`) | The standard links of the selected profiles, one per line. |
 | `Copy deep link` (`Ctrl+Alt+C`) | The Throne links of the selected profiles. |
-| `Export config` (`Ctrl+E`) | The core config Throne generates for the profile, in a `sing-box` tab and, for profiles that use Xray, an `Xray` tab. A config for other clients, not a share link. |
+| `Export config` (`Ctrl+E`) | The core config Throne generates for the profile, in a `sing-box` tab and, for profiles that use Xray, an `Xray` tab. A config for other clients, not a share link. For `WireGuard` profiles, a `WireGuard` or `AmneziaWG` tab holds a config for the app of that name; `Save` writes it to a `.conf` file. |
 
 For the links of a whole group, use `Groups` → `Edit group` → `Copy profile share links` or `Copy profile share links (deep links)`.
 

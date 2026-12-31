@@ -154,7 +154,7 @@ Throne 会在标准链接中读写以下 TLS 参数：
 | `二维码和链接`（QR code and link） | 标准链接及其二维码。勾选 `深度链接`（Deep link）可获得 Throne 链接。 |
 | `复制链接`（Copy link，快捷键 `Ctrl+C`） | 选中配置档的标准链接，每行一个。 |
 | `复制深度链接`（Copy deep link，快捷键 `Ctrl+Alt+C`） | 选中配置档的 Throne 链接。 |
-| `导出配置`（Export config，快捷键 `Ctrl+E`） | Throne 为该配置档生成的核心配置，包含一个 `sing-box` 标签页；对于使用 Xray 的配置档，还有一个 `Xray` 标签页。这是供其他客户端使用的配置，而不是分享链接。 |
+| `导出配置`（Export config，快捷键 `Ctrl+E`） | Throne 为该配置档生成的核心配置，包含一个 `sing-box` 标签页；对于使用 Xray 的配置档，还有一个 `Xray` 标签页。这是供其他客户端使用的配置，而不是分享链接。对于 `WireGuard` 配置档，还有一个 `WireGuard` 或 `AmneziaWG` 标签页，其中是供同名应用使用的配置；`保存`（Save）会将它写入 `.conf` 文件。 |
 
 要复制整个分组的链接，请使用 `分组`（Groups）→ `编辑分组`（Edit group）→ `复制配置档分享链接`（Copy profile share links）或 `复制配置档分享链接(深度链接)`（Copy profile share links (deep links)）。
 
