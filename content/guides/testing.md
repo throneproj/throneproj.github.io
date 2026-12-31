@@ -129,6 +129,7 @@ Each profile goes through the `Front Proxy` and `Landing Proxy` of its own group
 | Setting | Default | What it does |
 | --- | --- | --- |
 | `Only countries` | empty | Country codes such as `DE,NL,FR`. `!` leaves a country out: `!RU,!IR` uses every country except these two. Uses the country found by the [exit IP test](#ip-test), so profiles without one are skipped while this is set. |
+| `Only reaching` | none | Uses only profiles that reached every service you choose here in their last [service check](#service-check). Profiles that were not checked are skipped. |
 | `Run the best` | 300 profiles | How many profiles are loaded into the running config. The auto selector switches between them without reconnecting. |
 | `Switch tolerance` | 300 ms | How much faster another profile must be before the auto selector switches to it. |
 | `Maximum latency` | no limit | Profiles slower than this are used only when no faster one works. |
