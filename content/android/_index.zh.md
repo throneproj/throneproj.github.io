@@ -28,7 +28,7 @@ Throne for Android（前身为 NekoBox for Android）运行与 Throne 桌面版�
 
 | 方面 | Throne 桌面版 | Throne for Android |
 | --- | --- | --- |
-| 流量如何进入 Throne | `Tun 模式`（Tun Mode）和 `系统代理`（System Proxy） | `设置`（Settings）→ `通用`（General）→ `运行模式`（Service mode）：`VPN`（默认）、`仅代理`（Proxy only），或已 root 的设备上的 `Root`。参见 [VPN 与代理模式](@/android/modes.zh.md)。 |
+| 流量如何进入 Throne | `Tun 模式`（Tun mode）和 `系统代理`（System proxy） | `设置`（Settings）→ `通用`（General）→ `运行模式`（Service mode）：`VPN`（默认）、`仅代理`（Proxy only），或已 root 的设备上的 `Root`。参见 [VPN 与代理模式](@/android/modes.zh.md)。 |
 | 选择应用 | 按进程名或路径匹配的路由规则 | `分应用代理`（Apps VPN mode）以及按应用匹配的路由规则 |
 | 备份 | `.thrbackup` 文件，也可以存放在 WebDAV 上 | 同样如此，但不包含 OTP 条目和自定义图标。参见 [WebDAV 备份](@/guides/backup.zh.md#webdav)。 |
 | 默认 TUN MTU | 1500 | 9000 |

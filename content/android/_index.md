@@ -28,7 +28,7 @@ Throne does not appear in the Android share menu for text links. Copy the link a
 
 | Area | Throne desktop | Throne for Android |
 | --- | --- | --- |
-| How traffic reaches Throne | `Tun Mode` and `System Proxy` | `Settings` → `General` → `Service mode`: `VPN` (default), `Proxy only` or, on rooted devices, `Root`. See [VPN & Proxy Modes](@/android/modes.md). |
+| How traffic reaches Throne | `Tun mode` and `System proxy` | `Settings` → `General` → `Service mode`: `VPN` (default), `Proxy only` or, on rooted devices, `Root`. See [VPN & Proxy Modes](@/android/modes.md). |
 | Choosing apps | Routing rules by process name or path | Per-app proxy (`Apps VPN mode`) and routing rules by app |
 | Backups | `.thrbackup` files, also on WebDAV | The same, without OTP entries and custom icons. See [WebDAV backups](@/guides/backup.md#webdav). |
 | Default TUN MTU | 1500 | 9000 |

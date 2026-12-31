@@ -40,7 +40,7 @@ toc = true
 | Outbound (исходящее подключение) | Способ, которым трафик покидает Throne: через профиль (`proxy`), напрямую (`direct`) или никуда (`block`). | [Маршрутизация](@/guides/routing.ru.md#how-routing-works) |
 | Mixed port (смешанный порт) | Локальный порт, который принимает подключения как SOCKS5-, так и HTTP-прокси. | [Настройки входящих подключений](@/guides/proxy_modes.ru.md#inbound-settings) |
 | System proxy (системный прокси) | Режим `Системный прокси` (System proxy), который указывает смешанный порт в системных настройках прокси. | [Системный прокси](@/guides/proxy_modes.ru.md#system-proxy) |
-| Tun mode (режим Tun) | `Режим TUN` (Tun mode), который пропускает трафик всех приложений через виртуальный сетевой адаптер. | [Режим Tun](@/guides/tun_mode.ru.md) |
+| Tun mode (режим Tun) | `Режим Tun` (Tun mode), который пропускает трафик всех приложений через виртуальный сетевой адаптер. | [Режим Tun](@/guides/tun_mode.ru.md) |
 | Strict route (строгий маршрут) | Параметр режима Tun, который не дает трафику идти в обход туннеля. | [Защита от утечек DNS в Windows](@/advanced/windows_tun_mode.ru.md#strict-route) |
 | MTU | Максимальный размер пакета для адаптера Tun. | [Настройки режима Tun](@/guides/tun_mode.ru.md#settings) |
 

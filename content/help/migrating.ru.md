@@ -13,15 +13,15 @@ toc = true
 | Меню `Настройки` (Preferences) | Кнопку `Настройки` (Settings) на панели инструментов. |
 | `Настройки TUN-режима` (Tun Settings) → `Пропускать процессы` (Bypass Process Name) | Правила `processName:` в списке `Напрямую` (Direct) вашего профиля маршрутизации, например `processName:game.exe`. |
 | `Настройки TUN-режима` → `Режим белого списка` (Whitelist mode) | Профиль маршрутизации, в котором для `Outbound по умолчанию` (Default outbound) выбрано `Напрямую`, а программы или сайты указаны в списке `Прокси` (Proxy). |
-| `Настройки TUN-режима` → `Пропускать CIDR` (Bypass CIDR) | `Настройки режима TUN` → `Обход частных диапазонов` (Private Range Bypass) или правила `ip:` в списке `Напрямую`. |
+| `Настройки TUN-режима` → `Пропускать CIDR` (Bypass CIDR) | `Настройки режима Tun` → `Обход частных диапазонов` (Private Range Bypass) или правила `ip:` в списке `Напрямую`. |
 | `Пресет` (Preset) маршрутизации для вашей страны | `Маршруты` (Routing) → `Скачать профиль маршрутизации` (Download routing profile). |
 | `Outbound по-умолчанию` (Default Outbound) со значением `bypass` | `Outbound по умолчанию` со значением `Напрямую` в профиле маршрутизации. |
 | Темы вроде FlatGray, LightBlue и BlackSoft | `Основные настройки` (Basic Settings) → `Внешний вид` (Appearance) → `Тема` (Theme). |
 | `Скопировать ссылки для выбранных (Neko links)` (Copy links of selected (Neko Links)) | Стандартные ссылки для обмена. Throne не умеет читать ссылки `nekoray://` и `sn://`. |
-| `Перехват` (Hijack) или `Системный DNS` (System DNS) (Throne 1.3.2 и более ранние версии) | `Режим TUN` (Tun mode). |
+| `Перехват` (Hijack) или `Системный DNS` (System DNS) (Throne 1.3.2 и более ранние версии) | `Режим Tun` (Tun mode). |
 | NekoBox for Android | Throne для Android; см. [ниже](#from-nekobox-android). |
 
-Для маршрутизации по приложениям включите `Режим TUN` (Tun mode): трафик приложений, которые игнорируют системный прокси, никогда не доходит до Throne. См. [Маршрутизация](@/guides/routing.ru.md#simple-rules).
+Для маршрутизации по приложениям включите `Режим Tun` (Tun mode): трафик приложений, которые игнорируют системный прокси, никогда не доходит до Throne. См. [Маршрутизация](@/guides/routing.ru.md#simple-rules).
 
 ## Перенос данных {#moving-data}
 

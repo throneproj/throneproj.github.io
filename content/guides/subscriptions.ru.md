@@ -178,7 +178,7 @@ hwid=value,os=value,osVersion=value,model=value
 2. Включите `Настройки` → `Основные настройки` → `Общие` → `Обновления и загрузки` → `Отправлять собственные запросы Throne через прокси`.
 3. Обновите подписку.
 
-При включенном `Отключить mixed inbound` (Disable mixed inbound) для этого нужен `Режим TUN` (Tun mode); иначе обновление завершается ошибкой «Запрос через прокси, но смешанный входящий порт (Mixed inbound) отключен и режим Tun выключен.» (Request with proxy but the mixed inbound is disabled and Tun mode is off.)
+При включенном `Отключить mixed inbound` (Disable mixed inbound) для этого нужен `Режим Tun` (Tun mode); иначе обновление завершается ошибкой «Запрос через прокси, но смешанный входящий порт (Mixed inbound) отключен и режим Tun выключен.» (Request with proxy but the mixed inbound is disabled and Tun mode is off.)
 
 ### Ссылки «crypt» из Happ и v2RayTun {#problem-crypt}
 

@@ -16,7 +16,7 @@ toc = true
 | `配置档(分组和代理)`（Profiles (groups and proxies)） | 分组、订阅和配置档。 |
 | `路由配置档`（Routing profiles） | 路由配置档及其规则。 |
 | `设置`（Settings） | 所有设置，包括 DNS、Tun、WARP 和入站设置。 |
-| `OTP 条目`（OTP entries） | [OTP 管理器](@/advanced/vpn_profiles.zh.md#otp-manager)中的条目。 |
+| `一次性密码条目`（OTP entries） | [OTP 管理器](@/advanced/vpn_profiles.zh.md#otp-manager)中的条目。 |
 | `IP 列表和扫描`（IP lists and scans） | [IP 列表](@/guides/routing.zh.md#ip-lists)以及[查找解析器](@/advanced/dns_tunnels.zh.md#find-resolvers)的搜索。 |
 | `自定义图标`（Custom icons） | 自定义托盘图标。 |
 
@@ -99,7 +99,7 @@ Android 没有用于 WebDAV 的代理选项：在 VPN 模式下，这些请求�
 
 | 项目 | 在 Android 上 |
 | --- | --- |
-| `OTP 条目`、`自定义图标`，以及分组的 `Server Address` | 不会恢复。 |
+| `一次性密码条目`、`自定义图标`，以及分组的 `Server Address` | 不会恢复。 |
 | 两个应用都有的设置 | 采用备份中的值。例如，Tun MTU 会变为 1500（Android 默认值：9000）。 |
 | `允许来自局域网的连接`（Allow connections from the LAN） | 如果备份允许其他设备连接而你的手机原先不允许，会被关闭并显示警告。 |
 | 使用 Android 不支持的条件的路由规则 | 会被跳过并显示警告。 |

@@ -33,7 +33,7 @@ Throne — продолжение Nekoray, который больше не ра
 
 ## Можно ли управлять Throne из скрипта или со Stream Deck? {#scripts}
 
-Да. Включите `Настройки` (Settings) → `Настройки интеграции` (Integration Settings) → `Throne API` и используйте `thronectl`: например, `thronectl toggle` на клавише Stream Deck подключает и отключает Throne. Без API из любого приложения работают [глобальные горячие клавиши](@/reference/shortcuts.ru.md#global-hotkeys) `Запустить/остановить профиль` (Start/Stop Profile) и `Вкл./выкл. режим TUN` (Toggle Tun mode). См. [Throne API и thronectl](@/advanced/api.ru.md).
+Да. Включите `Настройки` (Settings) → `Настройки интеграции` (Integration Settings) → `Throne API` и используйте `thronectl`: например, `thronectl toggle` на клавише Stream Deck подключает и отключает Throne. Без API из любого приложения работают [глобальные горячие клавиши](@/reference/shortcuts.ru.md#global-hotkeys) `Запустить/остановить профиль` (Start/Stop Profile) и `Вкл./выкл. режим Tun` (Toggle Tun mode). См. [Throne API и thronectl](@/advanced/api.ru.md).
 
 ## Почему антивирус считает Throne опасным? {#antivirus}
 

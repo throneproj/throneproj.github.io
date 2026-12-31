@@ -153,7 +153,7 @@ if ($best) { thronectl connect $best.id }
 
 ### Подключение и отключение одной клавишей {#example-hotkey}
 
-Назначьте клавише Stream Deck, макропада или программы для горячих клавиш команду `thronectl toggle`. Такие программы часто не читают настройки вашей оболочки: задайте `THRONE_KEY_FILE` (и при необходимости `THRONE_ADDR`) как переменную окружения своей учетной записи или добавьте `--key-file`. В Throne также есть [глобальные горячие клавиши](@/reference/shortcuts.ru.md#global-hotkeys) `Запустить/остановить профиль` (Start/Stop Profile) и `Вкл./выкл. режим TUN` (Toggle Tun mode).
+Назначьте клавише Stream Deck, макропада или программы для горячих клавиш команду `thronectl toggle`. Такие программы часто не читают настройки вашей оболочки: задайте `THRONE_KEY_FILE` (и при необходимости `THRONE_ADDR`) как переменную окружения своей учетной записи или добавьте `--key-file`. В Throne также есть [глобальные горячие клавиши](@/reference/shortcuts.ru.md#global-hotkeys) `Запустить/остановить профиль` (Start/Stop Profile) и `Вкл./выкл. режим Tun` (Toggle Tun mode).
 
 ## Автодополнение в оболочке {#completion}
 
