@@ -113,6 +113,14 @@ Cloudflare 的注册服务器 `api.cloudflareclient.com` 在一些国家被封�
 
 从编辑器中搜索时，搜索使用编辑器中的设置，更改会在你点击 `确定` 时保存。从右键菜单中搜索时，更改会立即保存；请先关闭该配置档的编辑器。搜索本身不会被保存。
 
+## 经由另一个配置档握手 {#handshake-through}
+
+有些网络只封锁握手，也就是连接的开始阶段。`WireGuard` 或 `MASQUE` 配置档编辑器中的 `握手经由`（Proxy handshake through）会通过另一个配置档发送握手，而流量仍直接发往服务器。桌面版和 Android 版都有此选项，它也可用于 WARP 以外的 WireGuard 服务器。在桌面版上，勾选它并在旁边选择配置档；在 Android 上，点按它即可选择。
+
+- 另一个配置档必须能够传输 UDP。它不能是自动选择器，也不能经由本配置档运行。
+- 对于 `MASQUE`，此选项需要 HTTP/3。
+- 当本配置档经由另一个配置档连接时（例如在代理链中），此选项不起作用。
+
 ## Android 版 {#android}
 
 - 相关设置位于 `设置`（Settings）→ `路由`（Routing）→ `出口方式`（Exit through），其工作方式与桌面版相同，包括 `AmneziaWG`。在那里选择 `Cloudflare WARP` 会开启 WARP，选择 `所选配置`（Selected profile）会关闭 WARP。

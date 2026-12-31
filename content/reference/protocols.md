@@ -48,7 +48,7 @@ Create a profile with `Program` → `New profile` (`Ctrl+N`), or on Android with
 
 `AnyTLS`, `Hysteria`, `MASQUE`, `MASQUE IP`, `ShadowTLS`, `SSTP`, `TrustTunnel` and `TUIC` always use TLS, so their editors have no switch to turn it off.
 
-`Hysteria`, `TUIC` and `MASQUE` over HTTP/3 run over QUIC. Where QUIC is blocked, try the [QUIC opener](@/advanced/presets.md#quic-opener).
+`Hysteria`, `TUIC` and `MASQUE` over HTTP/3 run over QUIC. Where QUIC is blocked, try the [QUIC opener](@/advanced/presets.md#quic-opener). Where only the handshake of `WireGuard` or `MASQUE` is blocked, send it [through another profile](@/advanced/warp.md#handshake-through).
 
 ### Which engine runs a profile {#engines}
 

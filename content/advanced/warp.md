@@ -113,6 +113,14 @@ Each address gets exactly what the profile sends, with its keys, junk packets, Q
 
 From the editor, the search uses the settings in the editor, and the change is saved when you click `OK`. From the right-click menu, the change is saved at once; close the profile's editor first. The search itself is not saved.
 
+## Handshake through another profile {#handshake-through}
+
+Some networks block only the handshake, the start of a connection. `Proxy handshake through` in the editor of a `WireGuard` or `MASQUE` profile sends it through another profile, while the traffic goes straight to the server. Both apps have it, also for WireGuard servers other than WARP. On the desktop, tick it and choose the profile next to it; on Android, tap it.
+
+- The other profile must carry UDP. It cannot be an auto selector or run through this profile.
+- `MASQUE` needs HTTP/3 for it.
+- It has no effect while this profile connects through another one, as in a chain.
+
 ## Android {#android}
 
 - The settings are in `Settings` → `Routing` → `Exit through` and work as on the desktop, `AmneziaWG` included. There, `Cloudflare WARP` turns WARP on and `Selected profile` turns it off.

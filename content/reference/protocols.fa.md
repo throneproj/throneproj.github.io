@@ -48,7 +48,7 @@ toc = true
 
 `AnyTLS`، `Hysteria`، `MASQUE`، `MASQUE IP`، `ShadowTLS`، `SSTP`، `TrustTunnel` و `TUIC` همیشه از TLS استفاده می‌کنند؛ بنابراین ویرایشگر آن‌ها کلیدی برای خاموش کردن آن ندارد.
 
-`Hysteria`، `TUIC` و `MASQUE` (وقتی روی HTTP/3 است) بر بستر QUIC اجرا می‌شوند. جایی که QUIC مسدود است، [بازکنندهٔ QUIC](@/advanced/presets.fa.md#quic-opener) را امتحان کنید.
+`Hysteria`، `TUIC` و `MASQUE` (وقتی روی HTTP/3 است) بر بستر QUIC اجرا می‌شوند. جایی که QUIC مسدود است، [بازکنندهٔ QUIC](@/advanced/presets.fa.md#quic-opener) را امتحان کنید. جایی که فقط دست‌دهی (handshake) مربوط به `WireGuard` یا `MASQUE` مسدود است، آن را [از راه نمایهٔ دیگری](@/advanced/warp.fa.md#handshake-through) بفرستید.
 
 ### کدام موتور یک نمایه را اجرا می‌کند {#engines}
 

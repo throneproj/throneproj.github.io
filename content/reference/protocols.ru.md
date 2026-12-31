@@ -48,7 +48,7 @@ toc = true
 
 `AnyTLS`, `Hysteria`, `MASQUE`, `MASQUE IP`, `ShadowTLS`, `SSTP`, `TrustTunnel` и `TUIC` всегда используют TLS, поэтому в их редакторах нет переключателя, который его выключает.
 
-`Hysteria`, `TUIC` и `MASQUE` с HTTP/3 работают поверх QUIC. Там, где QUIC заблокирован, попробуйте [QUIC-приманку](@/advanced/presets.ru.md#quic-opener).
+`Hysteria`, `TUIC` и `MASQUE` с HTTP/3 работают поверх QUIC. Там, где QUIC заблокирован, попробуйте [QUIC-приманку](@/advanced/presets.ru.md#quic-opener). Там, где блокируется только рукопожатие `WireGuard` или `MASQUE`, отправляйте его [через другой профиль](@/advanced/warp.ru.md#handshake-through).
 
 ### Какой движок запускает профиль {#engines}
 

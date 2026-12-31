@@ -48,7 +48,7 @@ toc = true
 
 `AnyTLS`、`Hysteria`、`MASQUE`、`MASQUE IP`、`ShadowTLS`、`SSTP`、`TrustTunnel` 和 `TUIC` 始终使用 TLS，因此它们的编辑器中没有关闭 TLS 的开关。
 
-`Hysteria`、`TUIC` 以及基于 HTTP/3 的 `MASQUE` 都运行在 QUIC 之上。在 QUIC 被封锁的地方，请尝试 [QUIC 前导包](@/advanced/presets.zh.md#quic-opener)。
+`Hysteria`、`TUIC` 以及基于 HTTP/3 的 `MASQUE` 都运行在 QUIC 之上。在 QUIC 被封锁的地方，请尝试 [QUIC 前导包](@/advanced/presets.zh.md#quic-opener)。如果只有 `WireGuard` 或 `MASQUE` 的握手被封锁，请[经由另一个配置档](@/advanced/warp.zh.md#handshake-through)发送握手。
 
 ### 由哪个引擎运行配置档 {#engines}
 
