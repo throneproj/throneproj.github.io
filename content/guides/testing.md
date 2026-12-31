@@ -17,7 +17,7 @@ The URL test checks that a profile works and measures its latency. Throne reques
 
 `Test` → `Stop testing` (`Ctrl+.`) stops a running test.
 
-The `Test Result` column shows the latency (green up to 100 ms, yellow up to 300 ms, red above), `Unavailable` when the test failed (the log has a `test error` line with the reason), or `Connect OK` when an OpenVPN or OpenConnect profile connected but the test URL did not answer through it. `Unknown` means your device lost its network connection, or switched to another one, while that profile was being tested, so the result says nothing about the profile: it sorts with untested profiles, `Remove unavailable` and automatic clean-up leave it alone, and the next test replaces it.
+The `Test Result` column shows the latency (green up to 100 ms, yellow up to 300 ms, red above), `Unavailable` when the test failed (the log has a `test error` line with the reason), or `Connect OK` when an OpenVPN, OpenConnect, IKEv2 or SSTP profile connected but the test URL did not answer through it. `Stalls` means that the profile passed the test but froze while loading more data, because some networks freeze a connection after about 16 KB. `Unknown` means your device lost its network connection, or switched to another one, while that profile was being tested, so the result says nothing about the profile: it sorts with untested profiles, `Remove unavailable` and automatic clean-up leave it alone, and the next test replaces it.
 
 The settings are in `Settings` → `Basic Settings` → `Testing` → `Latency`.
 
@@ -26,6 +26,7 @@ The settings are in `Settings` → `Basic Settings` → `Testing` → `Latency`.
 | `Latency Test URL` | `http://cp.cloudflare.com/` | The address requested through each profile. |
 | `Timeout` (next to `Concurrency`) | `5000` ms | The time limit for each request. Too low a value fails profiles with multiplexing, whose first request takes longer. |
 | `Concurrency` | `10` | How many profiles are tested at the same time. |
+| `Detect stalling servers` | on | Loads 32 KB through each profile that passed the test, to find those that stall. The auto selector uses such a profile only when no better one works. |
 | `Direct Test URL` | empty | An address that works without a proxy on your network. The auto selector fetches it directly to tell a dead Internet connection from dead servers. Empty uses the network state of the operating system. |
 
 ## Exit IP test {#ip-test}
@@ -61,9 +62,19 @@ The `Test Result` column then shows a logo for each service with a green, amber 
 - One run checks at most 100 profiles. Above 20, Throne asks first, because each profile sends about 20 requests to the checked services.
 - The list of checks is downloaded at most once a day; see [Privacy](@/reference/privacy.md#network-requests).
 
+## Compound test {#compound-test}
+
+The compound test runs up to three tests in a row, each only on the profiles that passed the one before. Right-click profiles and choose `Test` → `Compound test`, or choose `Groups` → `Test` → `Compound test`. Tick the steps and click `Start`:
+
+1. `URL test`. With `Remove unavailable`, the profiles that fail it are deleted.
+2. `Service check`. A profile passes only if it reaches every service you choose.
+3. `Speed test`.
+
+The service check takes at most 100 profiles. After a URL test, these are the 100 fastest; without one, choose fewer profiles.
+
 ## Sort and filter {#sort-filter}
 
-Click a column header to sort by it, and click it again to reverse the order. Sorting by latency puts the fastest profiles first, then failed ones, then untested ones. The group stays sorted, also after tests, subscription updates and imports, until you right-click a column header and choose `Stop sorting`, or drag a row to another place.
+Click a column header to sort by it, and click it again to reverse the order. Sorting by latency puts the fastest profiles first, then those that stall, failed ones and untested ones. The group stays sorted, also after tests, subscription updates and imports, until you right-click a column header and choose `Stop sorting`, or drag a row to another place.
 
 Right-click the `Test Result` header to choose what the column shows (`Exit IP`, `Speed`) and what it sorts by (`Latency`, `Download speed`, `Upload speed`, `Exit IP`).
 
@@ -82,7 +93,7 @@ Right-click profiles and choose `Pin to top` to keep them above the other profil
 | Command | What it removes |
 | --- | --- |
 | `Remove duplicates` | Exact copies of an earlier profile, including the name. |
-| `Remove unavailable` | Profiles whose last test failed. Never the running profile. |
+| `Remove unavailable` | Profiles whose last test failed, but not those that stall. Never the running profile. |
 | `Remove invalid` | Profiles that the core rejects as invalid. |
 | `Remove insecure profiles` | Profiles without encryption, with TLS that does not check certificates, or with old Shadowsocks ciphers. |
 
@@ -137,7 +148,8 @@ Limits:
 
 Throne for Android has the same tests and the same auto selector. The differences:
 
-- **Menus.** On the Profiles screen, the `⋮` menu has `Test` (`URL test`, `IP & country test`, `Speed test`, `Stop testing`), `Remove` and `Sort`. For selected profiles, use `Test` in the selection menu; for one profile, its `⋮` button.
+- **Settings.** The test settings are in `Settings` → `Testing`.
+- **Menus.** On the Profiles screen, the `⋮` menu has `Test` (`URL test`, `Speed test`, `IP & country test`, `Service check`, `Compound test`, `Stop testing`), `Remove` and `Sort`. For selected profiles, use `Test` in the selection menu; for one profile, its `⋮` button.
 - **Test panel.** A panel shows the progress and results of a test, with actions such as `Sort by latency`, `Remove unavailable` and `Connect to fastest`.
 - **Live connection.** While connected, tap the statistics bar to test the connection. Touch and hold it for `Live graphs` and `Speed test current connection`. The bar also shows the exit country; `Settings` → `Testing` has `Look up exit country` and `Lookup service`.
 - **Auto selector.** Create it with `Add profile` → `Manual settings` → `Auto selector`. Tap its status line on the Profiles screen to open `Auto selector stats`.

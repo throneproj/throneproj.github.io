@@ -17,7 +17,7 @@ URL 测试会检查配置档是否可用，并测量其延迟。Throne 会通过
 
 `测试`（Test）→ `停止测试`（Stop testing，`Ctrl+.`）会停止正在进行的测试。
 
-`测试结果`（Test Result）列会显示延迟（100 毫秒以内为绿色，300 毫秒以内为黄色，更高为红色）；测试失败时显示 `不可用`（Unavailable）（日志中会有一行包含 `测试错误`（test error）及其原因）；OpenVPN 或 OpenConnect 配置档已连接、但测试 URL 没有通过它返回响应时，显示 `连接成功`（Connect OK）。`未知`（Unknown）表示测试该配置档期间你的设备断开了网络连接或切换到了另一个网络，因此结果无法说明配置档的状态：它与未测试的配置档排在一起，`移除不可用项`（Remove unavailable）和自动清理都不会移除它，下次测试会替换该结果。
+`测试结果`（Test Result）列会显示延迟（100 毫秒以内为绿色，300 毫秒以内为黄色，更高为红色）；测试失败时显示 `不可用`（Unavailable）（日志中会有一行包含 `测试错误`（test error）及其原因）；OpenVPN、OpenConnect、IKEv2 或 SSTP 配置档已连接、但测试 URL 没有通过它返回响应时，显示 `连接成功`（Connect OK）。`断流`（Stalls）表示配置档通过了测试，但在加载更多数据时卡住了，因为有些网络会在传输约 16 KB 后冻结连接。`未知`（Unknown）表示测试该配置档期间你的设备断开了网络连接或切换到了另一个网络，因此结果无法说明配置档的状态：它与未测试的配置档排在一起，`移除不可用项`（Remove unavailable）和自动清理都不会移除它，下次测试会替换该结果。
 
 这些设置位于 `设置`（Settings）→ `基本设置`（Basic Settings）→ `测试`（Testing）→ `延迟`（Latency）。
 
@@ -26,6 +26,7 @@ URL 测试会检查配置档是否可用，并测量其延迟。Throne 会通过
 | `延迟测试 URL`（Latency Test URL） | `http://cp.cloudflare.com/` | 通过每个配置档请求的地址。 |
 | `超时`（Timeout，位于 `并发数` 旁边） | `5000` 毫秒 | 每次请求的时间限制。设置得太低时，启用多路复用的配置档因首次请求需要更多时间而会被判为失败。 |
 | `并发数`（Concurrency） | `10` | 同时测试的配置档数量。 |
+| `检测断流的服务器`（Detect stalling servers） | 开启 | 通过每个测试成功的配置档加载 32 KB 数据，以找出会断流的配置档。自动选择器只在没有更好的配置档可用时才使用这类配置档。 |
 | `直连测试 URL`（Direct Test URL） | 空 | 在你的网络中无需代理即可访问的地址。自动选择器直接获取它，以分辨是互联网连接断开还是服务器失效。留空表示使用操作系统的网络状态。 |
 
 ## 出口 IP 测试 {#ip-test}
@@ -61,9 +62,19 @@ Throne 会逐个测试配置档。如果包含了 `速度`（Speed），`测试�
 - 每次运行最多检查 100 个配置档。超过 20 个时，Throne 会先询问，因为每个配置档会向被检查的服务发送大约 20 个请求。
 - 检查项列表每天最多下载一次；参见[隐私与网络请求](@/reference/privacy.zh.md#network-requests)。
 
+## 组合测试 {#compound-test}
+
+组合测试最多依次运行三项测试，每一项只测试通过了上一项的配置档。右键点击配置档并选择 `测试`（Test）→ `组合测试`（Compound test），或者选择 `分组`（Groups）→ `测试`（Test）→ `组合测试`（Compound test）。勾选需要的步骤，然后点击 `开始`（Start）：
+
+1. `URL 测试`（URL test）。勾选 `移除不可用项`（Remove unavailable）后，测试失败的配置档会被删除。
+2. `服务检查`（Service check）。配置档必须能访问你选择的每一个服务才算通过。
+3. `速度测试`（Speed test）。
+
+服务检查最多检查 100 个配置档。勾选了 URL 测试时，检查的是其中最快的 100 个；没有勾选时，请选择更少的配置档。
+
 ## 排序与筛选 {#sort-filter}
 
-点击列标题即可按该列排序，再次点击会反转顺序。按延迟排序时，最快的配置档排在最前，随后是测试失败的配置档，未测试的配置档排在最后。分组会一直保持排序，测试、订阅更新和导入之后也是如此，直到你右键点击某个列标题并选择 `停止排序`（Stop sorting），或者把某一行拖到别处。
+点击列标题即可按该列排序，再次点击会反转顺序。按延迟排序时，最快的配置档排在最前，随后依次是断流的、测试失败的和未测试的配置档。分组会一直保持排序，测试、订阅更新和导入之后也是如此，直到你右键点击某个列标题并选择 `停止排序`（Stop sorting），或者把某一行拖到别处。
 
 右键点击 `测试结果`（Test Result）列标题，可以选择该列显示的内容（`出口 IP`、`速度`）以及排序依据（`延迟`（Latency）、`下载速度(↓)`（Download speed）、`上传速度(↑)`（Upload speed）、`出口 IP`（Exit IP））。
 
@@ -82,7 +93,7 @@ Throne 会逐个测试配置档。如果包含了 `速度`（Speed），`测试�
 | 命令 | 移除的内容 |
 | --- | --- |
 | `移除重复项`（Remove duplicates） | 与之前某个配置档完全相同（包括名称）的配置档。 |
-| `移除不可用项`（Remove unavailable） | 上次测试失败的配置档。它从不移除正在运行的配置档。 |
+| `移除不可用项`（Remove unavailable） | 上次测试失败的配置档，但不包括断流的配置档。它从不移除正在运行的配置档。 |
 | `移除无效项`（Remove invalid） | 被核心判定为无效而拒绝的配置档。 |
 | `移除不安全配置档`（Remove insecure profiles） | 未加密、TLS 不校验证书，或者使用旧的 Shadowsocks 加密方式的配置档。 |
 
@@ -137,7 +148,8 @@ Throne 会逐个测试配置档。如果包含了 `速度`（Speed），`测试�
 
 Throne for Android 提供相同的测试和相同的自动选择器。不同之处：
 
-- **菜单。** 在 `配置`（Profiles）界面上，`⋮` 菜单提供 `测试`（Test）（`URL 测试`（URL test）、`IP 与国家测试`（IP & country test）、`速度测试`（Speed test）、`停止测试`（Stop testing））、`删除`（Remove）和 `排序`（Sort）。对于选中的配置档，请使用选择菜单中的 `测试`（Test）；对于单个配置档，请使用它的 `⋮` 按钮。
+- **设置。** 测试设置位于 `设置`（Settings）→ `测试`（Testing）。
+- **菜单。** 在 `配置`（Profiles）界面上，`⋮` 菜单提供 `测试`（Test）（`URL 测试`（URL test）、`速度测试`（Speed test）、`IP 与国家测试`（IP & country test）、`服务检查`（Service check）、`组合测试`（Compound test）、`停止测试`（Stop testing））、`删除`（Remove）和 `排序`（Sort）。对于选中的配置档，请使用选择菜单中的 `测试`（Test）；对于单个配置档，请使用它的 `⋮` 按钮。
 - **测试面板。** 面板会显示测试的进度和结果，并提供一些操作，例如 `按延迟排序`（Sort by latency）、`删除不可用`（Remove unavailable）和 `连接最快的`（Connect to fastest）。
 - **当前连接。** 连接后，点按统计栏即可测试连接。长按统计栏可打开 `实时图表`（Live graphs）和 `测试当前连接的速度`（Speed test current connection）。统计栏还会显示出口国家；`设置`（Settings）→ `测试`（Testing）中有 `Look up exit country` 和 `Lookup service`。
 - **自动选择器。** 通过 `添加服务器配置`（Add profile）→ `手动输入`（Manual settings）→ `自动选择`（Auto selector）创建。在 `配置`（Profiles）界面上点击它的状态行，即可打开 `自动选择统计`（Auto selector stats）。
