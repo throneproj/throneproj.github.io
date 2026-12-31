@@ -166,7 +166,7 @@ suffix:example.org
 
 ## IP-списки {#ip-lists}
 
-IP-список — это список адресов, которые могут использовать профили: [`Адрес сервера`](@/guides/subscriptions.ru.md#server-address) (Server Address) группы или профиля может взять первый адрес списка, а профиль [DNS-туннеля](@/advanced/dns_tunnels.ru.md#resolvers) — взять из списка свои резолверы. Правила маршрутизации их не используют. Чтобы управлять ими, откройте `Настройки сети` (Network Settings) → `Маршрутизация` (Routing) → `Списки IP` (IP Lists) → `Управление списками IP` (Manage IP lists).
+IP-список — это список адресов, которые могут использовать профили: [`Адрес сервера`](@/guides/subscriptions.ru.md#server-address) (Server Address) профиля может взять первый адрес списка, а профиль [DNS-туннеля](@/advanced/dns_tunnels.ru.md#resolvers) — взять из списка свои резолверы. Правила маршрутизации их не используют. Чтобы управлять ими, откройте `Настройки сети` (Network Settings) → `Маршрутизация` (Routing) → `Списки IP` (IP Lists) → `Управление списками IP` (Manage IP lists).
 
 В Throne сразу есть списки `Cloudflare WARP (WireGuard)`, `Cloudflare WARP (MASQUE)`, `Iran DNS resolvers` и `Russia DNS resolvers`. `Импорт` (Import) → `Добавить списки по умолчанию` (Add default lists) восстанавливает их.
 

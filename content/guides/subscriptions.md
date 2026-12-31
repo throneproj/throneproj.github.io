@@ -83,7 +83,7 @@ Right-click a group's tab and choose `Edit group`, or choose `Groups` → `Edit 
 | `Auto clear unavailable profiles` | Deletes the profiles that fail a URL test of the group, without asking. |
 | `Skip automatic update` | Leaves the group out of automatic updates. |
 | `Use the subscription's routing profile` | Uses the routing profile that the provider sends with the subscription. See [From the subscription](@/guides/routing.md#subscription-routing). |
-| `Advanced` | The [update interval](#auto-update), [cleanup after each update](#after-update), [filters](#filter-profiles), [User-Agent and HWID](#user-agent-and-hwid), [TLS and HTTP version](#problem-web-page) and [server address](#server-address). |
+| `Advanced` | The [update interval](#auto-update), [cleanup after each update](#after-update), [filters](#filter-profiles), [User-Agent and HWID](#user-agent-and-hwid) and [TLS and HTTP version](#problem-web-page). |
 
 `Copy profile share links` copies the links of all profiles in the group.
 
@@ -146,13 +146,12 @@ Use a `Front Proxy` when your device cannot reach the group's servers directly, 
 
 ## Server address {#server-address}
 
-A group can make all its profiles connect to another address, for example a CDN address that works on your network. Open the group options → `Advanced` → `Server Address` and choose:
+A profile can connect to an address other than its own, for example a CDN address that works on your network. Open the profile's editor → `Advanced Settings` → `Server Address` and choose:
 
-- `Profiles' own addresses`: no change (default).
-- `Fixed address`: a host name or IP address, without a port.
-- `IP list`: the first address of an [IP list](@/guides/routing.md#ip-lists).
+- `Own address`: no change (default).
+- `IP list`: the first address of an [IP list](@/guides/routing.md#ip-lists), with the port stored there, if any.
 
-The profiles keep their ports and still send their original domain as the TLS server name (SNI) and `Host`. The `Address` column shows the address that each profile really uses. A profile can override its group in its editor: `Advanced Settings` → `Server Address`.
+The profile still sends its original domain as the TLS server name (SNI) and `Host`. The `Address` column shows the address that it really uses. Subscription updates keep the choice, but new profiles start with `Own address`.
 
 ## Problems {#problems}
 
@@ -194,7 +193,7 @@ Throne for Android has the same groups, options and updates. Open `Groups` from 
 
 - **Filter.** The group editor's `Filter` has the same [options](#filter-profiles). `Keep only matching` is called `Only names matching` here, and `Remove matching` is `Remove names matching`.
 - **Info card.** Turn off `Subscription info card` in the group editor to hide the [provider information](#provider-info) of that group.
-- **Server address.** Groups have none. A profile has its own in its editor: `Server address` → `Own address` or `IP list`.
+- **Server address.** It is at the end of the profile editor: `Server address` → `Source`.
 - **Files.** `URL` also accepts a `content://` address, so a subscription can come from a file that another app provides.
 - **Settings for all groups** are in `Settings` → `Subscriptions`. An empty `User agent` sends `Throne/Android/` and the version.
 - **`Proxy only` mode** sends updates through the running profile, or directly while no profile runs.

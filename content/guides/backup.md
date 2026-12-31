@@ -99,7 +99,7 @@ A desktop backup changes a few things when you restore it on Android:
 
 | Item | On Android |
 | --- | --- |
-| `OTP entries`, `Custom icons`, and the `Server Address` of groups | Not restored. |
+| `OTP entries` and `Custom icons` | Not restored. |
 | Settings that both apps have | Take the backup's values. For example, the Tun MTU becomes 1500 (Android default: 9000). |
 | `Allow connections from the LAN` | Turned off, with a warning, if the backup allows other devices to connect but your phone did not. |
 | Routing rules with conditions that Android does not support | Skipped, with a warning. |

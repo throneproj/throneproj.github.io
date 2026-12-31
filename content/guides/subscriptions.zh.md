@@ -83,7 +83,7 @@ Throne 从响应头 `Subscription-UserInfo`、`Profile-Title`、`Profile-Web-Pag
 | `自动清除不可用配置档`（Auto clear unavailable profiles） | 不经询问直接删除在该分组 URL 测试中失败的配置档。 |
 | `跳过自动更新`（Skip automatic update） | 让该分组不参与自动更新。 |
 | `使用订阅提供的路由配置档`（Use the subscription's routing profile） | 使用服务商随订阅发送的路由配置档。参见[来自订阅](@/guides/routing.zh.md#subscription-routing)。 |
-| `高级`（Advanced） | [更新间隔](#auto-update)、[每次更新之后的清理](#after-update)、[过滤](#filter-profiles)、[User-Agent 与 HWID](#user-agent-and-hwid)、[TLS 与 HTTP 版本](#problem-web-page)和[服务器地址](#server-address)。 |
+| `高级`（Advanced） | [更新间隔](#auto-update)、[每次更新之后的清理](#after-update)、[过滤](#filter-profiles)、[User-Agent 与 HWID](#user-agent-and-hwid)以及 [TLS 与 HTTP 版本](#problem-web-page)。 |
 
 `复制配置档分享链接`（Copy profile share links）会复制分组中所有配置档的链接。
 
@@ -146,13 +146,12 @@ hwid=value,os=value,osVersion=value,model=value
 
 ## 服务器地址 {#server-address}
 
-分组可以让其所有配置档连接到另一个地址，例如在你的网络中可用的 CDN 地址。打开分组选项 → `高级`（Advanced）→ `Server Address`，然后选择：
+配置档可以不连接自己的地址，而连接到另一个地址，例如在你的网络中可用的 CDN 地址。打开配置档的编辑器 → `高级设置`（Advanced Settings）→ `服务器地址`（Server Address），然后选择：
 
-- `Profiles' own addresses`：不做更改（默认）。
-- `Fixed address`：一个主机名或 IP 地址，不带端口。
-- `IP list`：某个 [IP 列表](@/guides/routing.zh.md#ip-lists)的第一个地址。
+- `自己的地址`（Own address）：不做更改（默认）。
+- `IP 列表`（IP list）：某个 [IP 列表](@/guides/routing.zh.md#ip-lists)的第一个地址；如果其中写有端口，也会使用该端口。
 
-配置档保留各自的端口，并仍会把原来的域名作为 TLS 服务器名称（SNI）和 `Host` 发送。`地址`（Address）列显示每个配置档实际使用的地址。配置档可以在其编辑器中覆盖分组的设置：`高级设置`（Advanced Settings）→ `Server Address`。
+配置档仍会把原来的域名作为 TLS 服务器名称（SNI）和 `Host` 发送。`地址`（Address）列显示配置档实际使用的地址。订阅更新会保留这个选择，但新的配置档一开始使用 `自己的地址`。
 
 ## 问题排查 {#problems}
 
@@ -194,7 +193,7 @@ Throne for Android 具有相同的分组、选项和更新。从侧边菜单打�
 
 - **过滤。** 分组编辑器中的 `过滤`（Filter）有相同的[选项](#filter-profiles)。`仅保留匹配项`（Keep only matching）在这里叫作 `仅保留名称匹配项`（Only names matching），`移除匹配项`（Remove matching）叫作 `移除名称匹配项`（Remove names matching）。
 - **信息卡片。** 在分组编辑器中关闭 `订阅信息卡片`（Subscription info card），即可隐藏该分组的[服务商信息](#provider-info)。
-- **服务器地址。** 分组没有此设置。每个配置档在自己的编辑器中设置：`服务器地址`（Server address）→ `自身地址`（Own address）或 `IP 列表`（IP list）。
+- **服务器地址。** 此设置位于配置档编辑器的末尾：`服务器地址`（Server address）→ `来源`（Source）。
 - **文件。** `URL` 也接受 `content://` 地址，因此订阅可以来自另一个应用提供的文件。
 - **所有分组的设置**位于 `设置`（Settings）→ `订阅`（Subscriptions）。如果 `UserAgent`（User agent）为空，应用会发送 `Throne/Android/` 加上版本号。
 - **`仅代理`（Proxy only）模式**会通过正在运行的配置档发送更新；没有配置档在运行时则直接发出。

@@ -166,7 +166,7 @@ suffix:example.org
 
 ## IP 列表 {#ip-lists}
 
-IP 列表是配置档可以使用的地址列表：分组或配置档的 [`服务器地址`](@/guides/subscriptions.zh.md#server-address)（Server Address）可以使用某个列表的第一个地址，[DNS 隧道](@/advanced/dns_tunnels.zh.md#resolvers)配置档可以从某个列表中获取它的解析器。路由规则不使用它们。要管理它们，请打开 `网络设置`（Network Settings）→ `路由`（Routing）→ `IP 列表`（IP Lists）→ `管理 IP 列表`（Manage IP lists）。
+IP 列表是配置档可以使用的地址列表：配置档的 [`服务器地址`](@/guides/subscriptions.zh.md#server-address)（Server Address）可以使用某个列表的第一个地址，[DNS 隧道](@/advanced/dns_tunnels.zh.md#resolvers)配置档可以从某个列表中获取它的解析器。路由规则不使用它们。要管理它们，请打开 `网络设置`（Network Settings）→ `路由`（Routing）→ `IP 列表`（IP Lists）→ `管理 IP 列表`（Manage IP lists）。
 
 Throne 自带 `Cloudflare WARP (WireGuard)`、`Cloudflare WARP (MASQUE)`、`Iran DNS resolvers` 和 `Russia DNS resolvers`。`导入`（Import）→ `添加默认列表`（Add default lists）可以恢复它们。
 

@@ -109,7 +109,7 @@ Cloudflare 的注册服务器 `api.cloudflareclient.com` 在一些国家被封�
 
 - 普通 WireGuard 被封锁，但附带垃圾数据包时能够通过：它会勾选 `启用 Amnezia`，并把 `Jc` 设为 4、`Jmin` 设为 40、`Jmax` 设为 70。
 - 基于 HTTP/3 的 MASQUE 被封锁，但 HTTP/2 能够通过：它会开启 HTTP/2 回退。
-- 配置档通过自身或其分组的 `服务器地址`（Server Address）连接到另一个地址：它会切换回 `自己的地址`（Own address）。
+- 配置档从某个 IP 列表获取地址（参见[服务器地址](@/guides/subscriptions.zh.md#server-address)）：它的 `服务器地址`（Server Address）会切换回 `自己的地址`（Own address）。
 
 从编辑器中搜索时，搜索使用编辑器中的设置，更改会在你点击 `确定` 时保存。从右键菜单中搜索时，更改会立即保存；请先关闭该配置档的编辑器。搜索本身不会被保存。
 

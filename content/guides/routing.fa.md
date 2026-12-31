@@ -166,7 +166,7 @@ suffix:example.org
 
 ## فهرست‌های IP {#ip-lists}
 
-فهرست IP فهرستی از نشانی‌هاست که نمایه‌ها می‌توانند به کار ببرند: [`Server Address`](@/guides/subscriptions.fa.md#server-address) یک گروه یا یک نمایه می‌تواند نخستین نشانی یک فهرست را بگیرد، و یک نمایهٔ [تونل DNS](@/advanced/dns_tunnels.fa.md#resolvers) می‌تواند ریزالورهایش را از یک فهرست بگیرد. قوانین مسیریابی از آن‌ها استفاده نمی‌کنند. برای مدیریت آن‌ها، `تنظیمات شبکه` (Network Settings) ← `مسیریابی` (Routing) ← `فهرست‌های IP` (IP Lists) ← `مدیریت فهرست‌های IP` (Manage IP lists) را باز کنید.
+فهرست IP فهرستی از نشانی‌هاست که نمایه‌ها می‌توانند به کار ببرند: [`Server Address`](@/guides/subscriptions.fa.md#server-address) یک نمایه می‌تواند نخستین نشانی یک فهرست را بگیرد، و یک نمایهٔ [تونل DNS](@/advanced/dns_tunnels.fa.md#resolvers) می‌تواند ریزالورهایش را از یک فهرست بگیرد. قوانین مسیریابی از آن‌ها استفاده نمی‌کنند. برای مدیریت آن‌ها، `تنظیمات شبکه` (Network Settings) ← `مسیریابی` (Routing) ← `فهرست‌های IP` (IP Lists) ← `مدیریت فهرست‌های IP` (Manage IP lists) را باز کنید.
 
 Throne با `Cloudflare WARP (WireGuard)`، `Cloudflare WARP (MASQUE)`، `Iran DNS resolvers` و `Russia DNS resolvers` همراه است. `وارد کردن` (Import) ← `افزودن فهرست‌های پیش‌فرض` (Add default lists) آن‌ها را برمی‌گرداند.
 

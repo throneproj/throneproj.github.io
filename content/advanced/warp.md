@@ -109,7 +109,7 @@ Each address gets exactly what the profile sends, with its keys, junk packets, Q
 
 - Plain WireGuard is blocked but gets through with junk packets: it ticks `Enable Amnezia` with `Jc` 4, `Jmin` 40 and `Jmax` 70.
 - MASQUE over HTTP/3 is blocked but HTTP/2 gets through: it turns on the fallback to HTTP/2.
-- The profile connects to another address through its `Server Address` or its group's: it switches back to `Own address`.
+- The profile takes its address from an IP list (see [Server address](@/guides/subscriptions.md#server-address)): its `Server Address` switches back to `Own address`.
 
 From the editor, the search uses the settings in the editor, and the change is saved when you click `OK`. From the right-click menu, the change is saved at once; close the profile's editor first. The search itself is not saved.
 

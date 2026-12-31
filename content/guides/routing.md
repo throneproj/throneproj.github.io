@@ -166,7 +166,7 @@ Rule-sets are downloaded when a profile starts, through the proxy even if `Defau
 
 ## IP lists {#ip-lists}
 
-An IP list is a list of addresses that profiles can use: a group's or a profile's [`Server Address`](@/guides/subscriptions.md#server-address) can take the first address of a list, and a [DNS tunnel](@/advanced/dns_tunnels.md#resolvers) profile can take its resolvers from one. Routing rules do not use them. To manage them, open `Network Settings` → `Routing` → `IP Lists` → `Manage IP lists`.
+An IP list is a list of addresses that profiles can use: a profile's [`Server Address`](@/guides/subscriptions.md#server-address) can take the first address of a list, and a [DNS tunnel](@/advanced/dns_tunnels.md#resolvers) profile can take its resolvers from one. Routing rules do not use them. To manage them, open `Network Settings` → `Routing` → `IP Lists` → `Manage IP lists`.
 
 Throne comes with `Cloudflare WARP (WireGuard)`, `Cloudflare WARP (MASQUE)`, `Iran DNS resolvers` and `Russia DNS resolvers`. `Import` → `Add default lists` restores them.
 
