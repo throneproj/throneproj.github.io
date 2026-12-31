@@ -21,9 +21,9 @@
       url: /guides/
     - title: Subscriptions & Groups
       url: /guides/subscriptions/
-    - title: System Proxy, TUN & LAN
+    - title: System Proxy, Tun & LAN
       url: /guides/proxy_modes/
-    - title: TUN Mode
+    - title: Tun Mode
       url: /guides/tun_mode/
     - title: Routing
       url: /guides/routing/

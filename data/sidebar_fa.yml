@@ -15,9 +15,9 @@
       url: /guides/
     - title: "اشتراک‌ها و گروه‌ها"
       url: /guides/subscriptions/
-    - title: "پروکسی سیستمی، TUN و اشتراک‌گذاری در شبکهٔ محلی"
+    - title: "پروکسی سیستمی، Tun و اشتراک‌گذاری در شبکهٔ محلی"
       url: /guides/proxy_modes/
-    - title: "حالت TUN"
+    - title: "حالت Tun"
       url: /guides/tun_mode/
     - title: "مسیریابی"
       url: /guides/routing/

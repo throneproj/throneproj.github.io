@@ -15,9 +15,9 @@
       url: /guides/
     - title: "订阅与分组"
       url: /guides/subscriptions/
-    - title: "系统代理、TUN 与局域网共享"
+    - title: "系统代理、Tun 与局域网共享"
       url: /guides/proxy_modes/
-    - title: "TUN 模式"
+    - title: "Tun 模式"
       url: /guides/tun_mode/
     - title: "路由"
       url: /guides/routing/

@@ -15,9 +15,9 @@
       url: /guides/
     - title: "Подписки и группы"
       url: /guides/subscriptions/
-    - title: "Системный прокси, TUN и доступ из локальной сети"
+    - title: "Системный прокси, Tun и доступ из локальной сети"
       url: /guides/proxy_modes/
-    - title: "Режим TUN"
+    - title: "Режим Tun"
       url: /guides/tun_mode/
     - title: "Маршрутизация"
       url: /guides/routing/
