@@ -91,6 +91,8 @@ org.telegram.messenger
 
 Without the `true` or `false` line, an import keeps the current mode and replaces only the selection. If a line is not a package name, Throne refuses the whole list.
 
+An app that the list keeps out of the VPN can still reach Throne in two ways. `Keep excluded apps out`, on by default, blocks apps that enter the VPN by themselves. `Protect port 2080` sets a password for the [local proxy](#inbound-settings), which any app can use otherwise.
+
 To send an app to a specific outbound, use a routing rule with the `Apps` condition instead. See [Routing on Android](@/guides/routing.md#android). Such a rule only sees apps that use the VPN: if per-app proxy keeps an app out, its rule never matches. In the app list of a routing rule, ⋮ → `Copy to Apps VPN mode` adds these apps to per-app proxy and explains its choices before it changes anything.
 
 ## LAN sharing {#lan-sharing}

@@ -91,6 +91,8 @@ org.telegram.messenger
 
 如果没有 `true` 或 `false` 这一行，导入时会保留当前模式，只替换所选应用。只要有一行不是包名，Throne 就会拒绝整个列表。
 
+被列表排除在 VPN 之外的应用，仍可能通过两种途径使用 Throne。`不让被排除的应用进入`（Keep excluded apps out）默认开启，会阻止自行进入 VPN 的应用。`保护端口 2080`（Protect port 2080）会为[本地代理](#inbound-settings)设置密码；没有密码时，任何应用都能使用它。
+
 要把某个应用发送到特定出站，请改用带有 `应用`（Apps）条件的路由规则。参见 [Android 上的路由](@/guides/routing.zh.md#android)。这样的规则只能看到使用 VPN 的应用：如果分应用代理让某个应用不走 VPN，它的规则就永远不会匹配。在路由规则的应用列表中，⋮ → `复制到分应用代理`（Copy to Apps VPN mode）会把这些应用添加到分应用代理，并在更改任何内容之前先说明各个选项。
 
 ## 局域网共享 {#lan-sharing}
