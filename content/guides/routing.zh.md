@@ -162,7 +162,7 @@ suffix:example.org
 - **内置名称**：2000 多个。以 `geosite-` 开头的名称包含域名，例如 `geosite-youtube` 或 `geosite-category-ads-all`。以 `geoip-` 开头的名称包含 IP 范围，例如 `geoip-ir` 或 `geoip-telegram`。编辑器会在你输入时提示名称。
 - **你自己的文件**：任何 sing-box 规则集（二进制或源格式）的 URL。文件名必须包含 `.srs` 或以 `.json` 结尾。
 
-规则集会在配置档启动时通过代理下载，即使 `默认出站`（Default outbound）设为 `直连`（Direct）也是如此。`路由`（Routing）→ `更新规则集`（Update rule-sets）会下载最新副本。如果 GitHub 在你的网络中被封锁或速度很慢，请更改 `网络设置`（Network Settings）→ `路由`（Routing）→ `更新`（Updates）→ `远程规则集镜像`（Remote Rule-set Mirror）。该镜像同样适用于[屏蔽广告](#adblock)的广告列表和存放在 GitHub 上的路由配置档。
+Throne 会在配置档首次需要某个规则集时下载它；如果下载失败，配置档就不会启动。配置档运行期间，它的规则集每天刷新一次。下载都通过代理进行，即使 `默认出站`（Default outbound）设为 `直连`（Direct）也是如此。[现成的路由配置档](#download-profiles)所用的规则集随应用附带，因此这些配置档在首次下载之前也能使用。`路由`（Routing）→ `更新规则集`（Update rule-sets）会下载最新副本。如果 GitHub 在你的网络中被封锁或速度很慢，请更改 `网络设置`（Network Settings）→ `路由`（Routing）→ `更新`（Updates）→ `远程规则集镜像`（Remote Rule-set Mirror）。该镜像同样适用于[屏蔽广告](#adblock)的广告列表和存放在 GitHub 上的路由配置档。
 
 ## IP 列表 {#ip-lists}
 

@@ -162,7 +162,7 @@ A rule-set is a list of domains or IP ranges in a separate file. Use it as `rule
 - **Built-in names**: more than 2,000. Names starting with `geosite-` hold domains, such as `geosite-youtube` or `geosite-category-ads-all`. Names starting with `geoip-` hold IP ranges, such as `geoip-ir` or `geoip-telegram`. The editor suggests names as you type.
 - **Your own files**: the URL of any sing-box rule-set, binary or source. The file name must contain `.srs` or end in `.json`.
 
-Rule-sets are downloaded when a profile starts, through the proxy even if `Default outbound` is `Direct`. `Routing` → `Update rule-sets` downloads fresh copies. If GitHub is blocked or slow on your network, change `Network Settings` → `Routing` → `Updates` → `Remote Rule-set Mirror`. The mirror also applies to the ad list of [Block ads](#adblock) and to routing profiles hosted on GitHub.
+Throne downloads a rule-set when a profile first needs it, and the profile does not start if that fails. While a profile runs, its rule-sets are refreshed daily. Downloads go through the proxy even if `Default outbound` is `Direct`. The rule-sets of the ready-made [routing profiles](#download-profiles) come with the app, so these profiles work before the first download. `Routing` → `Update rule-sets` downloads fresh copies. If GitHub is blocked or slow on your network, change `Network Settings` → `Routing` → `Updates` → `Remote Rule-set Mirror`. The mirror also applies to the ad list of [Block ads](#adblock) and to routing profiles hosted on GitHub.
 
 ## IP lists {#ip-lists}
 
