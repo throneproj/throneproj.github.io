@@ -25,13 +25,18 @@ Create a profile with `Program` → `New profile` (`Ctrl+N`), or on Android with
 | `TrustTunnel` | `Client Random Key` takes the hex key of the server's `client_random_auth_key` rule, instead of `Client Random`. |
 | `AnyTLS` | |
 | `Mieru` | |
-| `Snell` | Snell version 4 or 6. |
+| `Snell` | Snell version 4, 5 or 6. |
+| `Sudoku` | Sudoku version 2. |
 | `ShadowTLS` | |
 | `WireGuard` | For AmneziaWG, tick `Enable Amnezia` (Android: `Enable AmneziaWG`). `Amnezia Options` → `Generate QUIC signature` makes the handshake look like HTTP/3 to a domain you choose. Can create a Cloudflare WARP account, see [WARP](@/advanced/warp.md#generate). |
 | `MASQUE` | HTTP/3 or HTTP/2. Can create a Cloudflare WARP identity. |
+| `MASQUE IP` | For MASQUE servers other than Cloudflare WARP that carry IP traffic (CONNECT-IP). |
 | `OpenVPN` | Imports `.ovpn` files. See [OpenVPN](@/advanced/vpn_profiles.md#openvpn). |
 | `OpenConnect` | AnyConnect, GlobalProtect, Fortinet, F5, Pulse and Juniper (`nc`) servers. See [OpenConnect](@/advanced/vpn_profiles.md#openconnect). |
+| `IKEv2` | IPsec servers. Signs in with a pre-shared key, a password or a certificate. See [IKEv2](@/advanced/vpn_profiles.md#ikev2). |
+| `SSTP` | VPN over HTTPS, see [SSTP](@/advanced/vpn_profiles.md#sstp). |
 | `Tailscale` | Joins your Tailscale network and can use an exit node, see [Tailscale](@/advanced/vpn_profiles.md#tailscale). |
+| `NetBird` | Joins your NetBird network and can use an exit node, see [NetBird](@/advanced/vpn_profiles.md#netbird). |
 | `SSH` | |
 | `DNSTT / VayDNS` | DNS tunnel to a dnstt or VayDNS server, see [DNSTT and VayDNS](@/advanced/dns_tunnels.md#dnstt). |
 | `MasterDNS` | DNS tunnel to a MasterDnsVPN or StormDNS server, see [MasterDNS](@/advanced/dns_tunnels.md#masterdns). |
@@ -41,7 +46,7 @@ Create a profile with `Program` → `New profile` (`Ctrl+N`), or on Android with
 | `Extra Core` | Desktop only. Runs an external program you choose and connects to its local SOCKS port, see [Extra Core](@/advanced/chains.md#extra-core). |
 | `Proxy Chain` | Sends traffic through several profiles in a row. On Android: `Proxy chain`. See [Chains](@/advanced/chains.md#chains). |
 
-`AnyTLS`, `Hysteria`, `MASQUE`, `ShadowTLS`, `TrustTunnel` and `TUIC` always use TLS, so their editors have no switch to turn it off.
+`AnyTLS`, `Hysteria`, `MASQUE`, `MASQUE IP`, `ShadowTLS`, `SSTP`, `TrustTunnel` and `TUIC` always use TLS, so their editors have no switch to turn it off.
 
 `Hysteria`, `TUIC` and `MASQUE` over HTTP/3 run over QUIC. Where QUIC is blocked, try the [QUIC opener](@/advanced/presets.md#quic-opener).
 
@@ -71,7 +76,7 @@ Both apps read these formats in pasted text, files, QR codes and subscription re
 
 | Format | Result |
 |---|---|
-| Share links, one per line: `vless://`, `vmess://`, `ss://`, `trojan://`, `socks://`, `socks4://`, `socks4a://`, `socks5://`, `http://`, `https://`, `hysteria://`, `hysteria2://`, `hy2://`, `tuic://`, `anytls://`, `mieru://`, `mierus://`, `snell://`, `tt://` (TrustTunnel), `shadowtls://`, `wg://`, `wireguard://`, `awg://`, `ssh://`, `naive+https://`, `naive+quic://` | One profile per link |
+| Share links, one per line: `vless://`, `vmess://`, `ss://`, `trojan://`, `socks://`, `socks4://`, `socks4a://`, `socks5://`, `http://`, `https://`, `hysteria://`, `hysteria2://`, `hy2://`, `hysteria2+realm://`, `hy2+realm://`, `tuic://`, `anytls://`, `mieru://`, `mierus://`, `snell://`, `sudoku://`, `tsudoku://`, `tt://` (TrustTunnel), `shadowtls://`, `wg://`, `wireguard://`, `awg://`, `amneziawg://`, `warp://`, `masque://`, `ts://` (Tailscale), `ssh://`, `naive+https://`, `naive+quic://` | One profile per link |
 | Throne links: `throne://add/…` and the older `json://…` | One profile of any type |
 | AmneziaVPN links: `vpn://…` | The configs inside the link |
 | DNS tunnel links: `dnst://`, `slipnet://`, `masterdns://`, `stormdns://` | One `DNSTT / VayDNS` or `MasterDNS` profile per link, see [DNS Tunnels](@/advanced/dns_tunnels.md#import) |
@@ -80,7 +85,7 @@ Both apps read these formats in pasted text, files, QR codes and subscription re
 | Xray JSON: a config, an array of outbounds, or one outbound | `VLESS (Xray)` for VLESS outbounds, `Custom (Xray outbound)` for the others |
 | Xray JSON: an array of complete configs | One `Custom (Xray config)` profile for each config |
 | SIP008 JSON (Shadowsocks) | `Shadowsocks` profiles |
-| Clash or Mihomo YAML with a `proxies:` list | Profiles for the `socks5`, `http`, `ss`, `vmess`, `vless`, `trojan`, `anytls`, `snell`, `hysteria`, `hysteria2`, `tuic`, `masque`, `ssh` and `wireguard` entries, including AmneziaWG options (`amnezia-wg-option`) |
+| Clash or Mihomo YAML with a `proxies:` list | Profiles for the `socks5`, `http`, `ss`, `vmess`, `vless`, `trojan`, `anytls`, `trusttunnel`, `mieru`, `snell`, `sudoku`, `hysteria`, `hysteria2`, `tuic`, `masque`, `ssh`, `wireguard`, `openvpn` and `tailscale` entries, including AmneziaWG options (`amnezia-wg-option`) |
 | WireGuard or AmneziaWG `.conf` file | One `WireGuard` profile, named after a `# Name =` or `# remarks:` comment, or the comment above `[Peer]` |
 | OpenVPN `.ovpn` file | One `OpenVPN` profile |
 | AnyConnect XML profile, an `openconnect` command line, or a file with a `protocol=` line | `OpenConnect` profiles |
@@ -121,7 +126,7 @@ These values do not stop the import. Throne leaves the value out, imports the re
 | Throne link | `throne://add/…` | Throne desktop and Throne for Android |
 | Old Throne link | `json://…` | Throne, for import only |
 
-A **standard link** uses the protocol's usual link format. `Auto Selector`, `Proxy Chain`, the `Custom` types, `Direct`, `Extra Core`, `MASQUE`, `OpenVPN`, `OpenConnect` and `VLESS (Xray)` with XDRIVE have none, so Throne usually gives the Throne link instead. `Tailscale` shows a `ts://` link that Throne cannot import, so share its Throne link. `DNSTT / VayDNS` and `MasterDNS` give a `dnst://` link, see [DNS Tunnels](@/advanced/dns_tunnels.md#import).
+A **standard link** uses the protocol's usual link format. `Auto Selector`, `Proxy Chain`, the `Custom` types, `Direct`, `Extra Core`, `IKEv2`, `MASQUE`, `NetBird`, `OpenVPN`, `OpenConnect`, `SSTP` and `VLESS (Xray)` with XDRIVE have none, so Throne usually gives the Throne link instead. `DNSTT / VayDNS` and `MasterDNS` give a `dnst://` link, see [DNS Tunnels](@/advanced/dns_tunnels.md#import).
 
 A **Throne link** holds the profile's settings as Base64-encoded JSON. It works for every type, but only Throne can read it, see [Deep Links](@/advanced/deeplinks.md#add). `json://` is its older format, which Throne still imports.
 

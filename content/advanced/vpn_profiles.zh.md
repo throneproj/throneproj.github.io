@@ -1,11 +1,11 @@
 +++
-title = "OpenVPN、OpenConnect 与 Tailscale"
-description = "导入并设置 OpenVPN、OpenConnect 和 Tailscale 配置档，使用一次性验证码登录，并让工作 VPN 与代理同时运行。"
+title = "VPN 配置档"
+description = "设置 OpenVPN、OpenConnect、IKEv2、SSTP、Tailscale 和 NetBird 配置档，使用一次性验证码登录，并让工作 VPN 与代理同时运行。"
 weight = 50
 toc = true
 +++
 
-Throne 可以连接 OpenVPN 服务器以及 Cisco AnyConnect 和兼容的 VPN（OpenConnect），还可以加入 Tailscale 网络。这些 VPN 客户端内置于核心中，因此无需另行安装 OpenVPN 或 OpenConnect。
+Throne 可以连接 OpenVPN、IKEv2 和 SSTP 服务器以及 Cisco AnyConnect 和兼容的 VPN（OpenConnect），还可以加入 Tailscale 和 NetBird 网络。这些 VPN 客户端已经内置，无需另行安装。Throne for Android 有相同的配置档类型，参见 [Android 版](#android)。
 
 ## OpenVPN {#openvpn}
 
@@ -24,17 +24,31 @@ Throne 可以从文件、剪贴板或订阅导入 AnyConnect XML 配置文件（
 
 `认证组`（Auth Group）用于预先选择组、认证域或网关。部分 GlobalProtect、F5 和 Fortinet 门户需要在 `服务器路径`（Server Path）中填写其 URL 的路径部分。
 
-## 两种 VPN 共有的选项 {#vpn-options}
+## IKEv2 {#ikev2}
 
-- **`仅路由通告的网络`**（Only route advertised network，默认开启）：只有发往 VPN 服务器所通告网络的流量才会进入隧道，到达该配置档的其他流量会被阻止。如果 VPN 需要承载所有流量，请关闭此项。带有 `redirect-gateway` 的 `.ovpn` 文件在导入时会关闭此项。
-- **`隧道 DNS`**（Tunnel DNS）：`优先`（Prefer，默认）只通过 VPN 的 DNS 服务器解析服务器声明的域名（即其 split DNS 域名）。`严格`（Strict）还把所有远程 DNS 查询都发给它们，因此它们无法解析的域名将解析失败。`无`（None）忽略它们。
+通过 `程序`（Program）→ `新建配置档`（New profile）→ `类型`（Type）`IKEv2` 创建配置档，并填写 VPN 服务商提供的设置。
+
+- **`方法`**（Method）是登录方式：`预共享密钥`（Pre-shared key）、`用户名和密码 (EAP-MSCHAPv2)`（Username and password (EAP-MSCHAPv2)）、`证书`（Certificate）或 `EAP-TLS`。
+- **`远程 ID`**（Remote ID）是服务器必须出示的身份标识。留空时，服务器的证书必须与地址相符。
+- **`CA 证书`**（CA Certificate）是签发服务器证书的 CA，使用 PEM 格式。留空时使用系统自带的 CA。
+- **`传输`**（Transport）默认为 `UDP`。如果你的网络封锁了它，请尝试 `UDP 封装`（UDP encapsulation）或 `TCP`。端口留空时，`UDP` 使用 500，其他两种使用 4500。
+
+## SSTP {#sstp}
+
+SSTP 通过 HTTPS 运行，因此在其他 VPN 类型被封锁的地方往往仍然可用。创建配置档时将 `类型` 设为 `SSTP`，并填写服务器地址、`用户名`（Username）和 `密码`（Password）。如果服务器使用 EAP-TLS，请设置 `客户端证书`（Client Certificate）和 `客户端钥匙`（Client Key）来代替密码。
+
+## 共有的选项 {#vpn-options}
+
+- **`仅路由通告的网络`**（Only route advertised network，默认开启，SSTP 默认关闭）：只有发往 VPN 服务器所通告网络的流量才会进入隧道，到达该配置档的其他流量会被阻止。如果 VPN 需要承载所有流量，请关闭此项。带有 `redirect-gateway` 的 `.ovpn` 文件在导入时会关闭此项。
+- **`隧道 DNS`**（Tunnel DNS，NetBird 也有）：`优先`（Prefer，默认）只通过 VPN 的 DNS 服务器解析服务器声明的域名（即其 split DNS 域名）。`严格`（Strict）还把所有远程 DNS 查询都发给它们，因此它们无法解析的域名将解析失败。`无`（None）忽略它们。
 
 ## 登录 {#sign-in}
 
 Throne 使用已保存的 `用户名` 和 `密码` 登录。当服务器要求提供更多信息时，会打开 `VPN 认证`（VPN Authentication）窗口：
 
 - **问题或表单**，例如第二个密码：填写后点击 `提交`（Submit）。
-- **登录页面：** 点击 `在浏览器中打开`（Open in browser），在浏览器中完成登录，然后关闭该窗口。
+- **登录页面：** 点击 `浏览器中打开`（Open in browser），在浏览器中完成登录，然后关闭该窗口。
+- **没有密钥的 Tailscale 或 NetBird：** 点击 `浏览器中打开`（Open in browser）并登录，之后窗口会自动关闭。如果代码在此之前过期，请点击 `获取新代码`（Get a new code）。
 - **只能在浏览器内完成的单点登录（SSO）** 目前尚不支持。请使用用户名和密码；对于 OpenConnect，也可以在配置档的 `高级`（Advanced）设置中填写会话 `Cookie`。
 
 如果服务器拒绝了已保存的登录凭据，Throne 会请你输入仅用于本次会话的凭据。`运行时统计`（Runtime Stats）标签页显示每个 VPN 连接的状态。
@@ -59,16 +73,16 @@ OTP 条目会包含在[备份](@/guides/backup.zh.md#backup-restore)中（`OTP �
 
 ## 分离隧道：让工作 VPN 与代理并行 {#split-tunnel}
 
-路由配置档可以在你运行的配置档之外，同时启动 OpenVPN 或 OpenConnect 配置档。发往 VPN 所通告网络的流量经由 VPN 传输，其余流量按路由配置档处理。
+路由配置档可以在你运行的配置档之外，同时启动本页上任意类型的 VPN 配置档。发往 VPN 所通告网络的流量经由 VPN 传输，其余流量按路由配置档处理。
 
 1. 打开 `路由`（Routing）→ `网络设置`（Network Settings）→ `路由`（Routing），选中你正在使用的路由配置档，点击 `编辑`（Edit）。
-2. 在 `端点`（Endpoints）标签页中选择该 VPN 配置档，点击 `添加`（Add），然后点击 `保存`（Save）。拥有 OpenVPN 或 OpenConnect 配置档后，该标签页才会出现。
+2. 在 `端点`（Endpoints）标签页中选择该 VPN 配置档，点击 `添加`（Add），然后点击 `保存`（Save）。拥有 VPN 配置档后，该标签页才会出现。
 3. 确认该路由配置档处于启用状态，然后启动你平时使用的配置档，VPN 会随之启动。
 
 每个端点都会在 `规则`（Rules）标签页中添加一行带有 `端点`（Endpoint）标记的规则。它只能移动：位于它上方的规则会先被检查。
 
 - 用作端点的配置档不能同时是你启动的配置档，也不能是其中的跳点。
-- 端点可以是出口为 OpenVPN 或 OpenConnect 配置档的代理链。`允许路由到内部跳点`（Allow routing to inner hops）还会路由到代理链内部的此类跳点。
+- 端点可以是出口为 VPN 配置档的代理链。`允许路由到内部跳点`（Allow routing to inner hops）还会路由到代理链内部的此类跳点。
 - 端点中的跳点不能运行在 Xray 上，也不能是额外核心或完整配置类配置档。
 
 完整示例请参见[常用方案](@/guides/recipes.zh.md#corporate-vpn)。
@@ -79,7 +93,7 @@ Tailscale 配置档会加入你的 tailnet，让你可以访问自己的 Tailsca
 
 | 字段 | 作用 |
 | --- | --- |
-| `认证钥匙`（Auth key） | 用于登录你的 tailnet 的密钥，在 Tailscale 管理控制台中创建。 |
+| `认证钥匙`（Auth key） | 用于登录你的 tailnet 的密钥，在 Tailscale 管理控制台中创建。留空时在浏览器中[登录](#sign-in)。 |
 | `控制 URL`（Control URL） | 仅在使用自建控制服务器时才需更改。 |
 | `主机名`（Hostname） | 此设备在 tailnet 中的名称。 |
 | `出口节点`（Exit node） | 用于发送互联网流量的 tailnet 设备。`出口节点允许LAN访问`（Exit node allow LAN access）可保留对本地网络的访问。 |
@@ -91,6 +105,19 @@ Tailscale 配置档会加入你的 tailnet，让你可以访问自己的 Tailsca
 Throne 把登录状态保存在 `tailscale` 文件夹中，把收到的 Taildrop 文件保存在 `Taildrop` 文件夹中，两者都位于[数据文件夹](@/reference/files.zh.md#data-folder)中。来自 Throne 1.4.1 或更早版本的配置档需要再登录一次。
 
 tailnet 名称（位于 `ts.net` 下）使用 Tailscale 的 DNS 解析，其他域名使用你平常的 DNS 设置。URL 测试和自动选择器会跳过 Tailscale 配置档。
+
+## NetBird {#netbird}
+
+NetBird 配置档会加入你的 NetBird 网络，让你可以访问自己的 NetBird 设备，或使用出口节点。通过 `程序` → `新建配置档`（New profile）→ `类型`（Type）`NetBird` 创建：
+
+| 字段 | 作用 |
+| --- | --- |
+| `设置密钥`（Setup key） | 用于添加此设备的密钥，在 NetBird 控制台中创建。留空时在浏览器中[登录](#sign-in)。 |
+| `管理服务器 URL`（Management URL） | 仅在使用自建服务器时才需更改。 |
+| `出口节点`（Exit node） | 互联网流量经由哪里发送：网络 ID，或某台设备的名称或地址。留空时使用服务器指定的出口节点。 |
+| `预共享密钥`（Pre-shared key） | 仅用于设有预共享密钥的网络。它在每台设备上都相同。 |
+
+Throne 把登录状态保存在[数据文件夹](@/reference/files.zh.md#data-folder)的 `netbird` 文件夹中。URL 测试和自动选择器会跳过 NetBird 配置档。
 
 ## Android 版 {#android}
 

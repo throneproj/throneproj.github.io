@@ -100,7 +100,7 @@ In Tun mode, private ranges such as `10.0.0.0/8` already bypass the tunnel; for 
 
 **Bind to the VPN's adapter**, if direct traffic leaves through the wrong adapter. With `Program` → `New profile`, create a profile of the type `Direct`, for example `Corporate`, and enter the VPN adapter's name in its `Advanced Settings` → `Bind Interface`. Then add a [rule](@/guides/routing.md#advanced-rules) with the company's domains under `Domain suffix` and its networks under `IP range`, choose `[group] Corporate` under `Then`, and drag the rule above your other rules.
 
-**Run the VPN inside Throne.** Throne can run an OpenVPN or OpenConnect profile next to your proxy, only for the networks that it announces. See [Split tunnel](@/advanced/vpn_profiles.md#split-tunnel).
+**Run the VPN inside Throne.** Throne can run a [VPN profile](@/advanced/vpn_profiles.md), such as OpenVPN or IKEv2, next to your proxy, only for the networks that it announces. See [Split tunnel](@/advanced/vpn_profiles.md#split-tunnel).
 
 If problems appear only in Tun mode, use system proxy mode while the corporate VPN is connected.
 

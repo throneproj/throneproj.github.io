@@ -1,11 +1,11 @@
 +++
-title = "OpenVPN, OpenConnect & Tailscale"
-description = "Import and set up OpenVPN, OpenConnect and Tailscale profiles, sign in with one-time codes, and run a work VPN next to your proxy."
+title = "VPN Profiles"
+description = "Set up OpenVPN, OpenConnect, IKEv2, SSTP, Tailscale and NetBird profiles, sign in with one-time codes, and run a work VPN next to your proxy."
 weight = 50
 toc = true
 +++
 
-Throne connects to OpenVPN servers and to Cisco AnyConnect and compatible VPNs (OpenConnect), and joins Tailscale networks. The VPN clients are built in, so you do not need to install OpenVPN or OpenConnect.
+Throne connects to OpenVPN, IKEv2 and SSTP servers and to Cisco AnyConnect and compatible VPNs (OpenConnect), and joins Tailscale and NetBird networks. The VPN clients are built in, so you do not need to install others. Throne for Android has the same profile types, see [Android](#android).
 
 ## OpenVPN {#openvpn}
 
@@ -24,10 +24,23 @@ Throne imports AnyConnect XML profiles (one profile per server), `openconnect` c
 
 `Auth Group` preselects a group, realm or gateway. Some GlobalProtect, F5 and Fortinet portals need the path part of their URL in `Server Path`.
 
-## Options for both VPN types {#vpn-options}
+## IKEv2 {#ikev2}
 
-- **`Only route advertised network`** (on by default): only traffic to the networks that the VPN server advertises enters the tunnel; other traffic that reaches the profile is blocked. Turn it off for a VPN that should carry all traffic. An `.ovpn` file with `redirect-gateway` turns it off on import.
-- **`Tunnel DNS`**: `Prefer` (default) resolves only the names that the server claims (its split-DNS domains) through the VPN's DNS servers. `Strict` also sends every remote DNS query there, so names they cannot answer fail. `None` ignores them.
+Create the profile with `Program` → `New profile` → `Type` `IKEv2` and enter the settings that your VPN provider gives you.
+
+- **`Method`** is how you sign in: `Pre-shared key`, `Username and password (EAP-MSCHAPv2)`, `Certificate` or `EAP-TLS`.
+- **`Remote ID`** is the identity that the server must present. Empty: its certificate must match the address.
+- **`CA Certificate`** is the CA that signed the server's certificate, as PEM. Empty: the CAs of your system.
+- **`Transport`** is `UDP`. If your network blocks it, try `UDP encapsulation` or `TCP`. An empty port means 500 for `UDP` and 4500 for the others.
+
+## SSTP {#sstp}
+
+SSTP runs over HTTPS, so it often works where other VPN types are blocked. Create the profile with `Type` `SSTP` and enter the server address, `Username` and `Password`. For a server that uses EAP-TLS, set `Client Certificate` and `Client Key` instead of the password.
+
+## Shared options {#vpn-options}
+
+- **`Only route advertised network`** (on by default, off for SSTP): only traffic to the networks that the VPN server advertises enters the tunnel; other traffic that reaches the profile is blocked. Turn it off for a VPN that should carry all traffic. An `.ovpn` file with `redirect-gateway` turns it off on import.
+- **`Tunnel DNS`** (NetBird too): `Prefer` (default) resolves only the names that the server claims (its split-DNS domains) through the VPN's DNS servers. `Strict` also sends every remote DNS query there, so names they cannot answer fail. `None` ignores them.
 
 ## Signing in {#sign-in}
 
@@ -35,6 +48,7 @@ Throne signs in with the saved `Username` and `Password`. When the server asks f
 
 - **A question or form**, such as a second password: fill it in and click `Submit`.
 - **A sign-in page:** click `Open in browser`, sign in there, then close the window.
+- **Tailscale or NetBird without a key:** click `Open in browser` and sign in. The window then closes by itself. If the code expires first, click `Get a new code`.
 - **Single sign-on that works only inside a browser** is not supported yet. Use a username and password, or for OpenConnect a session `Cookie` in the profile's `Advanced` settings.
 
 If the server rejects the saved login, Throne asks for one for this session only. The `Runtime Stats` tab shows the state of each VPN connection.
@@ -59,16 +73,16 @@ Throne then fills in a fresh code on every connect and answers the server's code
 
 ## Split tunnel: a work VPN next to your proxy {#split-tunnel}
 
-A routing profile can start OpenVPN or OpenConnect profiles next to the profile you run. Traffic to the networks that the VPN advertises goes through the VPN; everything else follows the routing profile.
+A routing profile can start VPN profiles of all types on this page next to the profile you run. Traffic to the networks that the VPN advertises goes through the VPN; everything else follows the routing profile.
 
 1. Open `Routing` → `Network Settings` → `Routing`, select the routing profile you use and click `Edit`.
-2. On the `Endpoints` tab, choose the VPN profile and click `Add`, then `Save`. The tab appears once you have an OpenVPN or OpenConnect profile.
+2. On the `Endpoints` tab, choose the VPN profile and click `Add`, then `Save`. The tab appears once you have a VPN profile.
 3. Make sure this routing profile is active, then start your normal profile. The VPN starts with it.
 
 Each endpoint adds a row tagged `Endpoint` to the `Rules` tab. You can only move it: rules above it are checked first.
 
 - A profile used as an endpoint cannot also be the profile you start, or a hop of it.
-- An endpoint can be a chain whose exit is an OpenVPN or OpenConnect profile. `Allow routing to inner hops` also routes to such hops inside the chain.
+- An endpoint can be a chain whose exit is a VPN profile. `Allow routing to inner hops` also routes to such hops inside the chain.
 - Endpoint hops cannot run on Xray, and cannot be Extra Core or full-config profiles.
 
 For a complete example, see [Recipes](@/guides/recipes.md#corporate-vpn).
@@ -79,7 +93,7 @@ A Tailscale profile joins your tailnet, so you can reach your Tailscale devices 
 
 | Field | What it does |
 | --- | --- |
-| `Auth key` | The key to log in to your tailnet, from the Tailscale admin console. |
+| `Auth key` | The key to log in to your tailnet, from the Tailscale admin console. Empty: [sign in](#sign-in) in the browser. |
 | `Control URL` | Change it only for a self-hosted control server. |
 | `Hostname` | This device's name in the tailnet. |
 | `Exit node` | A tailnet device to send internet traffic through. `Exit node allow LAN access` keeps your local network reachable. |
@@ -91,6 +105,19 @@ A Tailscale profile joins your tailnet, so you can reach your Tailscale devices 
 Throne keeps the login in the `tailscale` folder and received Taildrop files in the `Taildrop` folder, both in the [data folder](@/reference/files.md#data-folder). Profiles from Throne 1.4.1 or older log in once more.
 
 Tailnet names (under `ts.net`) are resolved with Tailscale's DNS, other names with your normal DNS settings. URL tests and the auto selector skip Tailscale profiles.
+
+## NetBird {#netbird}
+
+A NetBird profile joins your NetBird network, so you can reach your NetBird devices or use an exit node. Create one with `Program` → `New profile` → `Type` `NetBird`:
+
+| Field | What it does |
+| --- | --- |
+| `Setup key` | The key to add this device, from the NetBird dashboard. Empty: [sign in](#sign-in) in the browser. |
+| `Management URL` | Change it only for a self-hosted server. |
+| `Exit node` | What to send internet traffic through: a network ID, or the name or address of a device. Empty: the one that the server applies. |
+| `Pre-shared key` | Only for networks that use one. It is the same on every device. |
+
+Throne keeps the login in the `netbird` folder of the [data folder](@/reference/files.md#data-folder). URL tests and the auto selector skip NetBird profiles.
 
 ## Android {#android}
 

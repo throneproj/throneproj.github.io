@@ -80,7 +80,7 @@
       url: /advanced/warp/
     - title: "تونل‌های DNS"
       url: /advanced/dns_tunnels/
-    - title: "OpenVPN، OpenConnect و Tailscale"
+    - title: "نمایه‌های VPN"
       url: /advanced/vpn_profiles/
     - title: "محافظت از نشت DNS در Windows"
       url: /advanced/windows_tun_mode/

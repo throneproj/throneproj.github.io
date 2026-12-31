@@ -25,13 +25,18 @@ toc = true
 | `TrustTunnel` | `Ключ Client Random` (Client Random Key) принимает шестнадцатеричный ключ из правила `client_random_auth_key` сервера вместо `Client Random`. |
 | `AnyTLS` | |
 | `Mieru` | |
-| `Snell` | Snell версии 4 или 6. |
+| `Snell` | Snell версии 4, 5 или 6. |
+| `Sudoku` | Sudoku версии 2. |
 | `ShadowTLS` | |
 | `WireGuard` | Для AmneziaWG отметьте `Включить Amnezia` (Enable Amnezia) (на Android: `Включить AmneziaWG` (Enable AmneziaWG)). `Параметры Amnezia` (Amnezia Options) → `Сгенерировать QUIC-сигнатуру` (Generate QUIC signature) делает рукопожатие похожим на подключение HTTP/3 к выбранному вами домену. Может создать учетную запись Cloudflare WARP, см. [WARP](@/advanced/warp.ru.md#generate). |
 | `MASQUE` | HTTP/3 или HTTP/2. Может создать идентификационные данные Cloudflare WARP. |
+| `MASQUE IP` | Для серверов MASQUE, которые передают IP-трафик (CONNECT-IP), кроме Cloudflare WARP. |
 | `OpenVPN` | Импортирует файлы `.ovpn`. См. [OpenVPN](@/advanced/vpn_profiles.ru.md#openvpn). |
 | `OpenConnect` | Серверы AnyConnect, GlobalProtect, Fortinet, F5, Pulse и Juniper (`nc`). См. [OpenConnect](@/advanced/vpn_profiles.ru.md#openconnect). |
+| `IKEv2` | Серверы IPsec. Вход по общему ключу, паролю или сертификату. См. [IKEv2](@/advanced/vpn_profiles.ru.md#ikev2). |
+| `SSTP` | VPN поверх HTTPS, см. [SSTP](@/advanced/vpn_profiles.ru.md#sstp). |
 | `Tailscale` | Подключается к вашей сети Tailscale и может использовать выходной узел, см. [Tailscale](@/advanced/vpn_profiles.ru.md#tailscale). |
+| `NetBird` | Подключается к вашей сети NetBird и может использовать выходной узел, см. [NetBird](@/advanced/vpn_profiles.ru.md#netbird). |
 | `SSH` | |
 | `DNSTT / VayDNS` | DNS-туннель к серверу dnstt или VayDNS, см. [DNSTT и VayDNS](@/advanced/dns_tunnels.ru.md#dnstt). |
 | `MasterDNS` | DNS-туннель к серверу MasterDnsVPN или StormDNS, см. [MasterDNS](@/advanced/dns_tunnels.ru.md#masterdns). |
@@ -41,7 +46,7 @@ toc = true
 | `Доп. ядро` (Extra Core) | Только на компьютере. Запускает выбранную вами внешнюю программу и подключается к её локальному SOCKS-порту, см. [Дополнительное ядро](@/advanced/chains.ru.md#extra-core). |
 | `Цепочка прокси` (Proxy Chain) | Пропускает трафик последовательно через несколько профилей. На Android: `Прокси-цепочка` (Proxy chain). См. [Цепочки прокси](@/advanced/chains.ru.md#chains). |
 
-`AnyTLS`, `Hysteria`, `MASQUE`, `ShadowTLS`, `TrustTunnel` и `TUIC` всегда используют TLS, поэтому в их редакторах нет переключателя, который его выключает.
+`AnyTLS`, `Hysteria`, `MASQUE`, `MASQUE IP`, `ShadowTLS`, `SSTP`, `TrustTunnel` и `TUIC` всегда используют TLS, поэтому в их редакторах нет переключателя, который его выключает.
 
 `Hysteria`, `TUIC` и `MASQUE` с HTTP/3 работают поверх QUIC. Там, где QUIC заблокирован, попробуйте [QUIC-приманку](@/advanced/presets.ru.md#quic-opener).
 
@@ -71,7 +76,7 @@ toc = true
 
 | Формат | Результат |
 |---|---|
-| Ссылки для обмена, по одной на строку: `vless://`, `vmess://`, `ss://`, `trojan://`, `socks://`, `socks4://`, `socks4a://`, `socks5://`, `http://`, `https://`, `hysteria://`, `hysteria2://`, `hy2://`, `tuic://`, `anytls://`, `mieru://`, `mierus://`, `snell://`, `tt://` (TrustTunnel), `shadowtls://`, `wg://`, `wireguard://`, `awg://`, `ssh://`, `naive+https://`, `naive+quic://` | По одному профилю на каждую ссылку |
+| Ссылки для обмена, по одной на строку: `vless://`, `vmess://`, `ss://`, `trojan://`, `socks://`, `socks4://`, `socks4a://`, `socks5://`, `http://`, `https://`, `hysteria://`, `hysteria2://`, `hy2://`, `hysteria2+realm://`, `hy2+realm://`, `tuic://`, `anytls://`, `mieru://`, `mierus://`, `snell://`, `sudoku://`, `tsudoku://`, `tt://` (TrustTunnel), `shadowtls://`, `wg://`, `wireguard://`, `awg://`, `amneziawg://`, `warp://`, `masque://`, `ts://` (Tailscale), `ssh://`, `naive+https://`, `naive+quic://` | По одному профилю на каждую ссылку |
 | Ссылки Throne: `throne://add/…` и более старые `json://…` | Один профиль любого типа |
 | Ссылки AmneziaVPN: `vpn://…` | Конфигурации, содержащиеся в ссылке |
 | Ссылки DNS-туннелей: `dnst://`, `slipnet://`, `masterdns://`, `stormdns://` | По одному профилю `DNSTT / VayDNS` или `MasterDNS` на ссылку, см. [DNS-туннели](@/advanced/dns_tunnels.ru.md#import) |
@@ -80,7 +85,7 @@ toc = true
 | JSON Xray: конфигурация, массив outbound или один outbound | `VLESS (Xray)` для outbound VLESS, `Пользовательский (Xray outbound)` для остальных |
 | JSON Xray: массив полных конфигураций | По одному профилю `Пользовательский (конфигурация Xray)` на каждую конфигурацию |
 | JSON SIP008 (Shadowsocks) | Профили `Shadowsocks` |
-| YAML Clash или Mihomo со списком `proxies:` | Профили для записей `socks5`, `http`, `ss`, `vmess`, `vless`, `trojan`, `anytls`, `snell`, `hysteria`, `hysteria2`, `tuic`, `masque`, `ssh` и `wireguard`, включая параметры AmneziaWG (`amnezia-wg-option`) |
+| YAML Clash или Mihomo со списком `proxies:` | Профили для записей `socks5`, `http`, `ss`, `vmess`, `vless`, `trojan`, `anytls`, `trusttunnel`, `mieru`, `snell`, `sudoku`, `hysteria`, `hysteria2`, `tuic`, `masque`, `ssh`, `wireguard`, `openvpn` и `tailscale`, включая параметры AmneziaWG (`amnezia-wg-option`) |
 | Файл `.conf` WireGuard или AmneziaWG | Один профиль `WireGuard`, названный по комментарию `# Name =` или `# remarks:` либо по комментарию над `[Peer]` |
 | Файл `.ovpn` OpenVPN | Один профиль `OpenVPN` |
 | XML-профиль AnyConnect, командная строка `openconnect` или файл со строкой `protocol=` | Профили `OpenConnect` |
@@ -121,7 +126,7 @@ toc = true
 | Ссылка Throne | `throne://add/…` | Throne для компьютера и Throne для Android |
 | Старая ссылка Throne | `json://…` | Throne, только для импорта |
 
-**Стандартная ссылка** использует обычный формат ссылок протокола. У `Автовыбор` (Auto Selector), `Цепочка прокси` (Proxy Chain), типов `Пользовательский (…)` (Custom), `Напрямую` (Direct), `Доп. ядро` (Extra Core), `MASQUE`, `OpenVPN`, `OpenConnect` и `VLESS (Xray)` с XDRIVE ее нет, поэтому Throne обычно выдает вместо нее ссылку Throne. `Tailscale` показывает ссылку `ts://`, которую Throne не может импортировать, поэтому передавайте его ссылку Throne. Профили `DNSTT / VayDNS` и `MasterDNS` дают ссылку `dnst://`, см. [DNS-туннели](@/advanced/dns_tunnels.ru.md#import).
+**Стандартная ссылка** использует обычный формат ссылок протокола. У `Автовыбор` (Auto Selector), `Цепочка прокси` (Proxy Chain), типов `Пользовательский (…)` (Custom), `Напрямую` (Direct), `Доп. ядро` (Extra Core), `IKEv2`, `MASQUE`, `NetBird`, `OpenVPN`, `OpenConnect`, `SSTP` и `VLESS (Xray)` с XDRIVE ее нет, поэтому Throne обычно выдает вместо нее ссылку Throne. Профили `DNSTT / VayDNS` и `MasterDNS` дают ссылку `dnst://`, см. [DNS-туннели](@/advanced/dns_tunnels.ru.md#import).
 
 **Ссылка Throne** содержит настройки профиля в виде JSON, закодированного в Base64. Она работает для любого типа, но прочитать её может только Throne, см. [Глубокие ссылки](@/advanced/deeplinks.ru.md#add). `json://` — её старый формат, который Throne по-прежнему импортирует.
 

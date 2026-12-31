@@ -59,7 +59,7 @@ Throne keeps your data in a folder named `config`. `Settings` → `Open config f
 | `dashboard/` | A web dashboard for the Clash API. Replace the placeholder page with the dashboard files. |
 | `sb-dashboard/` | The web dashboard that `Tools` → `Open web dashboard` opens. The menu item appears once `Integration Settings` → `Core APIs` → `sing-box API / Dashboard` has a `Listen Port`. |
 | `service_checks.json` | The downloaded list of [service checks](@/guides/testing.md#service-check). |
-| `tailscale/`, `Taildrop/` | The login state of Tailscale profiles, and the files received with Taildrop. |
+| `tailscale/`, `netbird/`, `Taildrop/` | The login state of Tailscale and NetBird profiles, and the files received with Taildrop. |
 
 To move your data to another computer or to Android, use a `.thrbackup` backup instead of copying files. See [Backup and restore](@/guides/backup.md#backup-restore).
 

@@ -5,7 +5,7 @@ weight = 60
 toc = true
 +++
 
-测试不会停止正在运行的配置档。测试会跳过自动选择器配置档；请改为测试自动选择器所使用的各个分组。
+测试不会停止正在运行的配置档。测试会跳过自动选择器、Tailscale 和 NetBird 配置档。要测试自动选择器，请测试它所使用的各个分组。
 
 ## URL 测试 {#url-test}
 
@@ -131,7 +131,7 @@ Throne 会逐个测试配置档。如果包含了 `速度`（Speed），`测试�
 限制：
 
 - 代理链可以把一个自动选择器作为其中一跳，但不能同时包含额外核心（Extra Core）配置档或自定义配置；参见[代理链的限制](@/advanced/chains.zh.md#chain-limits)和[测试代理链](@/advanced/chains.zh.md#test-chain)。自动选择器不能作为 `前置代理`（Front Proxy）或 `落地代理`（Landing Proxy）。
-- 它会跳过代理链、其他自动选择器、OpenVPN、OpenConnect、Tailscale、额外核心（Extra Core）、sing-box 完整配置、无法读取的自定义配置，以及无法与其所在分组的前置代理或落地代理组合的 Xray 完整配置。
+- 它会跳过代理链、其他自动选择器、[VPN 配置档](@/advanced/vpn_profiles.zh.md)、额外核心（Extra Core）、sing-box 完整配置、无法读取的自定义配置，以及无法与其所在分组的前置代理或落地代理组合的 Xray 完整配置。
 
 ## Android 版 {#android}
 

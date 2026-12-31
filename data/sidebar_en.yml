@@ -86,7 +86,7 @@
       url: /advanced/warp/
     - title: DNS Tunnels
       url: /advanced/dns_tunnels/
-    - title: OpenVPN, OpenConnect & Tailscale
+    - title: VPN Profiles
       url: /advanced/vpn_profiles/
     - title: Windows DNS Leak Protection
       url: /advanced/windows_tun_mode/

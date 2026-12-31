@@ -25,13 +25,18 @@ toc = true
 | `TrustTunnel` | `کلید Client Random` (Client Random Key) کلید hex قانون `client_random_auth_key` سرور را می‌گیرد، به‌جای `Client Random`. |
 | `AnyTLS` | |
 | `Mieru` | |
-| `Snell` | Snell نسخهٔ 4 یا 6. |
+| `Snell` | Snell نسخهٔ 4، 5 یا 6. |
+| `Sudoku` | Sudoku نسخهٔ 2. |
 | `ShadowTLS` | |
 | `WireGuard` | برای AmneziaWG، تیک `Enable Amnezia` را بزنید (در Android: `فعال‌سازی AmneziaWG` (Enable AmneziaWG)). `Amnezia Options` ← `Generate QUIC signature` باعث می‌شود handshake مانند یک اتصال HTTP/3 به دامنه‌ای که انتخاب می‌کنید به نظر برسد. می‌تواند یک حساب Cloudflare WARP بسازد؛ [WARP](@/advanced/warp.fa.md#generate) را ببینید. |
 | `MASQUE` | HTTP/3 یا HTTP/2. می‌تواند یک هویت Cloudflare WARP بسازد. |
+| `MASQUE IP` | برای سرورهای MASQUE غیر از Cloudflare WARP که ترافیک IP را حمل می‌کنند (CONNECT-IP). |
 | `OpenVPN` | فایل‌های `.ovpn` را وارد می‌کند. [OpenVPN](@/advanced/vpn_profiles.fa.md#openvpn) را ببینید. |
 | `OpenConnect` | سرورهای AnyConnect، GlobalProtect، Fortinet، F5، Pulse و Juniper (`nc`). [OpenConnect](@/advanced/vpn_profiles.fa.md#openconnect) را ببینید. |
+| `IKEv2` | سرورهای IPsec. با کلید ازپیش‌مشترک، گذرواژه یا گواهی وارد می‌شود. [IKEv2](@/advanced/vpn_profiles.fa.md#ikev2) را ببینید. |
+| `SSTP` | VPN روی HTTPS؛ [SSTP](@/advanced/vpn_profiles.fa.md#sstp) را ببینید. |
 | `Tailscale` | به شبکهٔ Tailscale شما می‌پیوندد و می‌تواند از یک گرهٔ خروجی (exit node) استفاده کند؛ [Tailscale](@/advanced/vpn_profiles.fa.md#tailscale) را ببینید. |
+| `NetBird` | به شبکهٔ NetBird شما می‌پیوندد و می‌تواند از یک گرهٔ خروجی (exit node) استفاده کند؛ [NetBird](@/advanced/vpn_profiles.fa.md#netbird) را ببینید. |
 | `SSH` | |
 | `DNSTT / VayDNS` | تونل DNS به یک سرور dnstt یا VayDNS؛ [DNSTT و VayDNS](@/advanced/dns_tunnels.fa.md#dnstt) را ببینید. |
 | `MasterDNS` | تونل DNS به یک سرور MasterDnsVPN یا StormDNS؛ [MasterDNS](@/advanced/dns_tunnels.fa.md#masterdns) را ببینید. |
@@ -41,7 +46,7 @@ toc = true
 | `هسته اضافی` (Extra Core) | فقط دسکتاپ. یک برنامهٔ خارجی را که انتخاب می‌کنید اجرا می‌کند و به پورت SOCKS محلی آن وصل می‌شود؛ [هستهٔ اضافی](@/advanced/chains.fa.md#extra-core) را ببینید. |
 | `زنجیرهٔ پروکسی` (Proxy Chain) | ترافیک را به‌ترتیب از چند نمایه عبور می‌دهد. در Android: `زنجیره پراکسی` (Proxy chain). [زنجیره‌ها](@/advanced/chains.fa.md#chains) را ببینید. |
 
-`AnyTLS`، `Hysteria`، `MASQUE`، `ShadowTLS`، `TrustTunnel` و `TUIC` همیشه از TLS استفاده می‌کنند؛ بنابراین ویرایشگر آن‌ها کلیدی برای خاموش کردن آن ندارد.
+`AnyTLS`، `Hysteria`، `MASQUE`، `MASQUE IP`، `ShadowTLS`، `SSTP`، `TrustTunnel` و `TUIC` همیشه از TLS استفاده می‌کنند؛ بنابراین ویرایشگر آن‌ها کلیدی برای خاموش کردن آن ندارد.
 
 `Hysteria`، `TUIC` و `MASQUE` (وقتی روی HTTP/3 است) بر بستر QUIC اجرا می‌شوند. جایی که QUIC مسدود است، [بازکنندهٔ QUIC](@/advanced/presets.fa.md#quic-opener) را امتحان کنید.
 
@@ -71,7 +76,7 @@ toc = true
 
 | قالب | نتیجه |
 |---|---|
-| لینک‌های اشتراک‌گذاری، هر لینک در یک خط: `vless://`، `vmess://`، `ss://`، `trojan://`، `socks://`، `socks4://`، `socks4a://`، `socks5://`، `http://`، `https://`، `hysteria://`، `hysteria2://`، `hy2://`، `tuic://`، `anytls://`، `mieru://`، `mierus://`، `snell://`، `tt://` (TrustTunnel)، `shadowtls://`، `wg://`، `wireguard://`، `awg://`، `ssh://`، `naive+https://`، `naive+quic://` | یک نمایه برای هر لینک |
+| لینک‌های اشتراک‌گذاری، هر لینک در یک خط: `vless://`، `vmess://`، `ss://`، `trojan://`، `socks://`، `socks4://`، `socks4a://`، `socks5://`، `http://`، `https://`، `hysteria://`، `hysteria2://`، `hy2://`، `hysteria2+realm://`، `hy2+realm://`، `tuic://`، `anytls://`، `mieru://`، `mierus://`، `snell://`، `sudoku://`، `tsudoku://`، `tt://` (TrustTunnel)، `shadowtls://`، `wg://`، `wireguard://`، `awg://`، `amneziawg://`، `warp://`، `masque://`، `ts://` (Tailscale)، `ssh://`، `naive+https://`، `naive+quic://` | یک نمایه برای هر لینک |
 | لینک‌های Throne: `throne://add/…` و قالب قدیمی‌تر `json://…` | یک نمایه از هر نوعی |
 | لینک‌های AmneziaVPN: `vpn://…` | پیکربندی‌های درون لینک |
 | لینک‌های تونل DNS: `dnst://`، `slipnet://`، `masterdns://`، `stormdns://` | یک نمایهٔ `DNSTT / VayDNS` یا `MasterDNS` برای هر لینک؛ [تونل‌های DNS](@/advanced/dns_tunnels.fa.md#import) را ببینید |
@@ -80,7 +85,7 @@ toc = true
 | JSON مربوط به Xray: یک پیکربندی، آرایه‌ای از خروجی‌ها، یا یک خروجی | `VLESS (Xray)` برای خروجی‌های VLESS و `Custom (Xray outbound)` برای بقیه |
 | JSON مربوط به Xray: آرایه‌ای از پیکربندی‌های کامل | یک نمایهٔ `Custom (Xray config)` برای هر پیکربندی |
 | JSON قالب SIP008 (Shadowsocks) | نمایه‌های `Shadowsocks` |
-| YAML مربوط به Clash یا Mihomo با فهرست `proxies:` | نمایه‌هایی برای موارد `socks5`، `http`، `ss`، `vmess`، `vless`، `trojan`، `anytls`، `snell`، `hysteria`، `hysteria2`، `tuic`، `masque`، `ssh` و `wireguard`، از جمله گزینه‌های AmneziaWG (`amnezia-wg-option`) |
+| YAML مربوط به Clash یا Mihomo با فهرست `proxies:` | نمایه‌هایی برای موارد `socks5`، `http`، `ss`، `vmess`، `vless`، `trojan`، `anytls`، `trusttunnel`، `mieru`، `snell`، `sudoku`، `hysteria`، `hysteria2`، `tuic`، `masque`، `ssh`، `wireguard`، `openvpn` و `tailscale`، از جمله گزینه‌های AmneziaWG (`amnezia-wg-option`) |
 | فایل `.conf` مربوط به WireGuard یا AmneziaWG | یک نمایهٔ `WireGuard` که نامش از یک توضیح `# Name =` یا `# remarks:`، یا از توضیح بالای `[Peer]` گرفته می‌شود |
 | فایل `.ovpn` مربوط به OpenVPN | یک نمایهٔ `OpenVPN` |
 | نمایهٔ XML مربوط به AnyConnect، یک خط فرمان `openconnect`، یا فایلی با خط `protocol=` | نمایه‌های `OpenConnect` |
@@ -121,7 +126,7 @@ toc = true
 | لینک Throne | `throne://add/…` | Throne دسکتاپ و Throne برای Android |
 | لینک قدیمی Throne | `json://…` | Throne، فقط برای واردکردن |
 
-**لینک استاندارد** از قالب معمول لینک در آن پروتکل استفاده می‌کند. `Auto Selector`، `زنجیرهٔ پروکسی`، انواع `سفارشی` (Custom)، `مستقیم`، `هسته اضافی`، `MASQUE`، `OpenVPN`، `OpenConnect` و `VLESS (Xray)` با ترنسپورت XDRIVE لینک استاندارد ندارند؛ بنابراین Throne معمولاً لینک Throne را به‌جای آن می‌دهد. `Tailscale` یک لینک `ts://` نشان می‌دهد که Throne نمی‌تواند آن را وارد کند؛ پس لینک Throne آن را به اشتراک بگذارید. نمایه‌های `DNSTT / VayDNS` و `MasterDNS` یک لینک `dnst://` می‌دهند؛ [تونل‌های DNS](@/advanced/dns_tunnels.fa.md#import) را ببینید.
+**لینک استاندارد** از قالب معمول لینک در آن پروتکل استفاده می‌کند. `Auto Selector`، `زنجیرهٔ پروکسی`، انواع `سفارشی` (Custom)، `مستقیم`، `هسته اضافی`، `IKEv2`، `MASQUE`، `NetBird`، `OpenVPN`، `OpenConnect`، `SSTP` و `VLESS (Xray)` با ترنسپورت XDRIVE لینک استاندارد ندارند؛ بنابراین Throne معمولاً لینک Throne را به‌جای آن می‌دهد. نمایه‌های `DNSTT / VayDNS` و `MasterDNS` یک لینک `dnst://` می‌دهند؛ [تونل‌های DNS](@/advanced/dns_tunnels.fa.md#import) را ببینید.
 
 **لینک Throne** تنظیمات نمایه را به‌صورت JSON کدگذاری‌شده با Base64 در خود دارد. برای همهٔ انواع کار می‌کند، اما فقط Throne می‌تواند آن را بخواند؛ [لینک‌های عمیق](@/advanced/deeplinks.fa.md#add) را ببینید. `json://` قالب قدیمی‌تر آن است که Throne هنوز آن را وارد می‌کند.
 

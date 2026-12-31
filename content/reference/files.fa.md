@@ -59,7 +59,7 @@ Throne داده‌های شما را در پوشه‌ای به نام `config` �
 | `dashboard/` | یک داشبورد وب برای Clash API. صفحهٔ موقت را با فایل‌های داشبورد جایگزین کنید. |
 | `sb-dashboard/` | داشبورد وبی که `Tools` ← `Open web dashboard` باز می‌کند. این گزینهٔ منو وقتی نمایش داده می‌شود که در `Integration Settings` ← `API هسته` (Core APIs) ← `API sing-box / داشبورد` (sing-box API / Dashboard) یک `پورت شنود` (Listen Port) تنظیم شده باشد. |
 | `service_checks.json` | فهرست دانلودشدهٔ بررسی‌ها برای [بررسی سرویس‌ها](@/guides/testing.fa.md#service-check). |
-| `tailscale/`، `Taildrop/` | وضعیت ورود نمایه‌های Tailscale و فایل‌هایی که با Taildrop دریافت شده‌اند. |
+| `tailscale/`، `netbird/`، `Taildrop/` | وضعیت ورود نمایه‌های Tailscale و NetBird و فایل‌هایی که با Taildrop دریافت شده‌اند. |
 
 برای انتقال داده‌هایتان به رایانهٔ دیگر یا به Android، به‌جای کپی کردن فایل‌ها از یک پشتیبان `.thrbackup` استفاده کنید. [پشتیبان‌گیری و بازیابی](@/guides/backup.fa.md#backup-restore) را ببینید.
 

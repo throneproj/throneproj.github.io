@@ -80,7 +80,7 @@
       url: /advanced/warp/
     - title: "DNS-туннели"
       url: /advanced/dns_tunnels/
-    - title: "OpenVPN, OpenConnect и Tailscale"
+    - title: "VPN-профили"
       url: /advanced/vpn_profiles/
     - title: "Защита от утечек DNS в Windows"
       url: /advanced/windows_tun_mode/

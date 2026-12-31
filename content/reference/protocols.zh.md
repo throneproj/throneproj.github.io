@@ -25,13 +25,18 @@ toc = true
 | `TrustTunnel` | `客户端随机密钥`（Client Random Key）接受服务器 `client_random_auth_key` 规则中的十六进制密钥，代替 `客户端随机`（Client Random）。 |
 | `AnyTLS` | |
 | `Mieru` | |
-| `Snell` | Snell 版本 4 或 6。 |
+| `Snell` | Snell 版本 4、5 或 6。 |
+| `Sudoku` | Sudoku 版本 2。 |
 | `ShadowTLS` | |
 | `WireGuard` | 如需使用 AmneziaWG，请勾选 `启用 Amnezia`（Enable Amnezia；Android 上为 `启用 AmneziaWG`（Enable AmneziaWG））。`Amnezia 选项`（Amnezia Options）→ `生成 QUIC 签名`（Generate QUIC signature）会让握手看起来像是到你所选域名的 HTTP/3 连接。可以创建 Cloudflare WARP 账户，参见 [WARP](@/advanced/warp.zh.md#generate)。 |
 | `MASQUE` | HTTP/3 或 HTTP/2。可以创建 Cloudflare WARP 身份。 |
+| `MASQUE IP` | 用于 Cloudflare WARP 以外、可传输 IP 流量（CONNECT-IP）的 MASQUE 服务器。 |
 | `OpenVPN` | 可导入 `.ovpn` 文件。参见 [OpenVPN](@/advanced/vpn_profiles.zh.md#openvpn)。 |
 | `OpenConnect` | 支持 AnyConnect、GlobalProtect、Fortinet、F5、Pulse 和 Juniper（`nc`）服务器。参见 [OpenConnect](@/advanced/vpn_profiles.zh.md#openconnect)。 |
+| `IKEv2` | IPsec 服务器。使用预共享密钥、密码或证书登录。参见 [IKEv2](@/advanced/vpn_profiles.zh.md#ikev2)。 |
+| `SSTP` | 基于 HTTPS 的 VPN，参见 [SSTP](@/advanced/vpn_profiles.zh.md#sstp)。 |
 | `Tailscale` | 加入你的 Tailscale 网络，并可使用出口节点，参见 [Tailscale](@/advanced/vpn_profiles.zh.md#tailscale)。 |
+| `NetBird` | 加入你的 NetBird 网络，并可使用出口节点，参见 [NetBird](@/advanced/vpn_profiles.zh.md#netbird)。 |
 | `SSH` | |
 | `DNSTT / VayDNS` | 连接 dnstt 或 VayDNS 服务器的 DNS 隧道，参见 [DNSTT 和 VayDNS](@/advanced/dns_tunnels.zh.md#dnstt)。 |
 | `MasterDNS` | 连接 MasterDnsVPN 或 StormDNS 服务器的 DNS 隧道，参见 [MasterDNS](@/advanced/dns_tunnels.zh.md#masterdns)。 |
@@ -41,7 +46,7 @@ toc = true
 | `额外核心`（Extra Core） | 仅限桌面版。运行你选择的外部程序，并连接到它的本地 SOCKS 端口，参见[额外核心](@/advanced/chains.zh.md#extra-core)。 |
 | `链式代理`（Proxy Chain） | 让流量依次经过多个配置档。Android 上为 `链式代理`（Proxy chain）。参见[代理链](@/advanced/chains.zh.md#chains)。 |
 
-`AnyTLS`、`Hysteria`、`MASQUE`、`ShadowTLS`、`TrustTunnel` 和 `TUIC` 始终使用 TLS，因此它们的编辑器中没有关闭 TLS 的开关。
+`AnyTLS`、`Hysteria`、`MASQUE`、`MASQUE IP`、`ShadowTLS`、`SSTP`、`TrustTunnel` 和 `TUIC` 始终使用 TLS，因此它们的编辑器中没有关闭 TLS 的开关。
 
 `Hysteria`、`TUIC` 以及基于 HTTP/3 的 `MASQUE` 都运行在 QUIC 之上。在 QUIC 被封锁的地方，请尝试 [QUIC 前导包](@/advanced/presets.zh.md#quic-opener)。
 
@@ -71,7 +76,7 @@ toc = true
 
 | 格式 | 结果 |
 |---|---|
-| 分享链接，每行一个：`vless://`、`vmess://`、`ss://`、`trojan://`、`socks://`、`socks4://`、`socks4a://`、`socks5://`、`http://`、`https://`、`hysteria://`、`hysteria2://`、`hy2://`、`tuic://`、`anytls://`、`mieru://`、`mierus://`、`snell://`、`tt://`（TrustTunnel）、`shadowtls://`、`wg://`、`wireguard://`、`awg://`、`ssh://`、`naive+https://`、`naive+quic://` | 每个链接生成一个配置档 |
+| 分享链接，每行一个：`vless://`、`vmess://`、`ss://`、`trojan://`、`socks://`、`socks4://`、`socks4a://`、`socks5://`、`http://`、`https://`、`hysteria://`、`hysteria2://`、`hy2://`、`hysteria2+realm://`、`hy2+realm://`、`tuic://`、`anytls://`、`mieru://`、`mierus://`、`snell://`、`sudoku://`、`tsudoku://`、`tt://`（TrustTunnel）、`shadowtls://`、`wg://`、`wireguard://`、`awg://`、`amneziawg://`、`warp://`、`masque://`、`ts://`（Tailscale）、`ssh://`、`naive+https://`、`naive+quic://` | 每个链接生成一个配置档 |
 | Throne 链接：`throne://add/…` 以及较旧的 `json://…` | 一个任意类型的配置档 |
 | AmneziaVPN 链接：`vpn://…` | 链接中包含的各个配置 |
 | DNS 隧道链接：`dnst://`、`slipnet://`、`masterdns://`、`stormdns://` | 每个链接生成一个 `DNSTT / VayDNS` 或 `MasterDNS` 配置档，参见 [DNS 隧道](@/advanced/dns_tunnels.zh.md#import) |
@@ -80,7 +85,7 @@ toc = true
 | Xray JSON：配置、出站数组或单个出站 | VLESS 出站生成 `VLESS (Xray)`，其他出站生成 `自定义 (Xray 出站)` |
 | Xray JSON：完整配置的数组 | 每个配置生成一个 `自定义 (Xray 配置)` 配置档 |
 | SIP008 JSON（Shadowsocks） | `Shadowsocks` 配置档 |
-| 含有 `proxies:` 列表的 Clash 或 Mihomo YAML | 为 `socks5`、`http`、`ss`、`vmess`、`vless`、`trojan`、`anytls`、`snell`、`hysteria`、`hysteria2`、`tuic`、`masque`、`ssh` 和 `wireguard` 条目生成配置档，包括 AmneziaWG 选项（`amnezia-wg-option`） |
+| 含有 `proxies:` 列表的 Clash 或 Mihomo YAML | 为 `socks5`、`http`、`ss`、`vmess`、`vless`、`trojan`、`anytls`、`trusttunnel`、`mieru`、`snell`、`sudoku`、`hysteria`、`hysteria2`、`tuic`、`masque`、`ssh`、`wireguard`、`openvpn` 和 `tailscale` 条目生成配置档，包括 AmneziaWG 选项（`amnezia-wg-option`） |
 | WireGuard 或 AmneziaWG 的 `.conf` 文件 | 一个 `WireGuard` 配置档，以 `# Name =` 或 `# remarks:` 注释命名，或者以 `[Peer]` 上方的注释命名 |
 | OpenVPN 的 `.ovpn` 文件 | 一个 `OpenVPN` 配置档 |
 | AnyConnect XML 配置文件、`openconnect` 命令行，或含有 `protocol=` 行的文件 | `OpenConnect` 配置档 |
@@ -121,7 +126,7 @@ toc = true
 | Throne 链接 | `throne://add/…` | Throne 桌面版和 Throne for Android |
 | 旧版 Throne 链接 | `json://…` | Throne，仅可导入 |
 
-**标准链接**使用该协议通常的链接格式。`自动选择器`（Auto Selector）、`链式代理`（Proxy Chain）、各种 `自定义`（Custom）类型、`直连`（Direct）、`额外核心`（Extra Core）、`MASQUE`、`OpenVPN`、`OpenConnect` 以及使用 XDRIVE 的 `VLESS (Xray)` 没有标准链接，因此 Throne 通常会改为提供 Throne 链接。`Tailscale` 显示的 `ts://` 链接 Throne 无法导入，因此请分享它的 Throne 链接。`DNSTT / VayDNS` 和 `MasterDNS` 配置档会生成 `dnst://` 链接，参见 [DNS 隧道](@/advanced/dns_tunnels.zh.md#import)。
+**标准链接**使用该协议通常的链接格式。`自动选择器`（Auto Selector）、`链式代理`（Proxy Chain）、各种 `自定义`（Custom）类型、`直连`（Direct）、`额外核心`（Extra Core）、`IKEv2`、`MASQUE`、`NetBird`、`OpenVPN`、`OpenConnect`、`SSTP` 以及使用 XDRIVE 的 `VLESS (Xray)` 没有标准链接，因此 Throne 通常会改为提供 Throne 链接。`DNSTT / VayDNS` 和 `MasterDNS` 配置档会生成 `dnst://` 链接，参见 [DNS 隧道](@/advanced/dns_tunnels.zh.md#import)。
 
 **Throne 链接**以 Base64 编码的 JSON 保存配置档的设置。它适用于所有类型，但只有 Throne 能识别，参见[深度链接](@/advanced/deeplinks.zh.md#add)。`json://` 是它的旧格式，Throne 仍然可以导入。
 

@@ -100,7 +100,7 @@ ip:10.20.0.0/16
 
 **绑定到 VPN 的网卡**，适用于直连流量从错误的网卡发出的情况。通过 `程序`（Program）→ `新建配置档`（New profile）创建一个类型为 `直连`（Direct）的配置档，例如命名为 `Corporate`，并在它的 `高级设置`（Advanced Settings）→ `绑定接口`（Bind Interface）中填入 VPN 网卡的名称。然后添加一条[规则](@/guides/routing.zh.md#advanced-rules)：在 `域名后缀`（Domain suffix）下填写公司的域名，在 `IP 范围`（IP range）下填写公司的网络，在 `动作`（Then）下选择 `[group] Corporate`，然后把这条规则拖到其他规则之上。
 
-**在 Throne 内运行 VPN。** Throne 可以在代理之外同时运行 OpenVPN 或 OpenConnect 配置档，仅用于该 VPN 所通告的网络。参见[分离隧道](@/advanced/vpn_profiles.zh.md#split-tunnel)。
+**在 Throne 内运行 VPN。** Throne 可以在代理之外同时运行 OpenVPN 或 IKEv2 等 [VPN 配置档](@/advanced/vpn_profiles.zh.md)，仅用于该 VPN 所通告的网络。参见[分离隧道](@/advanced/vpn_profiles.zh.md#split-tunnel)。
 
 如果问题只在 Tun 模式下出现，请在企业 VPN 连接期间使用系统代理模式。
 

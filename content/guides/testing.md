@@ -5,7 +5,7 @@ weight = 60
 toc = true
 +++
 
-Tests do not stop the running profile. They skip auto selectors; test the groups that an auto selector uses instead.
+Tests do not stop the running profile. They skip auto selectors, Tailscale and NetBird profiles. To test an auto selector, test the groups that it uses.
 
 ## URL test {#url-test}
 
@@ -131,7 +131,7 @@ While an auto selector runs, `Tools` → `Auto Selector Stats` shows the status 
 Limits:
 
 - A chain can hold one auto selector as a hop, but not together with an Extra Core profile or a custom config; see [chain limits](@/advanced/chains.md#chain-limits) and [Test a chain](@/advanced/chains.md#test-chain). An auto selector cannot be a `Front Proxy` or `Landing Proxy`.
-- It skips chains, other auto selectors, OpenVPN, OpenConnect, Tailscale, Extra Core, sing-box full configs, custom configs that cannot be read, and Xray full configs that cannot be combined with the front or landing proxy of their group.
+- It skips chains, other auto selectors, [VPN profiles](@/advanced/vpn_profiles.md), Extra Core, sing-box full configs, custom configs that cannot be read, and Xray full configs that cannot be combined with the front or landing proxy of their group.
 
 ## On Android {#android}
 

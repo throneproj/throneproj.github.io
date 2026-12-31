@@ -59,7 +59,7 @@ Throne 将你的数据保存在一个名为 `config` 的文件夹中。`设置`�
 | `dashboard/` | 用于 Clash API 的网络仪表盘。请将占位页面替换为仪表盘文件。 |
 | `sb-dashboard/` | `工具` → `打开网络仪表盘`（Open web dashboard）所打开的网络仪表盘。在 `集成设置`（Integration Settings）→ `核心 APIs`（Core APIs）→ `sing-box API / 仪表板`（sing-box API / Dashboard）中设置 `监听端口`（Listen Port）后，该菜单项才会出现。 |
 | `service_checks.json` | 已下载的[服务检查](@/guides/testing.zh.md#service-check)列表。 |
-| `tailscale/`、`Taildrop/` | Tailscale 配置档的登录状态，以及通过 Taildrop 收到的文件。 |
+| `tailscale/`、`netbird/`、`Taildrop/` | Tailscale 和 NetBird 配置档的登录状态，以及通过 Taildrop 收到的文件。 |
 
 要把数据迁移到另一台电脑或 Android 上，请使用 `.thrbackup` 备份，而不是复制文件。参见[备份与恢复](@/guides/backup.zh.md#backup-restore)。
 

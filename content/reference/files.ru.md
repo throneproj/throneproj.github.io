@@ -59,7 +59,7 @@ Throne хранит ваши данные в папке с именем `config`
 | `dashboard/` | Веб-панель для Clash API. Замените страницу-заглушку файлами панели. |
 | `sb-dashboard/` | Веб-панель, которую открывает `Утилиты` → `Открыть веб-панель` (Open web dashboard). Пункт меню появляется, когда в `Настройки интеграции` (Integration Settings) → `API ядра` (Core APIs) → `sing-box API / Веб-панель` (sing-box API / Dashboard) задан `Прослушиваемый порт` (Listen Port). |
 | `service_checks.json` | Загруженный список [проверок сервисов](@/guides/testing.ru.md#service-check). |
-| `tailscale/`, `Taildrop/` | Состояние входа профилей Tailscale и файлы, полученные через Taildrop. |
+| `tailscale/`, `netbird/`, `Taildrop/` | Состояние входа профилей Tailscale и NetBird и файлы, полученные через Taildrop. |
 
 Чтобы перенести данные на другой компьютер или на Android, используйте резервную копию `.thrbackup`, а не копируйте файлы. См. [Резервное копирование и восстановление](@/guides/backup.ru.md#backup-restore).
 
