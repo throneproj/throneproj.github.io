@@ -60,7 +60,7 @@ Throne 会按照你的配置档和路由规则发送你的流量。它自行发�
 **Android：**
 
 - 开启 `设置` → `订阅` → `使用代理`（Use proxy）时，或处于 `仅代理`（Proxy only）模式时，只要有配置档在运行，它自身的请求就会经由本地代理。没有配置档运行时，如果开启了 `使用代理`，订阅更新和 WARP 注册会失败，否则直接发出。更新检查、路由配置档下载和规则集列表始终直接发出。
-- `每天检查更新`（Check for updates daily，默认关闭）每天向 GitHub 检查一次更新。
+- `每天检查更新`（Check for updates daily，默认关闭）每天向 `throneproj.github.io` 和 GitHub 检查一次更新。
 - 当 Xray 配置需要 geo 资源时，它会在不询问的情况下从 GitHub 下载。
 - WebDAV 备份从不经过本地代理。
 

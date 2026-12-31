@@ -5,7 +5,7 @@ on:
   push:
     branches: [main]
   schedule:
-    # Hourly check for new Throne releases; deploys only when a version or the update feed changed.
+    # Hourly check for new releases; deploys only when a version or an update feed changed.
     - cron: "17 * * * *"
   repository_dispatch:
     types: [throne-release]
@@ -69,15 +69,19 @@ jobs:
           printf '{"desktop":"%s","android":"%s"}\n' "$desktop" "$android" > static/versions.json
           live() { curl -fsSL "https://throneproj.github.io/$1" 2>/dev/null || true; }
           # A deploy replaces the whole site, so a feed that could not be made anew is carried over.
-          if ! python scripts/update_feed.py static/updates.json; then
-            echo "::warning::Could not make the update feed; keeping the deployed one."
-            live updates.json > static/updates.json
-          fi
-          [ -s static/updates.json ] || rm -f static/updates.json
+          feed() {
+            if ! python scripts/update_feed.py "$1" "static/$2"; then
+              echo "::warning::Could not make the $1 update feed; keeping the deployed one."
+              live "$2" > "static/$2"
+            fi
+            [ -s "static/$2" ] || rm -f "static/$2"
+          }
+          feed desktop updates.json
+          feed android updates-android.json
+          current() { [ "$(live "$1")" = "$(cat "static/$1" 2>/dev/null)" ]; }
           if [ "$GITHUB_EVENT_NAME" = "schedule" ] &&
-            [ "$(live versions.json)" = "$(cat static/versions.json)" ] &&
-            [ "$(live updates.json)" = "$(cat static/updates.json 2>/dev/null)" ]; then
-            echo "The site already links desktop $desktop and Android $android, and its update feed is current."
+            current versions.json && current updates.json && current updates-android.json; then
+            echo "The site already links desktop $desktop and Android $android, and its update feeds are current."
             echo "deploy=false" >> "$GITHUB_OUTPUT"
           else
             echo "Linking desktop $desktop and Android $android."
